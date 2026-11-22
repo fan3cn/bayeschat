@@ -2,15 +2,17 @@
 
 All notable changes to BayesChat are recorded in this file.
 
-## [1.1.9] - 2026-11-13
+## [1.1.9] - 2026-11-22
 
-<!-- build 57 | since 1.1.8 (4adc5d5) | 4adc5d5..b7176a3 | 70 commits -->
+<!-- build 71 | since 1.1.8 (4adc5d5) | 4adc5d5..4a67897 | 102 commits -->
 
 ### Added
 
 - Adding OpenCode or OpenCode Go fills in the session header their API requires, so a newly added key works without a custom header being typed by hand (4475b6c)
 - Hardware keyboards and the iPad menu bar get New Chat, Chat history and Settings on Command-N, Command-0 and Command-comma, so the app can be driven without leaving the keyboard (73b1e7b)
 - A file or photo can be dropped anywhere on the chat, not only on the input box, and the rows and controls react as a pointer moves over them (b8d52cd)
+- The conversation answers back: a tap when a message is sent, a softer one the moment the reply starts arriving, and one when it finishes, with a Haptic Feedback switch in Settings to turn all three off (a698780)
+- The conversation list can be brought back with a swipe from the left edge of an iPad, and put away by dragging the divider beside it to the left, in addition to the header button (fb16c83)
 
 ### Changed
 
@@ -38,6 +40,9 @@ All notable changes to BayesChat are recorded in this file.
 - Settings opens as a centred form sheet on iPad instead of a page that filled most of the window, and it now closes with a Done button (ef494cc)
 - On iPad and an unfolded iPhone Duo the conversation is set as a centred reading column instead of running edge to edge: prose, the starter cards and the input box are capped at a comfortable measure, and the history panel opens at sidebar width rather than covering the window (6e57a69)
 - Rotating, resizing or splitting the window keeps your place in the conversation instead of reflowing onto different text, and a reader who was at the bottom stays at the bottom (4287925)
+- The top-right new-chat button steps aside while you are on the starter page, because starting a chat from the page that is already a new chat only restored the configuration it was showing (c2e99ab)
+- The conversation list on a large iPad in landscape is wider and now has its own background and a thin divider, so the chat reads as a separate page instead of both blending into one white field, while the conversation keeps its width (fccd814)
+- The sidebar keeps the same separation from the chat in every theme, so Nord's light list no longer fades into the page and its dark list no longer reads as its own panel; turning on Increase Contrast deepens both the list and the divider beside it (14f6bd8)
 
 ### Fixed
 
@@ -60,6 +65,14 @@ All notable changes to BayesChat are recorded in this file.
 - The history button and the chat title no longer sit underneath the window controls iPadOS draws in a window's top-left corner (3c8d4de)
 - A run that finished after its chat was moved to another conversation closes its system card with a sentence instead of leaving the last phase on screen, so the small island's tick and the expanded card no longer disagree (8bf56a3)
 - Tables whose rows carry several prices suddenly spilled into one long cell per row, because the renderer mistook the currency dollars in a row for the start of a math span and swallowed the pipes between them (12559db)
+- The chat header keeps its place while the keyboard comes and goes: the chat page no longer sits inside a navigation stack, which re-laid the page with a smaller top safe area on every keyboard show and carried the title and both edge buttons up with it, then left them there (29b9d7e)
+- The starter cards keep one clearance to the input box on every keyboard: they dock to the top edge the input box actually draws at instead of to the reserved height, so a third-party keyboard no longer moves them after they land or leaves a different gap from the native keyboard (29b9d7e)
+- The starter cards no longer dip for a frame when a keyboard announces its input-accessory bar before the keyboard itself: the page only ever travels up toward the input box (29b9d7e)
+- The send button's haptic lands with the tap as one crisp tick, instead of a low rumble arriving a beat later with the keyboard dismissal and the system's task card, and an edited message sent again gets the same feedback instead of none (a698780)
+- The strip above the conversation search takes the list's own surface, and so does the band beside it, so the top of the sidebar no longer stays system-white under Sepia or any other preset (6baeb8f)
+- Changing the theme with Settings open repaints the page behind the sheet in the same frame as the sheet, instead of the sidebar and the transcript switching in blocks a moment apart (2895f33)
+- A code block's fence no longer leaks into the text around it: the backticks that arrive before the fence is complete were painted onto the paragraph above the block, and the block itself could keep a stray tick at its end, so an answer read differently from the same conversation reopened (526f1bb)
+- A code block that streamed in keeps its copy button once the answer settles, instead of losing it until the conversation is reopened (b2e8288)
 
 ## [1.1.8] - 2026-11-02
 
