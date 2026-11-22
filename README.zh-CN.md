@@ -28,12 +28,16 @@
 </p>
 
 <p align="center">
-  <a href="https://fan3cn.github.io/bayeschat/">
-    <img src="docs/brand/demo-hero.png" width="860" alt="BayesChat 演示 —— 88 秒，在浏览器里实时播放">
+  <a href="https://apps.apple.com/app/id6777948055">
+    <img src="docs/brand/hero-3x2.webp" width="860" height="573" alt="BayesChat 在 iPhone、折叠的 iPhone Duo 与 iPad 上：金门大桥的照片回答与两次 MCP 工具调用、对话预设选择器，以及 iPad 对话列表旁的巴塔哥尼亚对话">
   </a>
 </p>
 
-<p align="center"><sub><b>在线演示</b> —— 88 秒，浏览器里实时播放。没有视频文件，无需下载。</sub></p>
+<p align="center">
+  <a href="https://fan3cn.github.io/bayeschat/"><img src="docs/badges/demo.svg" height="40" alt="观看演示"></a>
+</p>
+
+<p align="center"><sub>88 秒，浏览器里实时播放。没有视频文件，无需下载。</sub></p>
 
 <p align="center">
   <a href="docs/"><code>文档</code></a> &nbsp;

@@ -13,8 +13,9 @@
 //      image on GitHub, where nobody reloads the page to look.
 //   3. The icon is replaced with a new one that lost its baked-in iOS corner
 //      mask. In dark mode that reads as a pasted black square, which is subtle
-//      enough to ship. The pins below catch it; regenerate intentionally and
-//      update them.
+//      enough to ship. The hero is pinned for the same reason, one step weaker:
+//      a re-render reflows type, and the README assumes its 3:2 shape (860×573)
+//      to sit under the badges without pushing the first paragraph away.
 //   4. An asset is added to docs/badges or docs/brand and never referenced, or
 //      removed from the README and left behind.
 //
@@ -38,6 +39,10 @@ const PINS = {
   // docs/readme.md for the regeneration command.
   'docs/brand/icon.png': '00b7729cd21594d2f374604f6afedc651d508b2d45bc420557c52ee497256d94',
   'docs/brand/icon-dark.png': 'e7e07501944acce924d8cde6e944711810598c4334203b16da4d632453a9ed9b',
+  // The App Store search card, downscaled to 2× its 860px display width. Source
+  // of truth is bayeschat-landing's promo/appstore/2026-11-19/screens/search/
+  // search-3x2.png; see docs/readme.md for the resize command.
+  'docs/brand/hero-3x2.webp': '0124a59d1ecebf7b2907a3d9e6d9a5969f0b61569845f90dbecafeb2d63d3a4a',
   // Apple's own "Download on the App Store" badge, unmodified.
   'docs/brand/app-store.svg': 'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f',
 };
@@ -87,7 +92,8 @@ for (const [rel, expected] of Object.entries(PINS)) {
     fail(
       `${rel} changed (sha256 ${actual.slice(0, 12)}…).\n` +
         '    If the new art is intentional, update PINS in scripts/check-readme.mjs.\n' +
-        '    If the icon was replaced, re-bake the corner mask first — see docs/readme.md.'
+        '    If the icon was replaced, re-bake the corner mask first — see docs/readme.md.\n' +
+        '    If the hero changed, check that it is still 3:2 and that width/height in README.md match.'
     );
   }
 }
@@ -101,6 +107,7 @@ for (const [needle, why] of [
   ['docs/badges/languages.svg', 'the language badge'],
   ['docs/badges/pro.svg', 'the price badge'],
   ['docs/brand/app-store.svg', 'the App Store badge'],
+  ['docs/badges/demo.svg', 'the watch-the-demo button'],
   ['https://bayeschat.xyz', 'the website button'],
 ]) {
   if (!readme.includes(needle)) fail(`README no longer shows ${why} (${needle})`);

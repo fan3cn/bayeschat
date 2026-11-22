@@ -28,12 +28,16 @@
 </p>
 
 <p align="center">
-  <a href="https://fan3cn.github.io/bayeschat/">
-    <img src="docs/brand/demo-hero.png" width="860" alt="BayesChat demo — 88 seconds of the app, played in the browser">
+  <a href="https://apps.apple.com/app/id6777948055">
+    <img src="docs/brand/hero-3x2.webp" width="860" height="573" alt="BayesChat on iPhone, a folded iPhone Duo and an iPad: a Golden Gate photo answer with two MCP tool calls, the Chat Preset picker, and a Patagonia conversation beside the iPad's conversation list">
   </a>
 </p>
 
-<p align="center"><sub><b>Watch the demo</b> — 88 seconds, played live in the browser. No video file, nothing to download.</sub></p>
+<p align="center">
+  <a href="https://fan3cn.github.io/bayeschat/"><img src="docs/badges/demo.svg" height="40" alt="Watch the demo"></a>
+</p>
+
+<p align="center"><sub>88 seconds of the app, played live in the browser. No video file, nothing to download.</sub></p>
 
 <p align="center">
   <a href="docs/"><code>Docs</code></a> &nbsp;

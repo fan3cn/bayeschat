@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="40" viewBox="0 0 162 40" role="img" aria-label="Watch the demo">
+  <title>Watch the demo</title>
+  <rect width="162" height="40" rx="7" fill="#3C5FBE"/>
+  <circle cx="26" cy="20" r="8.5" fill="#FFFFFF"/>
+  <path d="M23.4 15.8 L31.2 20 L23.4 24.2 Z" fill="#12100E"/>
+  <text x="42" y="20.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600"
+        fill="#FFFFFF" dominant-baseline="central">Watch the demo</text>
+</svg>
