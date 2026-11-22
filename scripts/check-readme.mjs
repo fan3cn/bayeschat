@@ -16,13 +16,17 @@
 //      enough to ship. The hero is pinned for the same reason, one step weaker:
 //      a re-render reflows type, and the README assumes its 3:2 shape (860×573)
 //      to sit under the badges without pushing the first paragraph away.
-//   4. An asset is added to docs/badges or docs/brand and never referenced, or
-//      removed from the README and left behind.
+//   4. An asset is added to docs/badges, docs/brand or docs/screenshots and
+//      never referenced, or removed from the README and left behind. The
+//      screenshots are also checked against the Chinese README — same nine
+//      frames, same paths — and against a size cap, because a frame exported at
+//      its full 1320 px instead of 2× its displayed width is a 1 MB regression
+//      nobody notices until the page is slow.
 //
 // Exit 0 = the header can be trusted, 1 = something above is wrong.
 
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readRelease, renderVersionBadge } from './sync-version-badge.mjs';
@@ -30,7 +34,12 @@ import { readRelease, renderVersionBadge } from './sync-version-badge.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readmePath = path.join(root, 'README.md');
 const readme = readFileSync(readmePath, 'utf8');
+const readmeZh = readFileSync(path.join(root, 'README.zh-CN.md'), 'utf8');
 const changelog = readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+
+/** A screenshot is displayed at 240 px, so it ships at 2× that; anything past
+ *  this is a full-resolution export that slipped through. */
+const SCREENSHOT_MAX_BYTES = 200 * 1024;
 
 /** Artwork whose bytes are load-bearing, not just present. */
 const PINS = {
@@ -63,20 +72,44 @@ if (!existsSync(path.join(root, badgeFile))) {
 }
 
 // 2. Every referenced image exists, and every shipped asset is referenced.
-const referenced = new Set();
-for (const match of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
-  for (const candidate of match[1].split(',')) {
-    const src = candidate.trim().split(/\s+/)[0];
-    if (!src || /^(https?:)?\/\//.test(src) || src.startsWith('data:')) continue;
-    referenced.add(src);
-    if (!existsSync(path.join(root, src))) fail(`README references ${src}, which does not exist`);
+function imagesIn(text, label) {
+  const found = new Set();
+  for (const match of text.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
+    for (const candidate of match[1].split(',')) {
+      const src = candidate.trim().split(/\s+/)[0];
+      if (!src || /^(https?:)?\/\//.test(src) || src.startsWith('data:')) continue;
+      found.add(src);
+      if (!existsSync(path.join(root, src))) fail(`${label} references ${src}, which does not exist`);
+    }
   }
+  return found;
 }
+
+const referenced = imagesIn(readme, 'README.md');
+const referencedZh = imagesIn(readmeZh, 'README.zh-CN.md');
+const shipped = new Set([...referenced, ...referencedZh]);
 
 for (const dir of ['docs/badges', 'docs/brand']) {
   for (const name of readdirSync(path.join(root, dir))) {
     const rel = `${dir}/${name}`;
-    if (!referenced.has(rel)) fail(`${rel} is committed but no README image uses it`);
+    if (!shipped.has(rel)) fail(`${rel} is committed but no README image uses it`);
+  }
+}
+
+// The Chinese README is a hand translation of the English one, so it shows the
+// same frames at the same paths; a set that drifted apart is a half-done update.
+for (const name of readdirSync(path.join(root, 'docs/screenshots'))) {
+  const rel = `docs/screenshots/${name}`;
+  if (!shipped.has(rel)) fail(`${rel} is committed but no README image uses it`);
+  if (referenced.has(rel) !== referencedZh.has(rel)) {
+    fail(`${rel} is shown in one README but not the other`);
+  }
+  const bytes = statSync(path.join(root, rel)).size;
+  if (bytes > SCREENSHOT_MAX_BYTES) {
+    fail(
+      `${rel} is ${Math.round(bytes / 1024)} KB, over the ${SCREENSHOT_MAX_BYTES / 1024} KB cap.\n` +
+        '    Screenshots ship at 2× their 240 px display width (480 px) — see docs/readme.md.'
+    );
   }
 }
 

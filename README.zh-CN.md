@@ -152,28 +152,22 @@
 ## 截图
 
 <p align="center">
-  <img src="docs/screenshots/01-hero-privacy.webp" width="240" alt="iPhone 上的 BayesChat 对话：关于 AAPL 的提问、可折叠的推理块、两次 MCP 工具调用，以及以 Markdown 流式输出的回答">
-  <img src="docs/screenshots/02-byok-providers.webp" width="240" alt="iPhone 上的服务商选择器，列出 OpenAI 兼容、OpenRouter、OpenAI、Anthropic、Google Gemini、Mistral、xAI、Groq、DeepSeek 与 Fireworks AI">
-  <img src="docs/screenshots/03-chat-presets.webp" width="240" alt="新建对话界面，输入框上方有三个对话预设 —— 研究、日常闲聊与翻译">
+  <img src="docs/screenshots/iphone-02-any-model.webp" width="240" alt="iPhone 上的 Choose Provider 面板：OpenAI Compatible、OpenAI、Anthropic、Google Gemini、OpenRouter、Mistral、xAI、Groq、DeepSeek、Together AI 与 Fireworks AI，各自带着自己的接口地址">
+  <img src="docs/screenshots/iphone-03-chat-preset.webp" width="240" alt="iPhone 上的新建对话界面：输入框上方是 Daily Talk、Stock Analyst、Email Polish、Fact Check 预设，输入框已切到 Stock Analyst 与 auto/deepseek-v4-pro">
+  <img src="docs/screenshots/iphone-04-any-tool.webp" width="240" alt="在 iPhone 上编辑 MCP 服务器：exa 的地址，Validate and Fetch Tools 显示已连接并取回 3 个工具，每个工具各有一个开关">
 </p>
-
-<p align="center"><sub><b>一个私密的 AI 对话工作台</b> &nbsp;·&nbsp; <b>任意服务商，本地或云端</b> &nbsp;·&nbsp; <b>预设保存提示词、模型、参数与工具</b></sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/04-mcp-add-server.webp" width="240" alt="添加远程 MCP 服务器：名称、URL、Bearer Token 认证，然后 Validate and Fetch Tools 返回已连接状态">
-  <img src="docs/screenshots/05-mcp-tool-call.webp" width="240" alt="对话中内联展开的 MCP 工具调用，展示参数、延迟、token 增量与 JSON 结果">
-  <img src="docs/screenshots/06-markdown-latex.webp" width="240" alt="在对话记录中渲染 LaTeX 公式、表格与语法高亮代码的回答">
+  <img src="docs/screenshots/iphone-05-memory.webp" width="240" alt="iPhone 上的记忆界面：Enable Memory 已开启，两条标记为 Yours 的记忆，已用 2/100">
+  <img src="docs/screenshots/iphone-06-background.webp" width="240" alt="iOS 锁屏，BayesChat 仍在后台工作：灵动岛里显示仍在运行的回复，下方是它完成后的通知">
+  <img src="docs/screenshots/iphone-07-controls.webp" width="240" alt="两张 iPhone 参数界面：Auto、Off、Low、High、Max 五档推理强度，以及含温度、Top P 与参数开关的会话参数页">
 </p>
-
-<p align="center"><sub><b>添加远程 MCP 服务器并取回其工具</b> &nbsp;·&nbsp; <b>MCP 工具调用完整展开</b> &nbsp;·&nbsp; <b>Markdown、LaTeX、代码与表格</b></sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/07-parameters.webp" width="240" alt="iPhone 上的会话参数：推理强度、温度、Top K、最大 token、惩罚项与随机种子">
-  <img src="docs/screenshots/08-themes-sepia.webp" width="240" alt="在一段关于股票的对话中应用了 Sepia 对话记录主题">
-  <img src="docs/screenshots/09-background-dynamic-island.webp" width="240" alt="后台仍在运行的回答，以实时活动形式显示在灵动岛上">
+  <img src="docs/screenshots/iphone-08-rendering.webp" width="240" alt="iPhone 上流式输出的回答：LaTeX 独立公式、加粗小标题、要点列表，回复下方显示 83.8 tok/s">
+  <img src="docs/screenshots/iphone-09-your-colors.webp" width="240" alt="iPhone 上的外观设置：Standard、Sepia、Solarized、Rosé Pine 四套主题，字号滑杆，十种强调色加自定义颜色">
+  <img src="docs/screenshots/iphone-10-sepia.webp" width="240" alt="整段关于巴塔哥尼亚的对话切换成纸色，含一张照片与回复下方的 token、延迟信息">
 </p>
-
-<p align="center"><sub><b>采样控制，按预设区分</b> &nbsp;·&nbsp; <b>主题与排版</b> &nbsp;·&nbsp; <b>回答在后台继续运行，实时显示在灵动岛</b></sub></p>
 
 ## 其他功能
 

@@ -19,8 +19,7 @@ from a third-party server every time somebody loads it.
 | `docs/brand/hero-3x2.webp` | The App Store search card — the app on iPhone, iPhone Duo and iPad — at 2× the 860 px it is displayed at |
 | `docs/brand/app-store.svg` | Apple's own "Download on the App Store" badge, unmodified |
 | `docs/badges/*.svg` | The fact badges plus the website, watch-the-demo, Discord and X buttons, drawn here |
-
-`docs/screenshots/*.webp` are the marketing frames shown further down the README.
+| `docs/screenshots/iphone-*.webp` | The nine marketing frames in the Screenshots section, at 2× their 240 px display width |
 
 ## The hero image
 
@@ -62,6 +61,57 @@ Do not put this card above the logo and the pitch line. It carries its own
 wordmark and tagline, which is exactly what an earlier attempt did with a
 `readme-banner.webp` and why that attempt was reverted: at that height the image
 repeats the header instead of adding to it.
+
+## The screenshots section
+
+The nine frames under `## Screenshots` are the same generated App Store pages the
+hero comes from, one row of three per idea:
+
+| README file | Landing source (`promo/appstore/2026-11-19/screens/`) | What it shows |
+| --- | --- | --- |
+| `iphone-02-any-model.webp` | `iphone/02-any-model.png` | The provider sheet |
+| `iphone-03-chat-preset.webp` | `iphone/03-chat-preset.png` | Chat Presets |
+| `iphone-04-any-tool.webp` | `iphone/04-any-tool.png` | An MCP server, validated |
+| `iphone-05-memory.webp` | `iphone/05-memory.png` | Memory |
+| `iphone-06-background.webp` | `iphone/06-background.png` | A background run, live in the Dynamic Island |
+| `iphone-07-controls.webp` | `iphone/07-controls.png` | Reasoning levels and session parameters |
+| `iphone-08-rendering.webp` | `iphone/08-rendering.png` | LaTeX, headings and lists as they stream |
+| `iphone-09-your-colors.webp` | `iphone/09-your-colors.png` | Themes, font size and accent colours |
+| `iphone-10-sepia.webp` | `iphone/10-sepia.png` | Sepia, on a whole conversation |
+
+**`iphone-01-cover.webp` is deliberately absent.** The cover page repeats the
+wordmark, the four feature chips and the tagline, and the hero above already says
+all of it — nine frames leave the section at exactly three rows of three.
+
+Each frame is displayed at 240 px, so it ships at 480 px — 2× — and that is where
+the 20–45 KB per file comes from. Re-export after a new batch lands:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+from PIL import Image
+
+src = Path.home() / "git/bayeschat-landing/promo/appstore/2026-11-19/screens/iphone"
+out = Path("docs/screenshots")
+for page in ["02-any-model", "03-chat-preset", "04-any-tool", "05-memory",
+             "06-background", "07-controls", "08-rendering", "09-your-colors",
+             "10-sepia"]:
+    im = Image.open(src / f"{page}.png").convert("RGB")
+    im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS).save(
+        out / f"iphone-{page}.webp", "WEBP", quality=82, method=6)
+PY
+```
+
+Two things about this section are checked rather than remembered
+(`scripts/check-readme.mjs`): every file here must be used by **both** READMEs —
+the Chinese one shows the same nine frames at the same paths — and no file may
+pass 200 KB, which is what a full-resolution export looks like. There are no
+`<sub>` captions under the rows on purpose: every frame carries its own headline,
+and at 240 px wide that headline is still legible.
+
+Alt text describes what is on the screen, never the headline printed above it.
+The headline is visible text; repeating it in `alt` only makes the section longer
+for a screen reader. See the existing nine for the register.
 
 ## The Chinese README
 
@@ -106,7 +156,8 @@ node scripts/check-readme.mjs                # exit 0 = the whole header is cons
 
 - the version badge disagrees with `CHANGELOG.md`;
 - the README references an image that is not in the repository, or an asset in
-  `docs/badges` / `docs/brand` is committed but unused;
+  `docs/badges`, `docs/brand` or `docs/screenshots` is committed but unused;
+- a screenshot is shown by only one of the two READMEs, or is over 200 KB;
 - the icon, the dark icon, the hero or Apple's badge have different bytes than the
   pins in the script — which catches an icon replaced without its corner mask, and
   a hero re-rendered at an aspect ratio the README's `width`/`height` do not match;
