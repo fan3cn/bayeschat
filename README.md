@@ -157,6 +157,95 @@ including a cancel control.
   run**, so nothing is half-written when you come back
 - On older iOS versions the app falls back to the normal background grace period
 
+## Built-in tools: sixteen that need no key and no server
+
+MCP is the tools you bring. These are the ones already in the app — **no API key,
+no server to add, no account**, switched on per family in the same picker as your
+MCP servers, so both can be running in one conversation.
+
+- **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's
+  endpoint needs no key and answers with whole passages from the page, not the one
+  snippet a result list chose to show
+- **Read Page** opens the pages a search named or you linked, reads the text a
+  person would see, and reads PDFs on the device. A long page is read in windows,
+  so the answer is not stuck to its first screen
+- **Ask You** lets the model stop mid-answer and put up to four questions on a
+  card — options to pick or a field to type in — then carry on in the same turn
+  with what you chose
+- **Calendar** and **Reminders** read this iPhone's own events, lists and what is
+  due, and can write: a card shows the event or task, its hours, its list and its
+  account before anything is stored
+- **Location**, **Places** and **Travel Time** answer from the phone's own map
+  data, so "how long to the airport" comes back as a duration and a distance
+- Settings carries one policy for the writes: ask every time, only before a
+  deletion, or bypass and write without asking
+
+> **Web Search and Read Page are the only two that leave the device.** Calendar,
+> Reminders, Location, Places, Travel Time and Ask You read this iPhone and send
+> nothing anywhere. A page this phone cannot read may be handed to Exa, but that
+> switch is **off until you turn it on**.
+
+## Citations: an answer that names the page it used
+
+A reply that leans on the web says so, sentence by sentence.
+
+- A small number sits after each sentence that rests on a page, and the row under
+  the answer lists every page it read — the site's initial, its title and a line
+  of what it said
+- **Tapping a number opens that page**, and tapping the row lists them all in the
+  same order the answer cites them, so a number in a sentence and a number in the
+  list are the same page
+- It works for **any tool that returns pages**, not only one declared to be a
+  search engine: Exa, Tavily, Brave, AnySearch and a server you added later all
+  report their pages the same way
+- **An address the model wrote from memory is never marked** — a sentence can be
+  left without a number, but never given one that points somewhere the answer
+  never read
+- One switch under Settings › Chat turns the marks on or off, and storage is the
+  same either way: the sources are recorded whether or not they are drawn
+
+## Compact: fold a long conversation without losing it
+
+Context fills up. Compact is the answer that is not "start a new chat".
+
+- **Compact in the + menu** folds the conversation into one summary and leaves a
+  rule where it happened, stating what the fold was worth — 123K into 22K, say
+- The summary is sent as **its own block in front of your prompt**, and everything
+  after the cut goes as it was written
+- It **runs only when you ask**, never automatically, and never mid-reply
+- Long-running threads keep their opening, their decisions and the shape of the
+  work, instead of the model forgetting the middle of a months-long chat
+
+## iCloud sync and backup: your keys and your chats, on your devices
+
+Two switches, both off until asked for, and both leave your data on accounts you
+own rather than one we run.
+
+- **Key Sync** carries the provider keys and MCP tokens you typed to your other
+  devices signed in with the same Apple ID, through iCloud Keychain. Turning it
+  off **takes the shared copy back out** of iCloud instead of leaving it there
+- A backup is **one encrypted file in your own iCloud Drive**, one per device,
+  holding the chats, their photos at full resolution and the settings
+- It is locked to your iCloud Keychain by default, so it opens on your own devices
+  **without a password**; a manual export can be protected by a password instead,
+  so it opens anywhere
+- The file is **checked item by item before it is trusted**, and the restore screen
+  says when it was taken, on which device and what it holds, before anything is
+  replaced — merged or replacing everything, your choice
+- Restoring is **not** gated: a backup written during a trial, or after a plan
+  lapsed, is still restorable, because the file is your data
+
+## Smart titles: named for the conversation, not the first question
+
+- Titles arrive **once a conversation has fallen quiet**, so a name describes the
+  topic it settled on rather than the question that opened it
+- Naming reads a **budgeted slice** — your first message, a summary and your last
+  few — so a long conversation costs no more to name than a short one
+- It runs on **a model of your choosing**, set once under the Auto-Summarize
+  Titles switch, and used even when another provider answered the conversation
+- **Long-press a conversation** in the history list to name it yourself or to ask
+  for the summarized title right away; **a name you type is never revisited**
+
 ## Privacy: your data stays on your device
 
 The product promise is verifiable, not just stated.
@@ -194,25 +283,30 @@ The product promise is verifiable, not just stated.
 
 ## Everything else
 
-| **Feature**              | **What it does**                                                                                                                                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Reasoning and tools**  | `<thinking>` tags and `reasoning` / `thinking` fields parsed into their own collapsible block; tool calls expand to their arguments, latency, token delta and JSON result — both copyable             |
+| **Feature**              | **What it does** |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Reasoning and tools**  | `<thinking>` tags and `reasoning` / `thinking` fields parsed into their own collapsible block; tool calls expand to their arguments, latency, token delta and JSON result — both copyable |
 | **Parameters**           | Temperature · Top P · Top K · Min P · Max Tokens · reasoning effort (low / medium / high) · penalties · seed · stop sequences · raw provider JSON — every knob your provider exposes, no config files |
 | **Rendering**            | Markdown, KaTeX math, syntax-highlighted code and tables in one transcript surface that repaints only the streaming block — long answers stay smooth, with a typewriter reveal and lighter typography |
-| **Attachments**          | Photos, PDFs and text files — a PDF is read into the prompt as text, and a photo opens at its original resolution                                                                                     |
-| **Usage**                | Live `tok/s`, latency and up/down token counts under every reply                                                                                                                                      |
-| **Composer**             | Auto-grows with your text, expands into a full-screen editor, submits with the keyboard Send key, with parameter / reasoning / memory / preset pills in one row                                       |
-| **Prompt templates**     | Reusable system prompts, picked from the composer instead of retyped in every chat                                                                                                                    |
-| **Auto titles**          | The model writes the title of every conversation from the conversation itself                                                                                                                         |
-| **Message actions**      | Edit and regenerate replies, long-press any message to edit / copy / delete, and pin one so it holds still while reasoning and tool cards expand                                                      |
-| **Clear context**        | Start a fresh context inside the same conversation — earlier messages stay in the transcript, only what follows is sent to the model                                                                  |
-| **Navigation**           | Slide-out history drawer from the left edge, jump-to-bottom that appears only when it's needed                                                                                                        |
-| **Search and favorites** | Search conversations by title, subtitle or first message; star the ones you keep and they group at the top of the drawer                                                                              |
-| **Export**               | Batch export to Markdown, HTML or PDF (zip), or share a single conversation straight from its footer                                                                                                  |
-| **Backup and restore**   | A plain JSON file, category by category, restored in-app — API keys and custom headers are never included                                                                                             |
-| **Appearance**           | Light and dark, six transcript themes including sepia, adjustable typography                                                                                                                          |
-| **Localisation**         | **22 languages**, including Simplified and Traditional Chinese                                                                                                                                        |
-| **Onboarding**           | A setup guide that gets you from install to first answer, and a What's New card after each update                                                                                                     |
+| **Attachments**          | Photos, PDFs and text files — a PDF is read into the prompt as text, and a photo opens at its original resolution |
+| **Usage**                | Live `tok/s`, latency and up/down token counts under every reply |
+| **Composer**             | Auto-grows with your text, expands into a full-screen editor and submits with the keyboard Send key; the row above it holds the context ring and the chat's preset, with parameters, reasoning, memory and prompt folded behind an arrow |
+| **Prompt templates**     | Reusable system prompts, picked from the composer instead of retyped in every chat |
+| **Work trace**           | A turn's thinking and tool calls fold into one line however many rounds it took, saying how long it thought and how many tools it called; open it for every call and its result |
+| **Session statistics**   | The ring above the input opens the window's own account: how the context splits between system prompt, tools and messages, the cache hit share, the first-token wait and the reply speed |
+| **Context window**       | Every model carries its own window as a number, with six presets one tap away; left alone it comes from the provider's model list, then models.dev, then 128K, and a value you typed is never overwritten |
+| **Starter questions**    | A preset can carry the questions asked most often; they sit under an empty chat, and tapping one types it into the composer rather than sending it |
+| **Chats by preset**      | A chat is filed under the preset its first message ran with, so editing the preset later does not move it, and the list can be filtered to one preset |
+| **Error card**           | When a turn fails, one card with the reason and the one button that fixes it; a dropped connection fails at once, throttling and 5xx retry on their own |
+| **Message actions**      | Edit and regenerate replies, long-press any message to edit / copy / delete, and pin one so it holds still while reasoning and tool cards expand |
+| **Clear context**        | Start a fresh context inside the same conversation — earlier messages stay in the transcript, only what follows is sent to the model |
+| **Navigation**           | Slide-out history drawer from the left edge, jump-to-bottom that appears only when it's needed |
+| **Search and favorites** | Search conversations by title, subtitle or first message; star the ones you keep and they group at the top of the drawer |
+| **Export**               | Batch export to Markdown, HTML or PDF (zip), or share a single conversation straight from its footer |
+| **Backup and restore**   | A manual export is a plain JSON file, category by category, restored in-app — API keys and custom headers are never included |
+| **Appearance**           | Light and dark, six transcript themes including sepia, a 12–21pt type slider and ten accent colours |
+| **Localisation**         | **22 languages**, including Simplified and Traditional Chinese |
+| **Onboarding**           | A setup guide that gets you from install to first answer, and a What's New card after each update |
 
 ## Requirements and limits
 
