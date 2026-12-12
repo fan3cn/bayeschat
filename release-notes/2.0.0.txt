@@ -1,0 +1,23 @@
+Release date: December 12, 2026
+
+
+Highlights:
+• Built-in tools — Sixteen tools in six families need no key and no server: search, page reading, calendars, reminders, location, places, travel time and questions back to you. They sit in the same picker as your MCP servers.
+• Mark Sources for replies — Each sentence that rests on a web page carries a number, and the row under the reply lists every page with its icon, title and address. Tapping a number opens the page. An address written from memory is never marked.
+• Work trace — A turn's thinking and tool calls fold into one line however many rounds it took, saying how long it thought and how many tools it called. It stays after the turn ends, and opens for every call and its result.
+• Session Statistics — The ring above the input opens the window's own account: how the context splits between system prompt, tools and messages, the cache hit share, the first-token wait and the reply speed.
+• Context window per model — The model editor takes the window as a number, with six presets one tap away. Left alone it comes from the provider, then models.dev, then 128K, and a value you typed is never overwritten.
+• Compact — Compact in the + menu folds the conversation into one summary and leaves a rule where it happened, stating what the fold was worth. The summary is sent as its own block in front of your prompt. It is Pro.
+• Typography — The answer is set again: one slider from 12 to 21pt with 16.5 as the default, a body weight of 350, a quieter ink for the steps under the answer, and 16pt of margin on each side.
+• A slimmer row above the input — The row went from five controls to two: the context ring and the chat's preset. Parameters, reasoning, memory and prompt fold behind an arrow and stay folded across launches.
+• Starter questions in presets — A preset can carry the questions asked most often. They sit under an empty chat, and tapping one types it into the composer rather than sending it. Presets are Pro.
+• Chats filed by preset — A chat is filed under the preset its first message ran with, so changing a parameter later does not move it. The conversation list can be filtered to one preset.
+• iCloud sync and backup — Keys and MCP tokens sync through iCloud Keychain, off until asked for. A backup is one encrypted file in your own iCloud Drive, checked item by item before it is trusted, restored merged or replacing everything.
+• Error card — When a turn fails, one card appears with the reason and the one button that fixes it: retry, unlock, or another model. A dropped connection fails at once; throttling and 5xx retry on their own.
+• Smarter titles — Titles arrive once a conversation has fallen quiet, named from the whole topic rather than the opening question, on a model of your choosing. Long-press to name one yourself.
+• A smoother typewriter — The reply reveals at the model's own speed on every device: slow frames keep their time, pinned bubbles stop jittering, and repaints no longer flash the answer blank.
+• Background tasks, tamed — The continue-processing job is claimed only once the app has actually left the screen, so an answer you walked away from can finish, while the system's task card no longer barges into a chat.
+• Pro trial — Three days of Pro, taken when asked for: the clock starts at the tap, every Pro feature is on for 72 hours, one Apple ID can take it once, and the membership row counts down the last hour.
+
+Also in this update:
+• This release carries 473 recorded changes; the built-in tool families each gained settings, write-approval levels and their own picker rows.
