@@ -4,10 +4,11 @@ All notable changes to BayesChat are recorded in this file.
 
 ## [2.0.0] - 2026-12-12
 
-<!-- build 71 | since 1.1.9 (4a67897) | 4a67897..fc64072 | 442 commits -->
+<!-- build 72 | since 1.1.9 (4a67897) | 4a67897..fb0b52d | 484 commits -->
 
 ### New Features
 
+- A "Send a Message" card now follows the setup guide: with a model ready, three tool-free questions sit on the blank page and tapping one fills the message field. It retires for good once the first message lands, leaving the Chat Preset card as the next step (81721b2)
 - Titles can run on a model of the reader's choosing: a row under the Auto-Summarize Titles switch opens the chat's own model panel to pin one, used even when another provider answered the conversation; with no pin, or one that no longer resolves, each conversation's own model names it (58a0351)
 - Long-pressing a conversation in the history list now offers its two title actions: one types a name of the reader's own, which the app then never revisits, and one asks for the summarized title right away, whatever the queue's pacing would have been
 - Pro has a 3-day free trial that starts only when the reader asks for it, taken as a free in-app purchase: it runs for 72 hours with every Pro feature on, cannot be taken twice by the same Apple Account, and the paywall shows its state and a reminder while the last day runs (2b564b5)
@@ -106,6 +107,12 @@ All notable changes to BayesChat are recorded in this file.
 
 ### Changed
 
+- The onboarding cards on the blank page now float on the page's own raised surface: an accent-tinted disc behind each card's symbol like the header's, the step eyebrow stacked over its title, and the composer's own downward shadow, so the page reads as one floating stack (2a128bf)
+- The blank chat page now shows the 3-day Pro trial on its own line above the heading for a reader whose Apple Account has not used it, and the Chat Preset card's button offers Pro instead of naming the trial, so the trial shows as the page opens rather than only inside a card about presets (5b64140)
+- The card a built-in tool asks with now opens with one line that says which place the write is going to: the Calendar or Reminders app's own glyph in front of the question, which names the place as a proper noun, in the accent and red for a deletion
+- The row of work keeps its typesetting out of the answer's way: the statement reads one tier above the steps it folds, the steps one tier above the thinking they open, and the whole row sits on the column the prose is set on (5f1e566)
+- A "where am I" answer carries a Maps link of its own: the position becomes a source row that opens in Maps with the reader's own place pinned, the exit the places and travel-time tools already gave, and a coarse fix says so in the row (ad90a8f)
+- The preset editor asks for an icon in seven groups named for what a preset is for: schedule and tasks, places and travel, web and research, writing and talk, code and tech, thinking and making, and one band for the rest, each heading read in all 21 languages the app speaks (30f25bd)
 - A conversation is named only when the reader opens it or chats in it: a name it already carries is left alone unless the conversation has genuinely grown, and the history list no longer renews stale titles by itself (8f1203f)
 - Naming no longer runs into a ceiling of six requests an hour: a conversation the reader opens and that is owed a name gets one, and the wait after a conversation falls quiet is ten minutes instead of fifteen
 - A conversation owed a name is named as soon as the app is back in front: the owed name and its deadline survive the app being suspended or killed, so a reply that finished in the background is named on the next visit instead of waiting to be reopened (8247cca)
@@ -340,6 +347,20 @@ All notable changes to BayesChat are recorded in this file.
 
 ### Fixed
 
+- The Pro paywall now keeps the permanent unlock button tappable even when the first price load fails, retries a failed price load once, and hides the trial button until the account's entitlements are settled, so a paying reader is not blocked from buying (96438d7)
+- A refunded trial now ends at once and cannot start again; a refund or account switch is re-checked when the app returns to the front; Restore Purchase also brings a trial back; and a Pro owner no longer sees the trial button or gets a trial-ended notice (56bdc6d)
+- Test settings left behind by a development build no longer reach the shipping app: the shortened title cooldown is ignored, a half-finished first-run replay is cleared at launch, and the tool debug logs compile only for development (7c646eb)
+- The onboarding model picker now opens at once on iOS 17.5 instead of freezing: the panel closes through a closure handed to it by the page that opens it, and the setup guide opens it from the blank page's hosted view instead of the chat root (f89b908)
+- A conversation is named on two rules instead of a pile: one already named needs five more reader turns, one never named needs its cooldown to have passed, and opening it only queues it, so a chat opened right after its first answer waits out the same cooldown (3235fa7)
+- Every onboarding step is now marked and stored the moment its own action finishes, and a launch reads the marks off what the install already contains, so an account that has been chatting for weeks is no longer offered the "Send a Message" card the way a fresh install is (d74e8bb)
+- The setup guide and the "Send a Message" card no longer come back after they were done: the record of the step outlives a launch that cannot resolve a model, and a restored conversation no longer retires the card for a reader who never saw it (d74e8bb)
+- A model picked on the blank page is now remembered by the tap itself: the picker writes the blank page's default at the moment of the choice instead of waiting on a change notification whose timing could swallow it, so a relaunch landing on a blank page no longer returns nothing selected (ac58605)
+- The card a question arrives on now carries its form as soon as the questions can be read, instead of waiting for the app to park the call: the model no longer sits on a card with nothing to answer, and the row of work around it opens in the same step (7df91c8)
+- A question's own words reach the page as the model writes them rather than on a 200ms beat, so the form appears while it is being asked instead of after (7df91c8)
+- A question card that never comes back from the app is handed back to the reader instead of staying dimmed and unclickable for the rest of the turn, and Stop closes every question that is waiting rather than the one the loop happened to reach (7df91c8)
+- Two conversations that fall quiet before the reader returns are both named on his next visit: the waiting names are kept as a queue now rather than one slot, so the newer chat no longer replaces the older one and leaves it unnamed until he opens it
+- A reply that died mid tool-run keeps its way back: reopening the conversation no longer folds the stopped round away with its Continue button, and pressing the button takes it off the row instead of leaving it there (6866eb4)
+- The three dots that wait for an answer start on the same column as the words below them and the row of work above, instead of two pixels left of both (5117907)
 - The row of pages behind a reply now stays when the answer finishes: the check for "still being typed" ran before the finished mark was set, so the row was removed at the end of every streamed reply and only came back when the chat was reopened (0280fef)
 - The What's New card now shows for the current release: it was registered under a two-part version while the app reports a three-part one, so the lookup missed, and release builds never showed it while the label read 2.0 where the store says 2.0.0 (d98ff01)
 - The share sheet now appears after batch HTML and Markdown exports: they finish before the export menu's dismissal is over, and presenting into that race showed nothing while a retry stacked the sheet up to three times; the share waits for a settled window and presents once (32d4856)
