@@ -264,21 +264,21 @@ The product promise is verifiable, not just stated.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/iphone-02-any-model.webp" width="240" alt="The Choose Provider sheet on iPhone: OpenAI Compatible, OpenAI, Anthropic, Google Gemini, OpenRouter, Mistral, xAI, Groq, DeepSeek, Together AI and Fireworks AI, each with its own base URL">
-  <img src="docs/screenshots/iphone-03-chat-preset.webp" width="240" alt="The new-chat screen on iPhone with Chat Preset chips — Daily Talk, Stock Analyst, Email Polish and Fact Check — above a composer set to Stock Analyst and auto/deepseek-v4-pro">
-  <img src="docs/screenshots/iphone-04-any-tool.webp" width="240" alt="Editing an MCP server on iPhone: the exa URL, Validate and Fetch Tools reporting Connected with three tools fetched, and a switch on each of them">
+  <img src="docs/screenshots/iphone-02-calendar.webp" width="240" alt="A chat on iPhone listing this week's events in a table, and a Change in Calendar? sheet offering to move Team building to Thu 17 Dec, with a correction field and Don't change / Proceed">
+  <img src="docs/screenshots/iphone-03-asks-first.webp" width="240" alt="An ask_user form on iPhone with three questions — which Thursday, all day or a time, which calendar — each with chips and a Skip option, under a two-tool work trace">
+  <img src="docs/screenshots/iphone-04-cited-answer.webp" width="240" alt="A web-search answer on iPhone about Lufthansa carry-on rules with numbered citation markers, above a Sources sheet listing three lufthansa.com pages">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/iphone-05-memory.webp" width="240" alt="The Memory screen on iPhone: Enable Memory switched on, two saved memories marked Yours, 2 of 100 used">
-  <img src="docs/screenshots/iphone-06-background.webp" width="240" alt="The iPhone lock screen while BayesChat keeps working: a reply still running in the Dynamic Island, and the notification that it finished below">
-  <img src="docs/screenshots/iphone-07-controls.webp" width="240" alt="Two iPhone parameter screens: the reasoning levels — Auto, Off, Low, High, Max — and session parameters with temperature, top P and the send-parameters switch">
+  <img src="docs/screenshots/iphone-05-any-model.webp" width="240" alt="The Choose Provider sheet on iPhone: OpenAI Compatible, OpenAI, Anthropic, Google Gemini, OpenRouter, Mistral, xAI, Groq, DeepSeek, Together AI and Fireworks AI, each with its own base URL">
+  <img src="docs/screenshots/iphone-06-chat-preset.webp" width="240" alt="The new-chat screen on iPhone with Chat Preset chips — Daily Talk, Stock Analyst, Email Polish and Fact Check — above starter questions and a composer set to Stock Analyst and auto/deepseek-v4-pro">
+  <img src="docs/screenshots/iphone-07-memory.webp" width="240" alt="Two iPhone screens: a Remembered capsule over a loan-payment answer in the composer, and the Memory list with Enable Memory on and two saved entries marked Yours, 2 of 100 used">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/iphone-08-rendering.webp" width="240" alt="A streamed answer about gradient descent on iPhone: a LaTeX display equation, a bold section heading, a bullet list and 83.8 tok/s under the reply">
-  <img src="docs/screenshots/iphone-09-your-colors.webp" width="240" alt="The Appearance screen on iPhone: Standard, Sepia, Solarized and Rosé Pine themes, a font-size slider, ten accent colours and a custom one">
-  <img src="docs/screenshots/iphone-10-sepia.webp" width="240" alt="A conversation about Patagonia rendered entirely in sepia, with a photo and the token and latency row under the reply">
+  <img src="docs/screenshots/iphone-08-background.webp" width="240" alt="The iPhone lock screen while BayesChat keeps working: a reply still running in the Dynamic Island and the matching Live Activity notification below">
+  <img src="docs/screenshots/iphone-09-controls.webp" width="240" alt="Two iPhone parameter screens: the reasoning levels — Auto, Off, Low, High, Max — and session parameters with temperature, top P and the send-parameters switch">
+  <img src="docs/screenshots/iphone-10-rendering.webp" width="240" alt="A streamed answer about gradient descent on iPhone: LaTeX display equations, bold section headings, a bullet list and a 83.8 tok/s row under the reply">
 </p>
 
 ## Everything else

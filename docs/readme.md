@@ -67,21 +67,24 @@ repeats the header instead of adding to it.
 The nine frames under `## Screenshots` are the same generated App Store pages the
 hero comes from, one row of three per idea:
 
-| README file | Landing source (`promo/appstore/2026-11-19/screens/`) | What it shows |
+| README file | Landing source (`promo/appstore/2026-12-12/screens/`) | What it shows |
 | --- | --- | --- |
-| `iphone-02-any-model.webp` | `iphone/02-any-model.png` | The provider sheet |
-| `iphone-03-chat-preset.webp` | `iphone/03-chat-preset.png` | Chat Presets |
-| `iphone-04-any-tool.webp` | `iphone/04-any-tool.png` | An MCP server, validated |
-| `iphone-05-memory.webp` | `iphone/05-memory.png` | Memory |
-| `iphone-06-background.webp` | `iphone/06-background.png` | A background run, live in the Dynamic Island |
-| `iphone-07-controls.webp` | `iphone/07-controls.png` | Reasoning levels and session parameters |
-| `iphone-08-rendering.webp` | `iphone/08-rendering.png` | LaTeX, headings and lists as they stream |
-| `iphone-09-your-colors.webp` | `iphone/09-your-colors.png` | Themes, font size and accent colours |
-| `iphone-10-sepia.webp` | `iphone/10-sepia.png` | Sepia, on a whole conversation |
+| `iphone-02-calendar.webp` | `iphone/02-calendar.png` | The calendar, changed from chat |
+| `iphone-03-asks-first.webp` | `iphone/03-asks-first.png` | An ask_user form before acting |
+| `iphone-04-cited-answer.webp` | `iphone/04-cited-answer.png` | A cited web-search answer |
+| `iphone-05-any-model.webp` | `iphone/05-any-model.png` | The provider sheet |
+| `iphone-06-chat-preset.webp` | `iphone/06-chat-preset.png` | Chat Presets |
+| `iphone-07-memory.webp` | `iphone/07-memory.png` | Memory |
+| `iphone-08-background.webp` | `iphone/08-background.png` | A background run, live in the Dynamic Island |
+| `iphone-09-controls.webp` | `iphone/09-controls.png` | Reasoning levels and session parameters |
+| `iphone-10-rendering.webp` | `iphone/10-rendering.png` | LaTeX, headings and lists as they stream |
 
-**`iphone-01-cover.webp` is deliberately absent.** The cover page repeats the
-wordmark, the four feature chips and the tagline, and the hero above already says
-all of it — nine frames leave the section at exactly three rows of three.
+**`iphone-01-tools.webp` is deliberately absent.** The cover page repeats the
+wordmark, the feature chips and the tagline, and the hero above already says
+all of it. **`iphone-11-your-colors.webp` is also absent**, cut to keep the
+section at three rows of three — the appearance settings were shown in the
+2026-11-19 batch and are not a 2.0 headline. If a tenth frame is ever wanted,
+it is the one to bring back, as a fourth row.
 
 Each frame is displayed at 240 px, so it ships at 480 px — 2× — and that is where
 the 20–45 KB per file comes from. Re-export after a new batch lands:
@@ -91,11 +94,11 @@ python3 - <<'PY'
 from pathlib import Path
 from PIL import Image
 
-src = Path.home() / "git/bayeschat-landing/promo/appstore/2026-11-19/screens/iphone"
+src = Path.home() / "git/bayeschat-landing/promo/appstore/2026-12-12/screens/iphone"
 out = Path("docs/screenshots")
-for page in ["02-any-model", "03-chat-preset", "04-any-tool", "05-memory",
-             "06-background", "07-controls", "08-rendering", "09-your-colors",
-             "10-sepia"]:
+for page in ["02-calendar", "03-asks-first", "04-cited-answer", "05-any-model",
+             "06-chat-preset", "07-memory", "08-background", "09-controls",
+             "10-rendering"]:
     im = Image.open(src / f"{page}.png").convert("RGB")
     im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS).save(
         out / f"iphone-{page}.webp", "WEBP", quality=82, method=6)
@@ -111,7 +114,8 @@ and at 240 px wide that headline is still legible.
 
 Alt text describes what is on the screen, never the headline printed above it.
 The headline is visible text; repeating it in `alt` only makes the section longer
-for a screen reader. See the existing nine for the register.
+for a screen reader. See the existing nine for the register. (Note the 08-background
+frame is a rendered mock of the film's lock-screen scene, not a live screenshot.)
 
 ## The Chinese README
 
