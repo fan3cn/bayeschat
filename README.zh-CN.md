@@ -55,6 +55,28 @@
 
 ---
 
+## 截图
+
+<p align="center">
+  <img src="docs/screenshots/iphone-02-calendar.webp" width="240" alt="iPhone 上的对话列出本周日程表格，下方是 Change in Calendar? 确认面板：把 Team building 移到 12 月 17 日周四，带纠正输入框与 Don't change / Proceed 两个按钮">
+  <img src="docs/screenshots/iphone-03-asks-first.webp" width="240" alt="iPhone 上的 ask_user 表单，三个问题——哪个周四、全天还是设时间、放哪个日历——每题带选项胶囊和 Skip，上方是两步工具调用轨迹">
+  <img src="docs/screenshots/iphone-04-cited-answer.webp" width="240" alt="iPhone 上关于汉莎登机行李规则的联网搜索结果：带编号引用的回答，下方 Sources 面板列出三条 lufthansa.com 来源">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/iphone-05-any-model.webp" width="240" alt="iPhone 上的 Choose Provider 面板：OpenAI Compatible、OpenAI、Anthropic、Google Gemini、OpenRouter、Mistral、xAI、Groq、DeepSeek、Together AI 与 Fireworks AI，各自带着自己的接口地址">
+  <img src="docs/screenshots/iphone-06-chat-preset.webp" width="240" alt="iPhone 上的新建对话界面：Daily Talk、Stock Analyst、Email Polish、Fact Check 预设胶囊，下方是引导问题，输入框已切到 Stock Analyst 与 auto/deepseek-v4-pro">
+  <img src="docs/screenshots/iphone-07-memory.webp" width="240" alt="两张 iPhone 画面：贷款回答上方浮现 Remembered 胶囊，以及记忆列表页——Enable Memory 已开启，两条标记为 Yours 的记忆，已用 2/100">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/iphone-08-background.webp" width="240" alt="iOS 锁屏，BayesChat 仍在后台工作：灵动岛与下方 Live Activity 卡片都显示仍在运行的回复">
+  <img src="docs/screenshots/iphone-09-controls.webp" width="240" alt="两张 iPhone 参数界面：Auto、Off、Low、High、Max 五档推理强度，以及含温度、Top P 与参数开关的会话参数页">
+  <img src="docs/screenshots/iphone-10-rendering.webp" width="240" alt="iPhone 上流式输出的回答：LaTeX 独立公式、加粗小标题、要点列表，回复下方显示 83.8 tok/s">
+</p>
+
+---
+
 ## BYOK：任意服务商，本地或云端都行
 
 把 BayesChat 指向你已经在付费的服务上，并在一个地方统一管理它们。
@@ -224,26 +246,6 @@ MCP 是你自己带来的工具。这十六个是应用里本来就有的 ——
 - 导出与备份你的数据，随时带走，不必征求任何人同意
 
 ---
-
-## 截图
-
-<p align="center">
-  <img src="docs/screenshots/iphone-02-calendar.webp" width="240" alt="iPhone 上的对话列出本周日程表格，下方是 Change in Calendar? 确认面板：把 Team building 移到 12 月 17 日周四，带纠正输入框与 Don't change / Proceed 两个按钮">
-  <img src="docs/screenshots/iphone-03-asks-first.webp" width="240" alt="iPhone 上的 ask_user 表单，三个问题——哪个周四、全天还是设时间、放哪个日历——每题带选项胶囊和 Skip，上方是两步工具调用轨迹">
-  <img src="docs/screenshots/iphone-04-cited-answer.webp" width="240" alt="iPhone 上关于汉莎登机行李规则的联网搜索结果：带编号引用的回答，下方 Sources 面板列出三条 lufthansa.com 来源">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/iphone-05-any-model.webp" width="240" alt="iPhone 上的 Choose Provider 面板：OpenAI Compatible、OpenAI、Anthropic、Google Gemini、OpenRouter、Mistral、xAI、Groq、DeepSeek、Together AI 与 Fireworks AI，各自带着自己的接口地址">
-  <img src="docs/screenshots/iphone-06-chat-preset.webp" width="240" alt="iPhone 上的新建对话界面：Daily Talk、Stock Analyst、Email Polish、Fact Check 预设胶囊，下方是引导问题，输入框已切到 Stock Analyst 与 auto/deepseek-v4-pro">
-  <img src="docs/screenshots/iphone-07-memory.webp" width="240" alt="两张 iPhone 画面：贷款回答上方浮现 Remembered 胶囊，以及记忆列表页——Enable Memory 已开启，两条标记为 Yours 的记忆，已用 2/100">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/iphone-08-background.webp" width="240" alt="iOS 锁屏，BayesChat 仍在后台工作：灵动岛与下方 Live Activity 卡片都显示仍在运行的回复">
-  <img src="docs/screenshots/iphone-09-controls.webp" width="240" alt="两张 iPhone 参数界面：Auto、Off、Low、High、Max 五档推理强度，以及含温度、Top P 与参数开关的会话参数页">
-  <img src="docs/screenshots/iphone-10-rendering.webp" width="240" alt="iPhone 上流式输出的回答：LaTeX 独立公式、加粗小标题、要点列表，回复下方显示 83.8 tok/s">
-</p>
 
 ## 其他功能
 
