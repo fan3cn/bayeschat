@@ -4,7 +4,7 @@ All notable changes to BayesChat are recorded in this file.
 
 ## [2.0.1] - 2026-12-25
 
-<!-- build 135 | since 2.0.0 (7f99b33) | 7f99b33..932d2eb | 85 commits -->
+<!-- build 136 | since 2.0.0 (7f99b33) | 7f99b33..2f5a271 | 88 commits -->
 
 ### New Features
 
