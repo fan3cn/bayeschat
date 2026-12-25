@@ -1,0 +1,22 @@
+Release date: December 25, 2026
+
+
+Highlights:
+• Share the turns you pick — Conversations can now be shared as a long image. The share icon on a finished reply opens a picker with that turn selected; choose the rest, tap Next, and export as a long image, Markdown, HTML or PDF.
+• Import chats from other apps — Settings -> Data -> Import Chat History lists supported apps, including Kelivo, and choosing one opens its official export, processed on the device only. Imported chats keep text, reasoning, timestamps, pictures and documents.
+• MCP server directory — A directory of recommended MCP servers for search, page reading, maps and developer tools. Each row opens a guided connect that says where your words travel, links to where the key is made, and proves the server answers before saving.
+• Weather, built in — A built-in weather tool reads current conditions and a short daily forecast for any place or your position from Open-Meteo, with no key or account. Reply cards show the place, live temperature, feels-like, humidity, wind and the next days.
+• Map links open as cards — A map link in a reply becomes a tappable card with the place, a map preview when coordinates are present, and a button that opens it in Amap, Apple Maps, Google Maps or Baidu Maps.
+• Reply footer and Reply Statistics — The reply footer now carries Reply Statistics, copy, share and a more menu with retry and delete. Figures moved into the Reply Statistics panel, and deleting a message asks for confirmation in a system alert.
+• Prose typography — Replies draw in Regular weight with softer near-black ink on light themes, and line height follows the text size. Headings, paragraphs, lists, quotes, code and tables share one rhythm, and bullets and heading levels gain spacing.
+• Portable HTML and PDF exports — HTML is one offline file with inlined math fonts and print styles; PDF is paginated A4 with page numbers. Images, HTML and PDF carry weather and map cards and end with one footer line showing the timestamp then the model.
+• Complete Custom JSON — Custom JSON export writes the whole conversation — settings, presets, compaction summary, message IDs, reasoning signatures, tool calls, sources and part order — so an export imports back intact. Version 2 adds attachments with base64 data, name, MIME type and document text.
+• A simpler Data screen — Settings -> Data is now two rows: Export & Import, one page for exporting and importing conversations, and Backup & Restore. The Model Catalog moved to About.
+• Save documents from previews — Document previews carry a Save button like the picture viewer: the toolbar hands the file to the system share sheet, so documents reach Files and other apps like pictures do.
+
+Also in this update:
+• Turn picker rows wear one check ahead of the prompt, the history panel gives a soft tap as it opens and closes (following Haptic Feedback), the send button is a 36-point disc, and citation fixes leave internal pointers and image links out.
+• Imported chats wear one native import mark, source chips scroll without dragging the sidebar, Chatbox backups keep their own times and pictures, and DeepSeek, ChatGPT, Grok and Open WebUI marks stay visible in dark themes.
+• On Launch is gone: a cold start always opens a blank new chat, and a running app reopens where you left it. The Imported filter drops All Sources, and import screens no longer show skip counts or the privacy caption.
+• PDF exports no longer add blank pages, code blocks in shared images and PDFs wrap instead of clipping, shares hand the system a temporary PNG, and abandoned backup, import and export files are cleaned up.
+• Switching between light and dark with the system now updates the whole page at once, the import flow and paywall use the app's themed surfaces, and the Amap mark in the MCP directory is a circle.

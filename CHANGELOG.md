@@ -2,6 +2,77 @@
 
 All notable changes to BayesChat are recorded in this file.
 
+## [2.0.1] - 2026-12-25
+
+<!-- build 135 | since 2.0.0 (7f99b33) | 7f99b33..932d2eb | 85 commits -->
+
+### New Features
+
+- Exporting conversations as Custom JSON now writes the full conversation, including settings, preset names, compaction summary, message IDs, reasoning signatures, tool calls with web sources and part order, so a BayesChat export imports back intact
+- Share is now a turn picker: the share icon on any finished reply opens selection mode with that turn picked, tapping a turn toggles it, Select All in the header picks the rest, and the picked turns export as a long image or Markdown, HTML and PDF (e7ecc83)
+- A shared long image is laid out at phone width and rendered at 3x, so its type, line length and code blocks match the chat when the image is viewed on a phone (e7ecc83)
+- Document previews now carry a Save button like the picture viewer's: the toolbar hands the open file to the system share sheet, so documents reach Files and other apps just like pictures do (957ab13)
+- Imported Chatbox conversations now carry their document attachments too: each file keeps its original name, its untouched bytes and the text Chatbox's own parser extracted for its model, so documents open, preview and continue like any other (638c91a)
+- The Custom JSON import format now carries files: version 2 adds an optional attachments list of base64 data plus name, MIME and, for a document, the text its model saw, so converted chats keep their pictures and documents too (d9adfb2)
+- Chats from other apps can now be imported: Settings -> Data -> Import Chat History lists the supported apps, and choosing one opens a picker for that app's official export; the file is processed on the device only (fe7dd90)
+- An imported conversation keeps its text, reasoning, model notes and timestamps and continues like any other chat; a documented Custom JSON format covers data from apps the list does not (fe7dd90)
+- The history surface now gives a soft tap as it opens and closes, on both the sidebar column and the phone's drawer: the system's own impact, once the panel has come to rest, so a drag that springs back says nothing, and it follows the existing Haptic Feedback switch (44146ee)
+- The MCP screen now carries a directory of recommended servers (search, page reading, maps and developer tools). Each row is one tap from a guided connect that says where your words travel, links to where the key is made, and proves the server answers before it is saved
+- With no MCP server added, the plus in the tool picker opens that directory instead of a blank form, meeting the reader at the moment the model needs a tool they do not have
+- The tool pickers' empty MCP state now wears the app's tool mark and a row of the directory's server logos, so an empty section reads as MCP at a glance
+- A map link in a reply now draws as a tappable card: the place, a map preview when the link carries coordinates, and a button that opens it in Amap, Apple, Google or Baidu Maps; an Amap link falls back to Amap's web page when the app is not installed (1e006dc)
+- Imported chats now carry their images when the export package contains them: DeepSeek's current export, ChatGPT, Grok and Chatbox backups restore the pictures; exports that hold only file references (Claude, Open WebUI, LobeChat, NextChat, TypingMind) import as text only
+- A built-in weather tool now ships with the app: current conditions and a short daily forecast for any place or for the user's position, read from Open-Meteo with no key or account to set up (505e61b)
+- Weather answers can now carry a card: the model places a weather card where it wants it in the reply, showing the place, the live temperature, feels-like, humidity, wind and the next days, drawn in the body like the map link card, with all the words around it still written by the model (505e61b)
+- Weather cards can now carry an hourly forecast too: ask about the next few hours and the tool reads them hour by hour, and the card grows an hourly strip of temperatures and rain chances (505e61b)
+- Kelivo backups can now be imported: Settings -> Data -> Import Chat History lists Kelivo and accepts its backup file, restoring each conversation's active version, text, reasoning, model notes and timestamps (932d2eb)
+
+### Changed
+
+- Exported images, HTML and PDF now carry the reply's cards too: a weather marker becomes the forecast card and a map link becomes its card with place and action, instead of a dead marker or a bare URL; HTML keeps the live map preview, while PDF and the share image freeze it into a static image first
+- Exported replies in images, HTML and PDF end with one footer line showing the timestamp then the model, wrapping if it outgrows the line and leaving out Chat Preset, prompt preset and provider names because they are private configuration rather than part of the shared conversation
+- Sharing is now two steps: the share icon opens the turn picker with a floating bar holding the picked count and a Next button, and Next opens a separate format sheet listing Image, Markdown, HTML and PDF with a short description of each
+- In the share turn picker each turn wears one check ahead of its prompt, so picking the user's bubble picks the question and its answer together and a failed or interrupted reply still leaves the question selectable
+- The send button is now a 36-point disc with a thin round-capped arrow: a neutral grey disc with a white glyph while the field is empty, and the accent colour once there is something to send, instead of the accent circle faded to 40%
+- A reply's figures moved from the footer's model line into a statistics button that opens Reply Statistics as its own panel
+- The reply footer now carries four solid 14-point buttons (pie-chart statistics, copy, share and a more menu) at compact spacing; the more menu opens right above its button, and retry and delete live inside it, the same system menu a long-pressed prompt opens
+- Deleting a message now asks for confirmation in a system alert with Cancel and Delete side by side, instead of a hand-drawn card at the bottom of the screen
+- HTML and PDF exports are now portable documents: HTML is one offline file with inlined math fonts and print-ready styles, PDF is paginated A4 with page numbers, and both put the brand at the top without a bottom footer (e7ecc83)
+- The history list's Export action now reads Share and offers a long image for one conversation alongside Markdown, HTML and PDF (e7ecc83)
+- Settings -> Data is two rows now: Export & Import, one page for the export and the import of conversations, and Backup & Restore; the Model Catalog moved to About (cf431df)
+- Tapping the selected source chip in the history's Imported filter now clears it: the list goes back to all imported conversations, and tapping another source switches straight over (10495f6)
+- An imported conversation's history mark is now a single icon at the head of the title line: the source app's logo with a mini import arrow on its corner, replacing the capsule under the title; the row's time returns to the title line, and row separators now run the full width of the list (318d08d)
+- Imported conversations in the history list all wear the native tray-arrow import glyph in the favourites star's style instead of their source app's logo, and the history's Imported chip and the chat header wear the same glyph (0d3051e)
+- Replies now draw in Regular weight with a softer near-black ink on light themes, and their line height now scales with the chosen text size instead of a fixed ratio (3f7638b)
+- Spacing inside an answer is now owned by the block above: headings, paragraphs, lists, quotes, code blocks and tables share one gap below, so space no longer doubles between blocks and streaming answers no longer shift when they settle (3f7638b)
+- The MCP directory's badge for optional-key servers now reads Key recommended instead of Key optional, recommending the key rather than treating it as skippable (eec93de)
+
+### Fixed
+
+- Exported images and PDFs now draw a complete map preview on a map card instead of capturing the embed's placeholder grid before the map is drawn, shaded to match the export's light or dark palette instead of the device appearance
+- Map cards for links that carry only coordinates now name the place through an on-device lookup instead of showing the bare latitude and longitude pair
+- A pointer a tool returns instead of a web page no longer counts as a page the answer read: GitHub's file reader and Firecrawl's retained results hand data over as internal addresses, and those no longer appear as empty citation rows (5dc6e64)
+- Sharing a rendered conversation image now hands the system sheet a temporary PNG file instead of a raw image, so the sheet's header shows the image preview and filename rather than the app icon
+- PDF exports no longer leave a blank page before long replies or an empty trailing page: the PDF layout flows as ordinary blocks instead of unbreakable flex rows
+- Code blocks in shared images and PDFs now wrap instead of being clipped at the card edge, so long lines arrive whole (e7ecc83)
+- Dead copies of backups, imports and exports no longer pile up in temporary storage: files a killed backup or an unfinished share left behind, including the unencrypted half of an encrypted backup, are now removed at launch and when each job ends, so storage stops creeping up (590c240)
+- LobeChat v7 exports no longer count their container sessions as skipped conversations: the sessions that hold the imported topics are containers, not conversations of their own (52008e5)
+- The history's imported-source chips no longer let a sideways drag slide the sidebar away: the source bar under the Imported filter now claims its own drags for scrolling, exactly like the preset chip bar above it already did (52b3e51)
+- Chatbox imports now keep the conversations' own times: sample conversations that ship with Chatbox carry zeroed message timestamps, so those sessions now show the creation date Chatbox recorded for them instead of the moment of import (e98b378)
+- Chatbox backups now restore the pictures they carry: the backup's resource list keys each picture under a name the importer never looked for, so referenced pictures were skipped and the imported conversation showed text only (e98b378)
+- Following the system between light and dark no longer leaves the page in two appearances at once: the title bar and the page behind the input box stayed in the old one while the conversation had already switched, until the app was reopened or the system appearance toggled again
+- A photo in a tool's result no longer counts as a page the answer read: image addresses from place searches stay out of the citation row, so one map search no longer fills it with picture links (5e3d6b1)
+- DeepSeek, ChatGPT, Grok and Open WebUI's marks no longer vanish on a dark theme: the import page's app list and the history list's imported-from badge draw them in the theme's text color instead of the flat black their assets ship (447e9e6)
+- Amap's mark in the MCP directory is now a circle like the rest of the list: its asset was a transparent canvas holding a rounded-square mark, so the circular clip cut its corners into an N-sided outline; the mark now fills its canvas and clips to a disc (97e1b8e)
+- The pages that drew the system's colors now wear the app's theme: the import flow's source list, guide sheets, preview, completion panel and the paywall all sit on the themed canvas and surfaces (a4cc551)
+
+### Removed
+
+- The import screens no longer show skip counts: the preview's combined total and the result panel's row counted different things and disagreed with each other, and what they counted (empty shells, retired regeneration branches, empty responses) is nothing a reader can act on (0d6cfb0)
+- The On Launch setting is gone. A cold start now always opens a blank new chat, and when the app is still running it reopens exactly where you left it, whether that was the conversation or the blank page (23dad01)
+- The history's Imported filter no longer shows an "All Sources" chip under the main bar: the Imported chip already is that state, and the extra chip lit up at the same time as a picked source app (10495f6)
+- The import page no longer ends with the caption "Your files never leave this device." under the Custom JSON section; the list simply ends with its rows (3d7bbb0)
+
 ## [2.0.0] - 2026-12-12
 
 <!-- build 72 | since 1.1.9 (4a67897) | 4a67897..fb0b52d | 484 commits -->
