@@ -39,6 +39,7 @@ All notable changes to BayesChat are recorded in this file.
 - Deleting a message now asks for confirmation in a system alert with Cancel and Delete side by side, instead of a hand-drawn card at the bottom of the screen
 - HTML and PDF exports are now portable documents: HTML is one offline file with inlined math fonts and print-ready styles, PDF is paginated A4 with page numbers, and both put the brand at the top without a bottom footer (e7ecc83)
 - The history list's Export action now reads Share and offers a long image for one conversation alongside Markdown, HTML and PDF (e7ecc83)
+- Export Chat History now offers Image for any selection: one conversation opens as one long PNG, and several conversations are each rendered as a long PNG and bundled into one zip (8d90c77)
 - Settings -> Data is two rows now: Export & Import, one page for the export and the import of conversations, and Backup & Restore; the Model Catalog moved to About (cf431df)
 - Tapping the selected source chip in the history's Imported filter now clears it: the list goes back to all imported conversations, and tapping another source switches straight over (10495f6)
 - An imported conversation's history mark is now a single icon at the head of the title line: the source app's logo with a mini import arrow on its corner, replacing the capsule under the title; the row's time returns to the title line, and row separators now run the full width of the list (318d08d)
