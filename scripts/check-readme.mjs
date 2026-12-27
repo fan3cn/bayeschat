@@ -48,10 +48,9 @@ const PINS = {
   // docs/readme.md for the regeneration command.
   'docs/brand/icon.png': '00b7729cd21594d2f374604f6afedc651d508b2d45bc420557c52ee497256d94',
   'docs/brand/icon-dark.png': 'e7e07501944acce924d8cde6e944711810598c4334203b16da4d632453a9ed9b',
-  // The App Store search card, downscaled to 2× its 860px display width. Source
-  // of truth is bayeschat-landing's promo/appstore/2026-11-19/screens/search/
-  // search-3x2.png; see docs/readme.md for the resize command.
-  'docs/brand/hero-3x2.webp': '0124a59d1ecebf7b2907a3d9e6d9a5969f0b61569845f90dbecafeb2d63d3a4a',
+  // The 3:2 README hero cards — current positioning, set in Geist (EN) and PingFang SC (ZH).
+  'docs/brand/hero-3x2.webp': '097b94355269b2b4a782a22ed6d1f94011e15532b85d5b6a7829393873795055',
+  'docs/brand/hero-3x2.zh.webp': '86a0be082f01f0dd0345f424241776f75687c15e3d4ea6f2db0d9f158361683e',
   // Apple's own "Download on the App Store" badge, unmodified.
   'docs/brand/app-store.svg': 'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f',
 };

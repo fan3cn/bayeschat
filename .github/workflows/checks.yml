@@ -1,0 +1,22 @@
+name: Docs checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Version badge matches release.json
+        run: node scripts/sync-version-badge.mjs --check
+      - name: README artwork and claims
+        run: node scripts/check-readme.mjs
+      - name: features.json, FEATURES.md, WHATS_NEW.md and README alignment
+        run: node scripts/check-features.mjs

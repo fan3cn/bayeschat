@@ -16,22 +16,25 @@ from a third-party server every time somebody loads it.
 | --- | --- |
 | `docs/brand/icon.png` | The app icon with its iOS corner mask baked in, for GitHub's light theme |
 | `docs/brand/icon-dark.png` | The same for `prefers-color-scheme: dark`, picked by `<picture>` |
-| `docs/brand/hero-3x2.webp` | The App Store search card — the app on iPhone, iPhone Duo and iPad — at 2× the 860 px it is displayed at |
+| `docs/brand/hero-3x2.webp` | The English 3:2 hero card — the app on iPhone, iPhone Duo and iPad — at 2× the 860 px it is displayed at |
+| `docs/brand/hero-3x2.zh.webp` | The Chinese 3:2 hero card used by `README.zh-CN.md` |
 | `docs/brand/app-store.svg` | Apple's own "Download on the App Store" badge, unmodified |
 | `docs/badges/*.svg` | The fact badges plus the website, watch-the-demo, Discord and X buttons, drawn here |
 | `docs/screenshots/iphone-*.webp` | The nine marketing frames in the Screenshots section, at 2× their 240 px display width |
 
 ## The hero image
 
-The image under the buttons is the App Store's search-result card, not a
-screenshot: it is the one piece of art that shows the app on all three devices at
-once. Its source of truth is the landing repo:
+The images under the buttons are the 3:2 README hero cards: one per language,
+showing the app on all three devices, with the current positioning copy set in
+Geist (English) and PingFang SC (Chinese) — the same faces as the App Store
+screenshot set. Their source of truth is the landing repo:
 
 ```
-promo/appstore/2026-11-19/screens/search/search-3x2.png    3840×2560
+promo/readme/hero-3x2-en.png    3840×2560  (python3 scripts/build-readme-hero.py)
+promo/readme/hero-3x2-zh.png    3840×2560
 ```
 
-and it is copied here as a 1720 px WebP — 2× the 860 px GitHub displays it at:
+and they are copied here as 1720 px WebPs — 2× the 860 px GitHub displays them at:
 
 ```bash
 python3 - <<'PY'
