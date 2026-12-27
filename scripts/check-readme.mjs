@@ -7,8 +7,8 @@
 // count, price, version — plus artwork. Nothing renders it in CI, so the ways
 // it can rot are exactly the ways a human would not notice:
 //
-//   1. The version badge keeps saying v1.1.4 after the changelog moved on. It is
-//      derived from CHANGELOG.md, so this check just re-derives it.
+//   1. The version badge keeps saying v1.1.4 after the release moved on. It is
+//      derived from release.json, so this check just re-derives it.
 //   2. A badge or logo file is renamed or deleted and the README shows a broken
 //      image on GitHub, where nobody reloads the page to look.
 //   3. The icon is replaced with a new one that lost its baked-in iOS corner
@@ -35,7 +35,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readmePath = path.join(root, 'README.md');
 const readme = readFileSync(readmePath, 'utf8');
 const readmeZh = readFileSync(path.join(root, 'README.zh-CN.md'), 'utf8');
-const changelog = readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+const releaseJson = readFileSync(path.join(root, 'release.json'), 'utf8');
 
 /** A screenshot is displayed at 240 px, so it ships at 2× that; anything past
  *  this is a full-resolution export that slipped through. */
@@ -59,14 +59,14 @@ const PINS = {
 const failures = [];
 const fail = (message) => failures.push(message);
 
-// 1. Version badge follows the changelog.
-const release = readRelease(changelog);
+// 1. Version badge follows release.json.
+const release = readRelease(releaseJson);
 const badgeFile = 'docs/badges/version.svg';
 if (!existsSync(path.join(root, badgeFile))) {
   fail(`${badgeFile} is missing`);
 } else if (readFileSync(path.join(root, badgeFile), 'utf8') !== renderVersionBadge(release)) {
   fail(
-    `${badgeFile} does not match CHANGELOG.md (v${release.version} · build ${release.build}); ` +
+    `${badgeFile} does not match release.json (v${release.version} · build ${release.build}); ` +
       'run node scripts/sync-version-badge.mjs'
   );
 }

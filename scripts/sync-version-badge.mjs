@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Regenerate docs/badges/version.svg from CHANGELOG.md.
+// Regenerate docs/badges/version.svg from release.json.
 //
-// The changelog is the one place a release is declared: its newest `## [x.y.z]`
-// heading carries the marketing version and its metadata comment carries the
-// build (`<!-- build 48 | ... -->`). Reading both here means the badge cannot
-// disagree with the notes, and the release step stays a copy plus two commands.
+// The technical CHANGELOG.md stays in the app repository and is not mirrored
+// here. release.json is the one small release fact this repository carries:
+// the marketing version and the build number for the latest release. The app
+// repository's release sync writes it; reading both here means the badge cannot
+// disagree with the release.
 //
 //   node scripts/sync-version-badge.mjs          # rewrite the badge
 //   node scripts/sync-version-badge.mjs --check  # exit 1 if it is stale
@@ -18,17 +19,27 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const changelogPath = path.join(root, 'CHANGELOG.md');
+const releasePath = path.join(root, 'release.json');
 const badgePath = path.join(root, 'docs/badges/version.svg');
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const INK = '#24292F';
 
-export function readRelease(changelog) {
-  const version = changelog.match(/^## \[(\d+\.\d+\.\d+)\]/m)?.[1];
-  const build = changelog.match(/^<!-- build (\d+) \|/m)?.[1];
-  if (!version) throw new Error('no "## [x.y.z] - date" heading found in CHANGELOG.md');
-  if (!build) throw new Error('no "<!-- build N | ... -->" metadata found under the newest release');
+export function readRelease(releaseJson) {
+  let data;
+  try {
+    data = JSON.parse(releaseJson);
+  } catch (error) {
+    throw new Error(`release.json is not valid JSON: ${error.message}`);
+  }
+  const version = String(data.version || '');
+  const build = data.build;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error('release.json needs a semantic version such as "2.0.1"');
+  }
+  if (!Number.isInteger(build) || build < 1) {
+    throw new Error('release.json needs an integer build number');
+  }
   return { version, build };
 }
 
@@ -50,7 +61,7 @@ export function renderVersionBadge({ version, build }) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const check = process.argv.includes('--check');
-  const release = readRelease(readFileSync(changelogPath, 'utf8'));
+  const release = readRelease(readFileSync(releasePath, 'utf8'));
   const expected = renderVersionBadge(release);
   let current = '';
   try {
@@ -63,7 +74,7 @@ if (isMain) {
     console.log(`version badge OK: v${release.version} · build ${release.build}`);
   } else if (check) {
     console.error(
-      `version badge is stale: CHANGELOG.md says v${release.version} · build ${release.build}.\n` +
+      `version badge is stale: release.json says v${release.version} · build ${release.build}.\n` +
         'Run: node scripts/sync-version-badge.mjs'
     );
     process.exit(1);

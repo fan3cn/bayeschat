@@ -14,7 +14,7 @@
   <img src="docs/badges/device.svg" alt="Runs on iPhone and iPad">
   <img src="docs/badges/languages.svg" alt="22 languages">
   <img src="docs/badges/pro.svg" alt="Pro is a one-time $14.99 purchase">
-  <img src="docs/badges/version.svg" alt="Version 1.1.7, build 55">
+  <img src="docs/badges/version.svg" alt="Version 2.0.1, build 136">
 </p>
 
 <p align="center">
@@ -42,14 +42,13 @@
 <p align="center">
   <a href="docs/"><code>Docs</code></a> &nbsp;
   <a href="#screenshots"><code>Screenshots</code></a> &nbsp;
-  <a href="CHANGELOG.md"><code>Changelog</code></a> &nbsp;
   <a href="release-notes/"><code>Release Notes</code></a> &nbsp;
   <a href="PROVIDERS.md"><code>Providers</code></a> &nbsp;
   <a href="#support"><code>Support</code></a> &nbsp;
   <a href="README.zh-CN.md"><code>简体中文</code></a>
 </p>
 
-**The official BayesChat repo** — news, docs and a changelog for every release.
+**The official BayesChat repo** — news, docs and release notes for every release.
 
 **Providers can be listed in BayesChat from this repo.** The built-in provider
 list is a public catalogue: if your endpoint speaks OpenAI Chat Completions or
@@ -81,243 +80,579 @@ and the submission steps (BayesChat 1.1.7 or later).
 
 ---
 
-## BYOK: any provider, local or cloud
+<!-- FEATURES:START — generated from features.json by scripts/build-readme-features.mjs; do not edit by hand -->
+## Features
 
-Point BayesChat at whatever you already pay for, and manage it from one place.
-Nothing is hardcoded — if an endpoint speaks a supported protocol, it works.
+Every capability below is generated from [`features.json`](features.json) — the same source renders the website's [feature page](https://bayeschat.xyz/features.html) and the in-app list. Edit the JSON, run `node scripts/build-readme-features.mjs`, and do not hand-edit this block.
 
-- **OpenAI** (Chat Completions and the Responses API), **Anthropic** (Messages),
-  **Google Gemini**, **OpenRouter**, plus any **OpenAI-compatible** endpoint
-- **Custom base URLs**, with the protocol detected from the URL you paste
-- **Local runtimes** — Ollama, LM Studio, llama.cpp server — including Ollama's
-  own `keep_alive` handling so your model stays warm between turns
-- **Per-provider custom headers**, with `{session_id}` and `{model_id}` placeholders.
-  This is what makes multi-protocol gateways usable: point a provider at OpenCode Go
-  (`https://opencode.ai/zen/go/v1`) or OpenCode Zen (`https://opencode.ai/zen/v1`), add
-  `x-opencode-session: {session_id}` once, and every conversation gets its own stable
-  session id. Each model on that gateway is then routed to the protocol it actually
-  speaks — Chat Completions, Anthropic Messages or OpenAI Responses — instead of one
-  wire format being forced on the whole endpoint.
-- **Live model lists** — the picker shows what your key can actually call, not a
-  hardcoded table
-- Keys live in the **Keychain**, never in plain files
+### BYOK & Providers
 
-## Add your provider
+#### BYOK — bring your own API key
 
-The list behind *Choose Provider* is a public catalogue, not a build-time
-constant: one pull request adds a row (and a mark), and it reaches people who
-already have the app — no App Store release.
+Connect OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, local or any OpenAI-compatible model with your own API key; keys stay in Apple Keychain and pay the provider directly.
 
-- [`PROVIDERS.md`](PROVIDERS.md) is the contract: the file format, the logo
-  rules, and what cannot be expressed as data.
-- Run `node scripts/check-providers.mjs` before opening the pull request; CI runs
-  the same check.
-- Requires **BayesChat 1.1.7 or later**. Older builds ship their own copy of the
-  list and never download it, so a newly added provider will not appear there.
+- Your own key, no token resale, no middleman
+- OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Ollama, LM Studio and any OpenAI-compatible endpoint
+- API keys and MCP tokens stored in Apple Keychain
 
-[Open a pull request →](https://github.com/fan3cn/bayeschat/compare)
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#byok)*
 
-## MCP: Plug in your AI into the real world
+#### OpenAI — Chat Completions and Responses API
 
-Most MCP tooling stops at the desktop. BayesChat connects to **remote MCP servers
-over Streamable HTTP** and runs their tools inside the conversation.
+Use OpenAI models through both the Chat Completions and the Responses API.
 
-- Add a server, choose **bearer token** or **custom headers**, then **Validate &
-  Fetch Tools** — you see the connection succeed and the tool list arrive
-- **Toggle tools individually**, so a server can expose twenty and the model only
-  gets the three you want
-- Every call renders **inline** with its arguments, latency, token delta and
-  result — expandable, copyable, cancellable
-- **Concurrent calls** within a round instead of a queue, **retry in place** when
-  one fails, and a **Continue** prompt when a model stops after calling tools
-  without writing its final answer
-- Long tool output is truncated intelligently instead of blowing out the context
+- Chat Completions
+- Responses API
 
-> iOS cannot spawn child processes, so **stdio servers don't apply**. Remote HTTP
-> servers do — and that's the whole design.
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#openai)*
 
-## Chat Presets: saved configuration, one tap to switch
+#### Anthropic — Messages API
 
-A preset is not a saved prompt. It's the entire configuration for one kind of
-task, switched in one tap.
+Use Claude models through the Anthropic Messages API with your own Anthropic key.
 
-- **Save the prompt, model, parameters, memory and tools as one reusable preset, then
-  switch presets in a single tap** — Translator to Research changes everything above
-  at once, not just the words of the prompt.
-- Prompt variables such as `{{current_date}}`, `{{current_time}}`, `{{current_weekday}}`,
-  `{{current_datetime}}`, `{{timezone}}` and `{{model_id}}` are resolved at send time.
-- A preset can inherit your global parameters or override them individually.
-- Each preset has its own icon and description; one can be marked as the default.
-- The composer only shows the parameters that differ from the defaults, so a tuned
-  preset looks different at a glance.
+- Anthropic Messages protocol
 
-## Memory: AI remembers you across chats
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#anthropic)*
 
-Memory is not a black box that quietly rewrites your prompt.
+#### Google Gemini
 
-- Learned from your conversations, then **merged under explicit capacity and
-  protection rules** instead of blindly appended
-- Every entry is **visible, editable and deletable** — you can fix what it got
-  wrong, or delete a single fact without wiping everything
-- Shown as a **pill in the composer** so you always know whether memory is active
-  for this conversation
-- Settles **inside the same run as the answer**, so a finished reply means the
-  memory is finished too
+Use Gemini models through Google's OpenAI-compatible endpoint with your own key.
 
-## Background tasks: leave the app, nothing stops
+- Google Gemini as a built-in provider
 
-Long answers and multi-step tool runs **keep going after you send the app to the
-background**, with progress on the **Lock Screen and in the Dynamic Island** —
-including a cancel control.
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#gemini)*
 
-- Built on iOS 26's continued-processing API, so the network stays alive instead
-  of being suspended
-- **Live Activity** shows what's running and how far along it is
-- **Opt-in notification** when it finishes; tapping it opens the conversation
-  that finished
-- Conversation title and memory updates are finished **inside the same background
-  run**, so nothing is half-written when you come back
-- On older iOS versions the app falls back to the normal background grace period
+#### Provider catalogue with live updates
 
-## Built-in tools: sixteen that need no key and no server
+A public catalogue lists OpenRouter, DeepSeek, Mistral, xAI, Groq, Together AI, Fireworks AI and more; new providers reach the app without an update.
 
-MCP is the tools you bring. These are the ones already in the app — **no API key,
-no server to add, no account**, switched on per family in the same picker as your
-MCP servers, so both can be running in one conversation.
+- Browse common providers without typing a base URL
+- Catalogue updates without an App Store release
+- Third parties can add a provider by pull request to the public repo
 
-- **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's
-  endpoint needs no key and answers with whole passages from the page, not the one
-  snippet a result list chose to show
-- **Read Page** opens the pages a search named or you linked, reads the text a
-  person would see, and reads PDFs on the device. A long page is read in windows,
-  so the answer is not stuck to its first screen
-- **Ask You** lets the model stop mid-answer and put up to four questions on a
-  card — options to pick or a field to type in — then carry on in the same turn
-  with what you chose
-- **Calendar** and **Reminders** read this iPhone's own events, lists and what is
-  due, and can write: a card shows the event or task, its hours, its list and its
-  account before anything is stored
-- **Location**, **Places** and **Travel Time** answer from the phone's own map
-  data, so "how long to the airport" comes back as a duration and a distance
-- Settings carries one policy for the writes: ask every time, only before a
-  deletion, or bypass and write without asking
+*Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#provider-catalog)*
 
-> **Web Search and Read Page are the only two that leave the device.** Calendar,
-> Reminders, Location, Places, Travel Time and Ask You read this iPhone and send
-> nothing anywhere. A page this phone cannot read may be handed to Exa, but that
-> switch is **off until you turn it on**.
+#### Local runtimes and OpenAI-compatible endpoints
 
-## Citations: an answer that names the page it used
+Point BayesChat at Ollama, LM Studio, llama.cpp server or any OpenAI-compatible URL, including custom base URLs and protocol detection.
 
-A reply that leans on the web says so, sentence by sentence.
+- Ollama with keep_alive handling
+- LM Studio, llama.cpp server and other OpenAI-compatible runtimes
+- Custom base URL; protocol detected from the URL you paste
 
-- A small number sits after each sentence that rests on a page, and the row under
-  the answer lists every page it read — the site's initial, its title and a line
-  of what it said
-- **Tapping a number opens that page**, and tapping the row lists them all in the
-  same order the answer cites them, so a number in a sentence and a number in the
-  list are the same page
-- It works for **any tool that returns pages**, not only one declared to be a
-  search engine: Exa, Tavily, Brave, AnySearch and a server you added later all
-  report their pages the same way
-- **An address the model wrote from memory is never marked** — a sentence can be
-  left without a number, but never given one that points somewhere the answer
-  never read
-- One switch under Settings › Chat turns the marks on or off, and storage is the
-  same either way: the sources are recorded whether or not they are drawn
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#local-models)*
 
-## Compact: fold a long conversation without losing it
+#### Custom providers and per-provider headers
 
-Context fills up. Compact is the answer that is not "start a new chat".
+Custom base URLs and per-provider headers with {session_id} and {model_id} placeholders make multi-protocol gateways work.
 
-- **Compact in the + menu** folds the conversation into one summary and leaves a
-  rule where it happened, stating what the fold was worth — 123K into 22K, say
-- The summary is sent as **its own block in front of your prompt**, and everything
-  after the cut goes as it was written
-- It **runs only when you ask**, never automatically, and never mid-reply
-- Long-running threads keep their opening, their decisions and the shape of the
-  work, instead of the model forgetting the middle of a months-long chat
+- Custom headers per provider
+- {session_id} and {model_id} placeholders expanded per request
+- Protocol detection for multi-protocol gateways
 
-## iCloud sync and backup: your keys and your chats, on your devices
+*Free · since 1.1.3 · [details](https://bayeschat.xyz/features.html#custom-providers)*
 
-Two switches, both off until asked for, and both leave your data on accounts you
-own rather than one we run.
+#### Live model list
 
-- **Key Sync** carries the provider keys and MCP tokens you typed to your other
-  devices signed in with the same Apple ID, through iCloud Keychain. Turning it
-  off **takes the shared copy back out** of iCloud instead of leaving it there
-- A backup is **one encrypted file in your own iCloud Drive**, one per device,
-  holding the chats, their photos at full resolution and the settings
-- It is locked to your iCloud Keychain by default, so it opens on your own devices
-  **without a password**; a manual export can be protected by a password instead,
-  so it opens anywhere
-- The file is **checked item by item before it is trusted**, and the restore screen
-  says when it was taken, on which device and what it holds, before anything is
-  replaced — merged or replacing everything, your choice
-- Restoring is **not** gated: a backup written during a trial, or after a plan
-  lapsed, is still restorable, because the file is your data
+The model picker shows the models your key can actually call, not a fixed table.
 
-## Smart titles: named for the conversation, not the first question
+- Fetches available models from the provider
 
-- Titles arrive **once a conversation has fallen quiet**, so a name describes the
-  topic it settled on rather than the question that opened it
-- Naming reads a **budgeted slice** — your first message, a summary and your last
-  few — so a long conversation costs no more to name than a short one
-- It runs on **a model of your choosing**, set once under the Auto-Summarize
-  Titles switch, and used even when another provider answered the conversation
-- **Long-press a conversation** in the history list to name it yourself or to ask
-  for the summarized title right away; **a name you type is never revisited**
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#live-model-list)*
 
-## Privacy: your data stays on your device
+#### Model catalogue and reasoning capabilities
 
-The product promise is verifiable, not just stated.
+Model details and reasoning capabilities come from models.dev data and the bundled reasoning catalogue, with smart endpoint detection for unknown models.
 
-- **No account, no sign-up, no identity** — nothing to log in to
-- Requests go to exactly two kinds of hosts: the provider endpoint you configured,
-  and the MCP servers you added. Nothing else
-- Conversations, presets and memory are stored **locally on the device**
-- API keys and MCP credentials in the **Keychain**
-- **No tracking, no analytics SDK, no third-party telemetry** — the app's privacy
-  manifest declares no collected data types and no tracking domains
-- Export and back up your data and take it with you, without asking anyone
+- Model catalogue from models.dev
+- Reasoning levels offered only when the model supports them
+- Smart detection reads an unknown endpoint's chat template and keeps the result
 
----
+*Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#model-catalog)*
 
-## Everything else
+#### Add your provider to the public catalogue
 
-| **Feature**              | **What it does** |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Reasoning and tools**  | `<thinking>` tags and `reasoning` / `thinking` fields parsed into their own collapsible block; tool calls expand to their arguments, latency, token delta and JSON result — both copyable |
-| **Parameters**           | Temperature · Top P · Top K · Min P · Max Tokens · reasoning effort (low / medium / high) · penalties · seed · stop sequences · raw provider JSON — every knob your provider exposes, no config files |
-| **Rendering**            | Markdown, KaTeX math, syntax-highlighted code and tables in one transcript surface that repaints only the streaming block — long answers stay smooth, with a typewriter reveal and lighter typography |
-| **Attachments**          | Photos, PDFs and text files — a PDF is read into the prompt as text, and a photo opens at its original resolution |
-| **Usage**                | Live `tok/s`, latency and up/down token counts under every reply |
-| **Composer**             | Auto-grows with your text, expands into a full-screen editor and submits with the keyboard Send key; the row above it holds the context ring and the chat's preset, with parameters, reasoning, memory and prompt folded behind an arrow |
-| **Prompt templates**     | Reusable system prompts, picked from the composer instead of retyped in every chat |
-| **Work trace**           | A turn's thinking and tool calls fold into one line however many rounds it took, saying how long it thought and how many tools it called; open it for every call and its result |
-| **Session statistics**   | The ring above the input opens the window's own account: how the context splits between system prompt, tools and messages, the cache hit share, the first-token wait and the reply speed |
-| **Context window**       | Every model carries its own window as a number, with six presets one tap away; left alone it comes from the provider's model list, then models.dev, then 128K, and a value you typed is never overwritten |
-| **Starter questions**    | A preset can carry the questions asked most often; they sit under an empty chat, and tapping one types it into the composer rather than sending it |
-| **Chats by preset**      | A chat is filed under the preset its first message ran with, so editing the preset later does not move it, and the list can be filtered to one preset |
-| **Error card**           | When a turn fails, one card with the reason and the one button that fixes it; a dropped connection fails at once, throttling and 5xx retry on their own |
-| **Message actions**      | Edit and regenerate replies, long-press any message to edit / copy / delete, and pin one so it holds still while reasoning and tool cards expand |
-| **Clear context**        | Start a fresh context inside the same conversation — earlier messages stay in the transcript, only what follows is sent to the model |
-| **Navigation**           | Slide-out history drawer from the left edge, jump-to-bottom that appears only when it's needed |
-| **Search and favorites** | Search conversations by title, subtitle or first message; star the ones you keep and they group at the top of the drawer |
-| **Export**               | Batch export to Markdown, HTML or PDF (zip), or share a single conversation straight from its footer |
-| **Backup and restore**   | A manual export is a plain JSON file, category by category, restored in-app — API keys and custom headers are never included |
-| **Appearance**           | Light and dark, six transcript themes including sepia, a 12–21pt type slider and ten accent colours |
-| **Localisation**         | **22 languages**, including Simplified and Traditional Chinese |
-| **Onboarding**           | A setup guide that gets you from install to first answer, and a What's New card after each update |
+Providers that speak OpenAI Chat Completions or Anthropic Messages can be added to the app's provider list by pull request, with no release.
+
+- Requires BayesChat 1.1.7 or later
+- Logo and metadata rules documented in PROVIDERS.md
+
+*Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#add-provider-pr)*
+
+### MCP & Built-in Tools
+
+#### MCP tools over Streamable HTTP
+
+Connect remote MCP servers over Streamable HTTP, with bearer tokens or custom headers, per-tool toggles and per-chat enablement.
+
+- Remote MCP servers only (iOS cannot spawn stdio processes)
+- Bearer token or custom headers
+- Validate & Fetch Tools discovers the server's tools
+- Toggle tools individually; enabled per chat
+- Concurrent calls, retry in place and head/tail truncation of large results
+
+*Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#mcp)*
+
+#### MCP server directory
+
+The MCP screen recommends common servers, with a guided connect that shows where data travels and proves the server answers before saving.
+
+- Recommended servers for search, page reading, maps and developer tools
+- Guided connect with key link and connectivity check
+- Empty tool picker opens the directory instead of a blank form
+
+*Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#mcp-directory)*
+
+#### Sixteen built-in tools
+
+Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.
+
+- Web Search — Exa first, Bing and DuckDuckGo behind it
+- Read Page / Fetch URL
+- Calendar and Reminders with write confirmation
+- Location, Places and Travel Time
+- Ask You — up to four questions mid-answer
+- Sits in the same picker as MCP servers
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#built-in-tools)*
+
+#### Asks before it writes
+
+Any tool that changes a calendar event or reminder stops on a confirmation card; nothing is written until you press Proceed.
+
+- Confirmation card shows the old value struck through and the new value beside it
+- Ask frequency is a setting under Settings · Tools
+- Ambiguous requests stop on an ask-you form instead of guessing
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#asks-before-writes)*
+
+#### Cited answers — Mark Sources
+
+Every sentence grounded in a web page carries a numbered citation, and the Sources row lists every page the answer read.
+
+- Works for built-in tools and MCP servers that return pages
+- Sources sheet lists each page with its icon, title and address
+- An address the model wrote from memory is never marked
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#citations)*
+
+#### Work trace
+
+A turn's thinking and tool calls fold into one line saying how long it thought and how many tools it called; open it for every call and its result.
+
+- Stays after the turn ends
+- Shows arguments, latency, token delta and result per call
+- Auto-expand setting in Chat preferences
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#work-trace)*
+
+#### Weather tool and weather cards
+
+A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account; replies can show a weather card with hourly details.
+
+- Current conditions, feels-like, humidity and wind
+- Daily forecast and hourly strip
+- No API key required
+
+*Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#weather)*
+
+#### Map link cards
+
+A map link in a reply becomes a tappable card with the place, a map preview and a button that opens Amap, Apple Maps, Google Maps or Baidu Maps.
+
+- Map preview when the link carries coordinates
+- Opens the installed map app, with web fallback
+
+*Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#map-cards)*
+
+### Chat, Presets & Memory
+
+#### Chat Presets
+
+Save model, prompt, parameters, tools and memory as one reusable Chat Preset, with starter questions, and switch with one tap.
+
+- One tap switches model, prompt, parameters, tools and memory
+- Starter questions appear under an empty chat; tapping fills them in without sending
+- Chats are filed under the preset they started with and filterable by preset
+- Editing a preset leaves old chats where they were
+
+*Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#chat-presets)*
+
+#### Prompt Templates and variables
+
+Reusable system prompts live in a template library; prompts resolve variables such as {{model_id}} at send time.
+
+- Prompt template picker in the composer
+- Per-chat system prompt switch
+- Variables resolved when sending
+
+*Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#prompt-templates)*
+
+#### Memory — on-device long-term memory
+
+The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.
+
+- Review, edit or delete any memory
+- Switch memory on or off per chat
+- Memories are kept in SwiftData; each note holds up to 1,000 characters
+- A capsule shows what was just learned
+
+*Pro · since 1.1.4 · [details](https://bayeschat.xyz/features.html#memory)*
+
+#### Compact — context compaction
+
+Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.
+
+- Marks the fold and what it was worth (for example 123K into 22K)
+- Summary is sent as its own block ahead of the prompt
+- Every original turn stays in the transcript
+- Pro, runs only when asked
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#compact)*
+
+#### Context window per model
+
+Each model carries its own context window as a number, with six presets and automatic lookup from the provider, models.dev or 128K.
+
+- Accepts 131072, 128K and 1M formats
+- Six one-tap presets: 8K, 32K, 128K, 200K, 262,144, 1M
+- A value you typed is never overwritten by a refresh
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#context-window)*
+
+#### Session Statistics
+
+The ring above the input opens the conversation's account: context split, cache hit share, first-token wait and reply speed.
+
+- Context split between system prompt, tool definitions and messages
+- Cache hit share and token totals
+- Timing: LLM time, tool time, total time, TTFT and tokens per second
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#session-statistics)*
+
+#### Reply footer and Reply Statistics
+
+Each reply's footer carries Reply Statistics, copy, share and a more menu with retry and delete; figures open in their own panel.
+
+- Reply Statistics panel from the pie-chart button
+- Delete confirms in a system alert
+
+*Free · since 2.0.1 · [details](https://bayeschat.xyz/features.html#reply-statistics)*
+
+#### Smart titles
+
+Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.
+
+- Uses first message, a summary and the last few messages within a budget
+- Title model can be pinned independently of the chat's model
+- A name you type is never overwritten
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#smart-titles)*
+
+#### Reasoning levels and reasoning panel
+
+The reasoning panel offers only the levels the model really takes and shows the exact request about to be sent.
+
+- Thinking tags and reasoning fields fold into their own block
+- Levels come from the model's real capabilities, with smart detection
+- Shows the final request before sending
+
+*Free & Pro · since 1.1.7 · [details](https://bayeschat.xyz/features.html#reasoning)*
+
+#### Parameters and fine control
+
+Temperature, Top P, Top K, Min P, Max Tokens, penalties, seed, stop sequences and raw JSON are available per chat; basic parameters are free, advanced ones are Pro.
+
+- Basic parameters on Free
+- Advanced parameters, reasoning effort and raw provider JSON on Pro
+- Per-model defaults and session parameters
+
+*Free & Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#parameters)*
+
+#### Error card and automatic retries
+
+When a turn fails, one card gives the reason and one fix action; dropped connections fail fast, while throttling and 5xx retry on their own.
+
+- Retry, unlock or switch model from the card
+- Long-press the newest prompt to retry manually
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#error-card)*
+
+#### Message actions
+
+Edit, regenerate, copy, delete and pin messages; long-press any message for its menu.
+
+- Pin a message so it holds still while cards expand
+- Delete asks for confirmation in a system alert
+
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#message-actions)*
+
+#### Clear context
+
+Start a fresh context inside the same conversation, keeping earlier messages in the transcript without sending them to the model.
+
+- Earlier messages stay visible
+- Only what follows is sent to the model
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#clear-context)*
+
+#### Time-aware messages and dated conversations
+
+Every message carries its local time so questions about today use the clock, and chats that cross midnight are split by day.
+
+- Local time frozen onto each user turn
+- Today, Yesterday and older dates in the history list
+
+*Free · since 1.1.8 · [details](https://bayeschat.xyz/features.html#message-time)*
+
+#### Search, favourites and history list
+
+Search conversations by title, subtitle or first message; star favourites; filter by Chat Preset or imported source.
+
+- Favourites group at the top of the drawer
+- Filter the list by preset or import source
+
+*Free · since 1.1.9 · [details](https://bayeschat.xyz/features.html#history-search)*
+
+#### Composer
+
+The input grows with your text, opens into a full-screen editor and submits with the keyboard Send key; the row above holds the context ring and preset.
+
+- Parameters, reasoning, memory and prompt fold behind one arrow
+- Context ring and current Chat Preset stay visible
+- Send button is a 36-point disc with clear empty and ready states
+
+*Free · since 1.1.1 · [details](https://bayeschat.xyz/features.html#composer)*
+
+#### Chat preferences and notifications
+
+Auto-expand work trace, Mark Sources, auto-summarize titles, haptic feedback and a notification when a response finishes while you are away.
+
+- Title model picker
+- Completion notification opens the finished conversation
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#chat-preferences)*
+
+### Input, Rendering & Appearance
+
+#### Attachments — photos, PDFs and text files
+
+Send photos, PDFs and text files in the prompt; PDFs are read as text, photos open at original resolution and pasted images work.
+
+- Photos, PDFs and text files
+- Tapping a photo opens the original image
+- Document previews can be saved to Files via the share sheet
+- Pasted images and recent-photo shortcut
+
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#attachments)*
+
+#### Rich rendering and streaming
+
+Markdown, KaTeX math, syntax-highlighted code and tables render in one transcript that streams smoothly without re-laying out the whole answer.
+
+- Markdown, LaTeX, code highlighting and tables
+- Coalesced streaming with typewriter reveal
+- Long answers stay smooth
+
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#rendering)*
+
+#### Typography settings
+
+A 12–21pt type slider, regular-weight replies, softer ink and one spacing rhythm across headings, paragraphs, lists and code.
+
+- Type size slider 12–21pt
+- Body weight and line height scale with text size
+- Shared spacing between blocks
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#typography)*
+
+#### Themes and accent colours
+
+Light and dark appearance, six transcript themes including Sepia, Solarized, Nord and Gruvbox, and ten accent colours.
+
+- Light and dark appearance
+- Six transcript themes
+- Ten accent colours and chat theme
+
+*Free · since 1.0.8 · [details](https://bayeschat.xyz/features.html#themes)*
+
+#### Background tasks and Live Activity
+
+On iOS 26 long answers and tool runs keep going after you leave the app, with progress on the Lock Screen and in the Dynamic Island.
+
+- Progress card keeps counting through tool calls
+- Interrupted turns are saved before suspension
+- Completion notification when the run finishes
+
+*Free · since 1.1.5 · [details](https://bayeschat.xyz/features.html#background-tasks)*
+
+#### iPad and iPhone Duo layouts
+
+On iPad the conversation list stays beside the chat in both orientations; iPhone Duo cover and unfolded layouts keep the same conversation loaded; hardware keyboard and menu bar shortcuts work.
+
+- iPad split layout and centred settings sheet
+- iPhone Duo cover and column layouts
+- Keyboard shortcuts for New Chat, history and Settings
+
+*Free · since 1.1.9 · [details](https://bayeschat.xyz/features.html#ipad-duo)*
+
+#### 22 languages
+
+The app is localised into 22 languages, including Simplified and Traditional Chinese.
+
+- 22 languages in Localizable.xcstrings
+- Language picker in Settings
+
+*Free · since 1.1.4 · [details](https://bayeschat.xyz/features.html#localisation)*
+
+#### Onboarding and in-app What's New
+
+A setup guide takes you from install to first answer, and a What's New card appears once after each update.
+
+- Setup guide with a first-message card
+- What's New card keyed to the marketing version
+
+*Free · since 1.1.2 · [details](https://bayeschat.xyz/features.html#onboarding-whatsnew)*
+
+#### Haptic feedback
+
+A tap when you send, a softer one when the answer starts, and one when it finishes; the history panel gives a soft tap as it opens and closes.
+
+- Switch under Chat preferences
+
+*Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#haptics)*
+
+#### Bayes' Theorem page
+
+About sets the formula as a fraction and tells the story behind the app's name.
+
+- Formula and story in About
+
+*Free · since 1.1.8 · [details](https://bayeschat.xyz/features.html#bayes-theorem)*
+
+### Data, Import & Privacy
+
+#### Import chats from other apps
+
+Bring conversations in from Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind or a Custom JSON file, processed on device only.
+
+- Keeps text, reasoning, model notes, timestamps, pictures and documents where the export contains them
+- Supported apps listed under Settings -> Data -> Import Chat History
+- Documented Custom JSON format for other sources
+
+*Free · since 2.0.1 · [details](https://bayeschat.xyz/features.html#import-chats)*
+
+#### Export and share conversations
+
+Share selected turns or a whole conversation as a long image, Markdown, HTML or PDF.
+
+- Turn picker chooses exactly which replies to share
+- Long image laid out at phone width and rendered at 3x
+- HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers
+
+*Free & Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#export-share)*
+
+#### Backup and restore
+
+Export a versioned JSON backup category by category and restore it in app; encrypted backups use AES-256-GCM with a password or iCloud Keychain key.
+
+- API keys and custom headers are never included
+- Select categories to back up
+- Restore merges by id or name without deleting anything
+- AES-256-GCM encryption
+
+*Free & Pro · since 1.0.8 · [details](https://bayeschat.xyz/features.html#backup-restore)*
+
+#### iCloud Key Sync
+
+Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on.
+
+- Off by default
+- Turning it off removes the iCloud copy and keeps keys on this iPhone
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#icloud-key-sync)*
+
+#### Automatic iCloud Drive backup
+
+Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.
+
+- One encrypted file per device in your own iCloud Drive
+- Verifies every item and checksum before trusting a backup
+- Restore merged or replace everything
+
+*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#icloud-backup)*
+
+#### Privacy by design
+
+No account, no cloud, no analytics SDK; chats and memories live in local SwiftData, keys in Apple Keychain, and requests go only to your provider and MCP servers.
+
+- No account, sign-up or identity
+- Requests go only to configured provider endpoints and MCP servers
+- Privacy manifest declares no collected data and no tracking domains
+- Export and back up your data without asking anyone
+
+*Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#privacy)*
+
+#### Temporary file cleanup
+
+Temporary copies left by interrupted backups, imports and unfinished shares are removed at launch and when each job ends.
+
+- Storage does not creep up
+- Includes unencrypted halves of interrupted encrypted backups
+
+*Free · since 2.0.1 · [details](https://bayeschat.xyz/features.html#temp-cleanup)*
+
+#### Bulk export history
+
+Export many conversations at once as a shareable archive, including one long PNG per conversation bundled in a zip; single-conversation export is available on the Free plan.
+
+- Batch archive on Pro
+- Multiple conversations export as one zip of long PNGs
+- Single-chat export on Free
+
+*Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#bulk-export)*
+
+### Plans & Pricing
+
+#### Free plan
+
+Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and prompt templates; 30 starter messages then 50 per month, 1 provider.
+
+- BYOK with one provider
+- 30 starter messages, then 50 per month
+- On-device chats and Keychain
+- Streaming Markdown/LaTeX, themes and basic parameters
+- Restore a backup and export a single chat
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#free-plan)*
+
+#### Pro — one-time $14.99 purchase
+
+A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.
+
+- One-time purchase, no subscription
+- Lifetime access
+- Unlimited messages and providers
+
+*Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#pro-plan)*
+
+#### 3-day Pro trial
+
+Three days of Pro, taken only when you ask for it: every Pro feature is on for 72 hours, once per Apple Account.
+
+- Clock starts at the tap
+- One trial per Apple Account
+
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#pro-trial)*
 
 ## Requirements and limits
 
-- **iOS / iPadOS 17 or later.** Background continuations and the Live Activity
-  require **iOS 26**.
-- **Remote MCP servers only.** iOS cannot spawn local processes, so `stdio`
-  servers are not supported by any iOS client — including this one.
-- The model does the thinking. BayesChat does not proxy, resell or route your
-  requests through anyone.
+- iOS and iPadOS 17 or later.
+- Background continuations and the Live Activity require iOS 26.
+- Remote MCP servers only — iOS cannot spawn local processes, so stdio servers are not supported.
+- Mac is coming soon; no Android or Windows version yet.
+- BayesChat does not proxy, resell or route requests through its own servers.
+<!-- FEATURES:END -->
 
 ## Support
 
@@ -326,8 +661,7 @@ The product promise is verifiable, not just stated.
 - **X:** [@bayeschat](https://x.com/bayeschat) — release announcements
 - **Email:** <support@bayeschat.xyz>, for anything you'd rather not post publicly
 - **Privacy policy:** [bayeschat.xyz/privacy.html](https://bayeschat.xyz/privacy.html) is the canonical page ([why this repo only links to it](docs/privacy.md))
-- **What changed in each release:** [CHANGELOG.md](CHANGELOG.md) — the technical record, commit by commit
-- **What's new, in a release's own words:** [release-notes](release-notes/) — the App Store copy, English and Chinese
+- **What's new, in a release's own words:** [release-notes](release-notes/) (App Store copy, English and Chinese) — also at [bayeschat.xyz/whats-new.html](https://bayeschat.xyz/whats-new.html)
 - **How it compares:** [BYOK AI chat clients for iOS compared](https://bayeschat.xyz/blog/posts/2026-09-18-best-byok-ai-chat-clients-ios.html)
 
 When reporting a problem, please include the app version, your device model, the

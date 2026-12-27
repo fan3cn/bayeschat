@@ -147,9 +147,10 @@ dynamic badge service.
 ## Keeping it honest
 
 The version badge is the only part that changes on its own schedule, so it is not
-written by hand. It is derived from `CHANGELOG.md`, which the release step copies
-into this repository anyway: the newest `## [x.y.z]` heading gives the marketing
-version, its metadata comment gives the build.
+written by hand. It is derived from `release.json` at the repository root, which
+the app repository's release sync writes alongside `release-notes/`: it carries
+the marketing version and the build number for the latest release. The technical
+`CHANGELOG.md` stays in the app repository and is not mirrored here.
 
 ```bash
 node scripts/sync-version-badge.mjs          # rewrite docs/badges/version.svg
@@ -158,7 +159,7 @@ node scripts/check-readme.mjs                # exit 0 = the whole header is cons
 
 `check-readme.mjs` fails when:
 
-- the version badge disagrees with `CHANGELOG.md`;
+- the version badge disagrees with `release.json`;
 - the README references an image that is not in the repository, or an asset in
   `docs/badges`, `docs/brand` or `docs/screenshots` is committed but unused;
 - a screenshot is shown by only one of the two READMEs, or is over 200 KB;
@@ -168,8 +169,8 @@ node scripts/check-readme.mjs                # exit 0 = the whole header is cons
 - one of the five badges, the website button or the watch-the-demo button has been
   dropped from the header.
 
-The release step runs both commands after copying `CHANGELOG.md`; see the app
-repository's `AGENTS.md`.
+The release step runs both commands after copying `release-notes/`, `features.json`
+and `release.json`; see the app repository's `AGENTS.md`.
 
 ## Changing the artwork
 

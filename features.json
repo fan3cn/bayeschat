@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-27",
+  "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters).",
+  "categories": [
+    { "id": "providers", "name": "BYOK & Providers" },
+    { "id": "mcp-tools", "name": "MCP & Built-in Tools" },
+    { "id": "chat", "name": "Chat, Presets & Memory" },
+    { "id": "rendering", "name": "Input, Rendering & Appearance" },
+    { "id": "data", "name": "Data, Import & Privacy" },
+    { "id": "plans", "name": "Plans & Pricing" }
+  ],
+  "features": [
+    {
+      "id": "byok",
+      "category": "providers",
+      "name": "BYOK — bring your own API key",
+      "summary": "Connect OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, local or any OpenAI-compatible model with your own API key; keys stay in Apple Keychain and pay the provider directly.",
+      "points": [
+        "Your own key, no token resale, no middleman",
+        "OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Ollama, LM Studio and any OpenAI-compatible endpoint",
+        "API keys and MCP tokens stored in Apple Keychain"
+      ],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "openai",
+      "category": "providers",
+      "name": "OpenAI — Chat Completions and Responses API",
+      "summary": "Use OpenAI models through both the Chat Completions and the Responses API.",
+      "points": ["Chat Completions", "Responses API"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "anthropic",
+      "category": "providers",
+      "name": "Anthropic — Messages API",
+      "summary": "Use Claude models through the Anthropic Messages API with your own Anthropic key.",
+      "points": ["Anthropic Messages protocol"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "gemini",
+      "category": "providers",
+      "name": "Google Gemini",
+      "summary": "Use Gemini models through Google's OpenAI-compatible endpoint with your own key.",
+      "points": ["Google Gemini as a built-in provider"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "provider-catalog",
+      "category": "providers",
+      "name": "Provider catalogue with live updates",
+      "summary": "A public catalogue lists OpenRouter, DeepSeek, Mistral, xAI, Groq, Together AI, Fireworks AI and more; new providers reach the app without an update.",
+      "points": [
+        "Browse common providers without typing a base URL",
+        "Catalogue updates without an App Store release",
+        "Third parties can add a provider by pull request to the public repo"
+      ],
+      "tier": "free",
+      "since": "1.1.7",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Add your provider"
+    },
+    {
+      "id": "local-models",
+      "category": "providers",
+      "name": "Local runtimes and OpenAI-compatible endpoints",
+      "summary": "Point BayesChat at Ollama, LM Studio, llama.cpp server or any OpenAI-compatible URL, including custom base URLs and protocol detection.",
+      "points": [
+        "Ollama with keep_alive handling",
+        "LM Studio, llama.cpp server and other OpenAI-compatible runtimes",
+        "Custom base URL; protocol detected from the URL you paste"
+      ],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "custom-providers",
+      "category": "providers",
+      "name": "Custom providers and per-provider headers",
+      "summary": "Custom base URLs and per-provider headers with {session_id} and {model_id} placeholders make multi-protocol gateways work.",
+      "points": [
+        "Custom headers per provider",
+        "{session_id} and {model_id} placeholders expanded per request",
+        "Protocol detection for multi-protocol gateways"
+      ],
+      "tier": "free",
+      "since": "1.1.3",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "live-model-list",
+      "category": "providers",
+      "name": "Live model list",
+      "summary": "The model picker shows the models your key can actually call, not a fixed table.",
+      "points": ["Fetches available models from the provider"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "BYOK: any provider, local or cloud"
+    },
+    {
+      "id": "model-catalog",
+      "category": "providers",
+      "name": "Model catalogue and reasoning capabilities",
+      "summary": "Model details and reasoning capabilities come from models.dev data and the bundled reasoning catalogue, with smart endpoint detection for unknown models.",
+      "points": [
+        "Model catalogue from models.dev",
+        "Reasoning levels offered only when the model supports them",
+        "Smart detection reads an unknown endpoint's chat template and keeps the result"
+      ],
+      "tier": "free",
+      "since": "1.1.7",
+      "status": "live",
+      "homeAnchor": "#params",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "add-provider-pr",
+      "category": "providers",
+      "name": "Add your provider to the public catalogue",
+      "summary": "Providers that speak OpenAI Chat Completions or Anthropic Messages can be added to the app's provider list by pull request, with no release.",
+      "points": ["Requires BayesChat 1.1.7 or later", "Logo and metadata rules documented in PROVIDERS.md"],
+      "tier": "free",
+      "since": "1.1.7",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Add your provider"
+    },
+    {
+      "id": "mcp",
+      "category": "mcp-tools",
+      "name": "MCP tools over Streamable HTTP",
+      "summary": "Connect remote MCP servers over Streamable HTTP, with bearer tokens or custom headers, per-tool toggles and per-chat enablement.",
+      "points": [
+        "Remote MCP servers only (iOS cannot spawn stdio processes)",
+        "Bearer token or custom headers",
+        "Validate & Fetch Tools discovers the server's tools",
+        "Toggle tools individually; enabled per chat",
+        "Concurrent calls, retry in place and head/tail truncation of large results"
+      ],
+      "tier": "pro",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": "#mcp",
+      "readmeSection": "MCP: Plug in your AI into the real world"
+    },
+    {
+      "id": "mcp-directory",
+      "category": "mcp-tools",
+      "name": "MCP server directory",
+      "summary": "The MCP screen recommends common servers, with a guided connect that shows where data travels and proves the server answers before saving.",
+      "points": [
+        "Recommended servers for search, page reading, maps and developer tools",
+        "Guided connect with key link and connectivity check",
+        "Empty tool picker opens the directory instead of a blank form"
+      ],
+      "tier": "pro",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": "#mcp",
+      "readmeSection": "MCP: Plug in your AI into the real world"
+    },
+    {
+      "id": "built-in-tools",
+      "category": "mcp-tools",
+      "name": "Sixteen built-in tools",
+      "summary": "Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.",
+      "points": [
+        "Web Search — Exa first, Bing and DuckDuckGo behind it",
+        "Read Page / Fetch URL",
+        "Calendar and Reminders with write confirmation",
+        "Location, Places and Travel Time",
+        "Ask You — up to four questions mid-answer",
+        "Sits in the same picker as MCP servers"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#mcp",
+      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+    },
+    {
+      "id": "asks-before-writes",
+      "category": "mcp-tools",
+      "name": "Asks before it writes",
+      "summary": "Any tool that changes a calendar event or reminder stops on a confirmation card; nothing is written until you press Proceed.",
+      "points": [
+        "Confirmation card shows the old value struck through and the new value beside it",
+        "Ask frequency is a setting under Settings · Tools",
+        "Ambiguous requests stop on an ask-you form instead of guessing"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#asks",
+      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+    },
+    {
+      "id": "citations",
+      "category": "mcp-tools",
+      "name": "Cited answers — Mark Sources",
+      "summary": "Every sentence grounded in a web page carries a numbered citation, and the Sources row lists every page the answer read.",
+      "points": [
+        "Works for built-in tools and MCP servers that return pages",
+        "Sources sheet lists each page with its icon, title and address",
+        "An address the model wrote from memory is never marked"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#sources",
+      "readmeSection": "Citations: an answer that names the page it used"
+    },
+    {
+      "id": "work-trace",
+      "category": "mcp-tools",
+      "name": "Work trace",
+      "summary": "A turn's thinking and tool calls fold into one line saying how long it thought and how many tools it called; open it for every call and its result.",
+      "points": [
+        "Stays after the turn ends",
+        "Shows arguments, latency, token delta and result per call",
+        "Auto-expand setting in Chat preferences"
+      ],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#trace",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "weather",
+      "category": "mcp-tools",
+      "name": "Weather tool and weather cards",
+      "summary": "A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account; replies can show a weather card with hourly details.",
+      "points": ["Current conditions, feels-like, humidity and wind", "Daily forecast and hourly strip", "No API key required"],
+      "tier": "pro",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": "#mcp",
+      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+    },
+    {
+      "id": "map-cards",
+      "category": "mcp-tools",
+      "name": "Map link cards",
+      "summary": "A map link in a reply becomes a tappable card with the place, a map preview and a button that opens Amap, Apple Maps, Google Maps or Baidu Maps.",
+      "points": ["Map preview when the link carries coordinates", "Opens the installed map app, with web fallback"],
+      "tier": "pro",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": "#mcp",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "chat-presets",
+      "category": "chat",
+      "name": "Chat Presets",
+      "summary": "Save model, prompt, parameters, tools and memory as one reusable Chat Preset, with starter questions, and switch with one tap.",
+      "points": [
+        "One tap switches model, prompt, parameters, tools and memory",
+        "Starter questions appear under an empty chat; tapping fills them in without sending",
+        "Chats are filed under the preset they started with and filterable by preset",
+        "Editing a preset leaves old chats where they were"
+      ],
+      "tier": "pro",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": "#presets",
+      "readmeSection": "Chat Presets: saved configuration, one tap to switch"
+    },
+    {
+      "id": "prompt-templates",
+      "category": "chat",
+      "name": "Prompt Templates and variables",
+      "summary": "Reusable system prompts live in a template library; prompts resolve variables such as {{model_id}} at send time.",
+      "points": [
+        "Prompt template picker in the composer",
+        "Per-chat system prompt switch",
+        "Variables resolved when sending"
+      ],
+      "tier": "pro",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": "#params",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "memory",
+      "category": "chat",
+      "name": "Memory — on-device long-term memory",
+      "summary": "The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.",
+      "points": [
+        "Review, edit or delete any memory",
+        "Switch memory on or off per chat",
+        "Memories are kept in SwiftData; each note holds up to 1,000 characters",
+        "A capsule shows what was just learned"
+      ],
+      "tier": "pro",
+      "since": "1.1.4",
+      "status": "live",
+      "homeAnchor": "#memory",
+      "readmeSection": "Memory: AI remembers you across chats"
+    },
+    {
+      "id": "compact",
+      "category": "chat",
+      "name": "Compact — context compaction",
+      "summary": "Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.",
+      "points": [
+        "Marks the fold and what it was worth (for example 123K into 22K)",
+        "Summary is sent as its own block ahead of the prompt",
+        "Every original turn stays in the transcript",
+        "Pro, runs only when asked"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#trace",
+      "readmeSection": "Compact: fold a long conversation without losing it"
+    },
+    {
+      "id": "context-window",
+      "category": "chat",
+      "name": "Context window per model",
+      "summary": "Each model carries its own context window as a number, with six presets and automatic lookup from the provider, models.dev or 128K.",
+      "points": [
+        "Accepts 131072, 128K and 1M formats",
+        "Six one-tap presets: 8K, 32K, 128K, 200K, 262,144, 1M",
+        "A value you typed is never overwritten by a refresh"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#params",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "session-statistics",
+      "category": "chat",
+      "name": "Session Statistics",
+      "summary": "The ring above the input opens the conversation's account: context split, cache hit share, first-token wait and reply speed.",
+      "points": [
+        "Context split between system prompt, tool definitions and messages",
+        "Cache hit share and token totals",
+        "Timing: LLM time, tool time, total time, TTFT and tokens per second"
+      ],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#trace",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "reply-statistics",
+      "category": "chat",
+      "name": "Reply footer and Reply Statistics",
+      "summary": "Each reply's footer carries Reply Statistics, copy, share and a more menu with retry and delete; figures open in their own panel.",
+      "points": ["Reply Statistics panel from the pie-chart button", "Delete confirms in a system alert"],
+      "tier": "free",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": "#trace",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "smart-titles",
+      "category": "chat",
+      "name": "Smart titles",
+      "summary": "Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.",
+      "points": [
+        "Uses first message, a summary and the last few messages within a budget",
+        "Title model can be pinned independently of the chat's model",
+        "A name you type is never overwritten"
+      ],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Smart titles: named for the conversation, not the first question"
+    },
+    {
+      "id": "reasoning",
+      "category": "chat",
+      "name": "Reasoning levels and reasoning panel",
+      "summary": "The reasoning panel offers only the levels the model really takes and shows the exact request about to be sent.",
+      "points": [
+        "Thinking tags and reasoning fields fold into their own block",
+        "Levels come from the model's real capabilities, with smart detection",
+        "Shows the final request before sending"
+      ],
+      "tier": "both",
+      "since": "1.1.7",
+      "status": "live",
+      "homeAnchor": "#params",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "parameters",
+      "category": "chat",
+      "name": "Parameters and fine control",
+      "summary": "Temperature, Top P, Top K, Min P, Max Tokens, penalties, seed, stop sequences and raw JSON are available per chat; basic parameters are free, advanced ones are Pro.",
+      "points": [
+        "Basic parameters on Free",
+        "Advanced parameters, reasoning effort and raw provider JSON on Pro",
+        "Per-model defaults and session parameters"
+      ],
+      "tier": "both",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": "#params",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "error-card",
+      "category": "chat",
+      "name": "Error card and automatic retries",
+      "summary": "When a turn fails, one card gives the reason and one fix action; dropped connections fail fast, while throttling and 5xx retry on their own.",
+      "points": ["Retry, unlock or switch model from the card", "Long-press the newest prompt to retry manually"],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "message-actions",
+      "category": "chat",
+      "name": "Message actions",
+      "summary": "Edit, regenerate, copy, delete and pin messages; long-press any message for its menu.",
+      "points": ["Pin a message so it holds still while cards expand", "Delete asks for confirmation in a system alert"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "clear-context",
+      "category": "chat",
+      "name": "Clear context",
+      "summary": "Start a fresh context inside the same conversation, keeping earlier messages in the transcript without sending them to the model.",
+      "points": ["Earlier messages stay visible", "Only what follows is sent to the model"],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "message-time",
+      "category": "chat",
+      "name": "Time-aware messages and dated conversations",
+      "summary": "Every message carries its local time so questions about today use the clock, and chats that cross midnight are split by day.",
+      "points": ["Local time frozen onto each user turn", "Today, Yesterday and older dates in the history list"],
+      "tier": "free",
+      "since": "1.1.8",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "history-search",
+      "category": "chat",
+      "name": "Search, favourites and history list",
+      "summary": "Search conversations by title, subtitle or first message; star favourites; filter by Chat Preset or imported source.",
+      "points": ["Favourites group at the top of the drawer", "Filter the list by preset or import source"],
+      "tier": "free",
+      "since": "1.1.9",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "composer",
+      "category": "chat",
+      "name": "Composer",
+      "summary": "The input grows with your text, opens into a full-screen editor and submits with the keyboard Send key; the row above holds the context ring and preset.",
+      "points": [
+        "Parameters, reasoning, memory and prompt fold behind one arrow",
+        "Context ring and current Chat Preset stay visible",
+        "Send button is a 36-point disc with clear empty and ready states"
+      ],
+      "tier": "free",
+      "since": "1.1.1",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "chat-preferences",
+      "category": "chat",
+      "name": "Chat preferences and notifications",
+      "summary": "Auto-expand work trace, Mark Sources, auto-summarize titles, haptic feedback and a notification when a response finishes while you are away.",
+      "points": ["Title model picker", "Completion notification opens the finished conversation"],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "attachments",
+      "category": "rendering",
+      "name": "Attachments — photos, PDFs and text files",
+      "summary": "Send photos, PDFs and text files in the prompt; PDFs are read as text, photos open at original resolution and pasted images work.",
+      "points": [
+        "Photos, PDFs and text files",
+        "Tapping a photo opens the original image",
+        "Document previews can be saved to Files via the share sheet",
+        "Pasted images and recent-photo shortcut"
+      ],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "rendering",
+      "category": "rendering",
+      "name": "Rich rendering and streaming",
+      "summary": "Markdown, KaTeX math, syntax-highlighted code and tables render in one transcript that streams smoothly without re-laying out the whole answer.",
+      "points": ["Markdown, LaTeX, code highlighting and tables", "Coalesced streaming with typewriter reveal", "Long answers stay smooth"],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "typography",
+      "category": "rendering",
+      "name": "Typography settings",
+      "summary": "A 12–21pt type slider, regular-weight replies, softer ink and one spacing rhythm across headings, paragraphs, lists and code.",
+      "points": ["Type size slider 12–21pt", "Body weight and line height scale with text size", "Shared spacing between blocks"],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": "#appearance",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "themes",
+      "category": "rendering",
+      "name": "Themes and accent colours",
+      "summary": "Light and dark appearance, six transcript themes including Sepia, Solarized, Nord and Gruvbox, and ten accent colours.",
+      "points": ["Light and dark appearance", "Six transcript themes", "Ten accent colours and chat theme"],
+      "tier": "free",
+      "since": "1.0.8",
+      "status": "live",
+      "homeAnchor": "#appearance",
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "background-tasks",
+      "category": "rendering",
+      "name": "Background tasks and Live Activity",
+      "summary": "On iOS 26 long answers and tool runs keep going after you leave the app, with progress on the Lock Screen and in the Dynamic Island.",
+      "points": [
+        "Progress card keeps counting through tool calls",
+        "Interrupted turns are saved before suspension",
+        "Completion notification when the run finishes"
+      ],
+      "tier": "free",
+      "since": "1.1.5",
+      "status": "live",
+      "homeAnchor": "#tasks",
+      "readmeSection": "Background tasks: leave the app, nothing stops"
+    },
+    {
+      "id": "ipad-duo",
+      "category": "rendering",
+      "name": "iPad and iPhone Duo layouts",
+      "summary": "On iPad the conversation list stays beside the chat in both orientations; iPhone Duo cover and unfolded layouts keep the same conversation loaded; hardware keyboard and menu bar shortcuts work.",
+      "points": ["iPad split layout and centred settings sheet", "iPhone Duo cover and column layouts", "Keyboard shortcuts for New Chat, history and Settings"],
+      "tier": "free",
+      "since": "1.1.9",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "localisation",
+      "category": "rendering",
+      "name": "22 languages",
+      "summary": "The app is localised into 22 languages, including Simplified and Traditional Chinese.",
+      "points": ["22 languages in Localizable.xcstrings", "Language picker in Settings"],
+      "tier": "free",
+      "since": "1.1.4",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "onboarding-whatsnew",
+      "category": "rendering",
+      "name": "Onboarding and in-app What's New",
+      "summary": "A setup guide takes you from install to first answer, and a What's New card appears once after each update.",
+      "points": ["Setup guide with a first-message card", "What's New card keyed to the marketing version"],
+      "tier": "free",
+      "since": "1.1.2",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "haptics",
+      "category": "rendering",
+      "name": "Haptic feedback",
+      "summary": "A tap when you send, a softer one when the answer starts, and one when it finishes; the history panel gives a soft tap as it opens and closes.",
+      "points": ["Switch under Chat preferences"],
+      "tier": "free",
+      "since": "1.1.7",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "bayes-theorem",
+      "category": "rendering",
+      "name": "Bayes' Theorem page",
+      "summary": "About sets the formula as a fraction and tells the story behind the app's name.",
+      "points": ["Formula and story in About"],
+      "tier": "free",
+      "since": "1.1.8",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "import-chats",
+      "category": "data",
+      "name": "Import chats from other apps",
+      "summary": "Bring conversations in from Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind or a Custom JSON file, processed on device only.",
+      "points": [
+        "Keeps text, reasoning, model notes, timestamps, pictures and documents where the export contains them",
+        "Supported apps listed under Settings -> Data -> Import Chat History",
+        "Documented Custom JSON format for other sources"
+      ],
+      "tier": "free",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "export-share",
+      "category": "data",
+      "name": "Export and share conversations",
+      "summary": "Share selected turns or a whole conversation as a long image, Markdown, HTML or PDF.",
+      "points": [
+        "Turn picker chooses exactly which replies to share",
+        "Long image laid out at phone width and rendered at 3x",
+        "HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers"
+      ],
+      "tier": "both",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "backup-restore",
+      "category": "data",
+      "name": "Backup and restore",
+      "summary": "Export a versioned JSON backup category by category and restore it in app; encrypted backups use AES-256-GCM with a password or iCloud Keychain key.",
+      "points": [
+        "API keys and custom headers are never included",
+        "Select categories to back up",
+        "Restore merges by id or name without deleting anything",
+        "AES-256-GCM encryption"
+      ],
+      "tier": "both",
+      "since": "1.0.8",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "icloud-key-sync",
+      "category": "data",
+      "name": "iCloud Key Sync",
+      "summary": "Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on.",
+      "points": ["Off by default", "Turning it off removes the iCloud copy and keeps keys on this iPhone"],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices"
+    },
+    {
+      "id": "icloud-backup",
+      "category": "data",
+      "name": "Automatic iCloud Drive backup",
+      "summary": "Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.",
+      "points": [
+        "One encrypted file per device in your own iCloud Drive",
+        "Verifies every item and checksum before trusting a backup",
+        "Restore merged or replace everything"
+      ],
+      "tier": "pro",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices"
+    },
+    {
+      "id": "privacy",
+      "category": "data",
+      "name": "Privacy by design",
+      "summary": "No account, no cloud, no analytics SDK; chats and memories live in local SwiftData, keys in Apple Keychain, and requests go only to your provider and MCP servers.",
+      "points": [
+        "No account, sign-up or identity",
+        "Requests go only to configured provider endpoints and MCP servers",
+        "Privacy manifest declares no collected data and no tracking domains",
+        "Export and back up your data without asking anyone"
+      ],
+      "tier": "free",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Privacy: your data stays on your device"
+    },
+    {
+      "id": "temp-cleanup",
+      "category": "data",
+      "name": "Temporary file cleanup",
+      "summary": "Temporary copies left by interrupted backups, imports and unfinished shares are removed at launch and when each job ends.",
+      "points": ["Storage does not creep up", "Includes unencrypted halves of interrupted encrypted backups"],
+      "tier": "free",
+      "since": "2.0.1",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "bulk-export",
+      "category": "data",
+      "name": "Bulk export history",
+      "summary": "Export many conversations at once as a shareable archive, including one long PNG per conversation bundled in a zip; single-conversation export is available on the Free plan.",
+      "points": ["Batch archive on Pro", "Multiple conversations export as one zip of long PNGs", "Single-chat export on Free"],
+      "tier": "pro",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": "Everything else"
+    },
+    {
+      "id": "free-plan",
+      "category": "plans",
+      "name": "Free plan",
+      "summary": "Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and prompt templates; 30 starter messages then 50 per month, 1 provider.",
+      "points": [
+        "BYOK with one provider",
+        "30 starter messages, then 50 per month",
+        "On-device chats and Keychain",
+        "Streaming Markdown/LaTeX, themes and basic parameters",
+        "Restore a backup and export a single chat"
+      ],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null
+    },
+    {
+      "id": "pro-plan",
+      "category": "plans",
+      "name": "Pro — one-time $14.99 purchase",
+      "summary": "A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.",
+      "points": [
+        "One-time purchase, no subscription",
+        "Lifetime access",
+        "Unlimited messages and providers"
+      ],
+      "tier": "pro",
+      "since": "1.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null
+    },
+    {
+      "id": "pro-trial",
+      "category": "plans",
+      "name": "3-day Pro trial",
+      "summary": "Three days of Pro, taken only when you ask for it: every Pro feature is on for 72 hours, once per Apple Account.",
+      "points": ["Clock starts at the tap", "One trial per Apple Account"],
+      "tier": "free",
+      "since": "2.0.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null
+    }
+  ],
+  "limits": [
+    "iOS and iPadOS 17 or later.",
+    "Background continuations and the Live Activity require iOS 26.",
+    "Remote MCP servers only — iOS cannot spawn local processes, so stdio servers are not supported.",
+    "Mac is coming soon; no Android or Windows version yet.",
+    "BayesChat does not proxy, resell or route requests through its own servers."
+  ]
+}
