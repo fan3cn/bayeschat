@@ -37,6 +37,7 @@ Release notes for every BayesChat version, newest first — new features, improv
 ### Also in this update
 
 - BayesChat may now ask for an App Store rating after you share or export a conversation, and at most three times a year.
+- Conversation titles now weigh the latest reply alongside the question, so a title says what the conversation covered, not only what was asked.
 
 ---
 

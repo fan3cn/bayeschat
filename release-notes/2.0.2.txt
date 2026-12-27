@@ -7,3 +7,4 @@ Highlights:
 • The prompt pill greys out with the request — The composer's prompt pill now greys out when a chat will not send its system prompt, instead of staying lit for a request that leaves the prompt out.
 Also in this update:
 • BayesChat may now ask for an App Store rating after you share or export a conversation, and at most three times a year.
+• Conversation titles now weigh the latest reply alongside the question, so a title says what the conversation covered, not only what was asked.

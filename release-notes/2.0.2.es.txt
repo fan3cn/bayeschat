@@ -7,3 +7,4 @@ Novedades destacadas:
 • La píldora de prompt se atenúa con la solicitud — la píldora de prompt del compositor ahora se atenúa cuando un chat no enviará su prompt del sistema, en lugar de quedarse encendida para una solicitud que deja el prompt fuera.
 También en esta actualización:
 • BayesChat puede ahora pedir una valoración en App Store después de compartir o exportar una conversación, como máximo tres veces al año.
+• Los títulos de conversación ahora sopesan también la última respuesta, de modo que dicen lo que la conversación trató, no solo lo que se preguntó.
