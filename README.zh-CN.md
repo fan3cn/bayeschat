@@ -42,13 +42,14 @@
 <p align="center">
   <a href="docs/"><code>文档</code></a> &nbsp;
   <a href="#截图"><code>截图</code></a> &nbsp;
-  <a href="release-notes/"><code>发布说明</code></a> &nbsp;
+  <a href="FEATURES.md"><code>全部功能</code></a> &nbsp;
+  <a href="WHATS_NEW.md"><code>更新说明</code></a> &nbsp;
   <a href="PROVIDERS.md"><code>服务商</code></a> &nbsp;
   <a href="#支持"><code>支持</code></a> &nbsp;
   <a href="README.md"><code>English</code></a>
 </p>
 
-**BayesChat 官方仓库** —— 发布动态、文档以及每个版本的发布说明。
+**BayesChat 官方仓库** —— 发布动态、文档、全部功能以及每个版本的更新说明。
 
 **服务商可以从这个仓库列进 BayesChat。** 内置服务商列表是一份公开目录：只要你的接口讲 OpenAI Chat Completions 或 Anthropic Messages，一个 PR 就能把它加进 App 的 *Choose Provider* 列表 —— 不用发版、不用改代码。规则和提交步骤见 [`PROVIDERS.md`](PROVIDERS.md)（需要 BayesChat 1.1.7 或更高版本）。
 
@@ -288,7 +289,8 @@ MCP 是你自己带来的工具。这十六个是应用里本来就有的 ——
 - **邮箱：** <support@bayeschat.xyz>，用于你不想公开发布的内容
 - **隐私政策：** [bayeschat.xyz/privacy.html](https://bayeschat.xyz/privacy.html) 是权威页面
   （[为什么本仓库只放链接](docs/privacy.md)）
-- **每个版本对外怎么说：** [release-notes](release-notes/)（App Store 文案，中英文）—— 也可在 [bayeschat.xyz/whats-new.html](https://bayeschat.xyz/whats-new.html) 查看
+- **全部功能：** [FEATURES.md](FEATURES.md)
+- **每个版本对外怎么说：** [WHATS_NEW.md](WHATS_NEW.md) 与 [release-notes](release-notes/)（App Store 文案，中英文）
 - **横向对比：** [iOS 上 BYOK AI 对话应用对比](https://bayeschat.xyz/blog/posts/2026-09-18-best-byok-ai-chat-clients-ios.html)
 
 反馈问题时，请附上应用版本、设备型号、iOS 或 iPadOS 版本、你使用的服务商与模型，以及是否涉及
