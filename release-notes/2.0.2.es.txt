@@ -2,9 +2,9 @@ Release date: 27 de diciembre de 2026
 
 
 Novedades destacadas:
-• Desliza hacia la derecha desde cualquier punto para abrir el historial — el cajón del historial ahora se abre con un deslizamiento hacia la derecha que comienza en cualquier punto del chat, no solo en el borde de la pantalla; las tablas, los bloques de código y el pie del compositor conservan su propio desplazamiento lateral, por lo que deslizar sobre ellos ya no abre el cajón.
+• Desliza hacia la derecha desde cualquier punto para abrir el historial — el cajón del historial ahora se abre con un deslizamiento hacia la derecha que comienza en cualquier punto del chat, no solo desde el borde de la pantalla; las tablas, los bloques de código y el pie del compositor conservan su propio desplazamiento lateral, por lo que deslizar sobre ellos ya no abre el cajón.
+• Títulos que reflejan la conversación — los títulos de conversación ahora sopesan también la última respuesta, de modo que dicen lo que la conversación trató, no solo lo que se preguntó.
 • El interruptor de prompt del sistema en todos los planes — el selector de plantillas de prompt ahora incluye el interruptor de prompt del sistema por chat en todos los planes, por lo que un chat en el que lo habías desactivado puede reactivarse desde el compositor.
-• La píldora de prompt se atenúa con la solicitud — la píldora de prompt del compositor ahora se atenúa cuando un chat no enviará su prompt del sistema, en lugar de quedarse encendida para una solicitud que deja el prompt fuera.
+• Puede que pidamos una valoración — BayesChat puede ahora pedir una valoración en App Store después de compartir o exportar una conversación, como máximo tres veces al año.
 También en esta actualización:
-• BayesChat puede ahora pedir una valoración en App Store después de compartir o exportar una conversación, como máximo tres veces al año.
-• Los títulos de conversación ahora sopesan también la última respuesta, de modo que dicen lo que la conversación trató, no solo lo que se preguntó.
+• La píldora de prompt del compositor ahora se atenúa cuando un chat no enviará su prompt del sistema, en lugar de quedarse encendida para una solicitud que deja el prompt fuera.
