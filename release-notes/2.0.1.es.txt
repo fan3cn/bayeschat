@@ -1,0 +1,21 @@
+Release date: 25 de diciembre de 2026
+
+
+Novedades destacadas:
+• Comparte solo los turnos elegidos como imagen larga — el icono de compartir de una respuesta terminada abre el selector de turnos con ese turno marcado; elige el resto, pulsa Siguiente y exporta como imagen larga, Markdown, HTML o PDF. La imagen se compone al ancho del móvil y a 3x, así que fuentes, líneas y código se ven igual que en el chat.
+• Importa chats de otras apps — Ajustes -> Datos -> Importar chats lista las apps compatibles, incluida Kelivo; al elegir una se abre el selector de su exportación oficial y el archivo se procesa solo en el dispositivo. Las conversaciones conservan texto, razonamiento, marcas de tiempo, imágenes y documentos.
+• Directorio de servidores MCP — la pantalla de MCP recomienda servidores MCP habituales; al tocar una fila se abre una conexión guiada que dice a dónde va tu texto, enlaza a la clave y comprueba antes de guardar que el servidor responde.
+• Tiempo integrado — la herramienta de tiempo no necesita clave ni cuenta: lee de Open-Meteo el tiempo actual y un pronóstico breve para cualquier lugar o tu ubicación. El modelo puede insertar una tarjeta con lugar, temperatura, sensación térmica, humedad, viento y próximos días.
+• Los enlaces de mapas se abren como tarjeta — un enlace de mapa se dibuja como tarjeta tocable con el lugar, vista previa si lleva coordenadas y un botón para abrirlo en Amap, Apple Maps, Google Maps o Baidu Maps; sin Amap instalado, su enlace se abre en la web.
+• Pie de respuesta con estadísticas — el pie tiene cuatro botones: estadísticas de respuesta, copiar, compartir y un menú de más con reintentar y borrar. Las cifras pasan al panel Estadísticas de respuesta, que se abre con el botón de gráfico; borrar un mensaje pide confirmación del sistema.
+• Tipografía del cuerpo — las respuestas usan peso Regular, tinta casi negra más suave en tema claro y altura de línea según el tamaño de texto. Títulos, párrafos, listas, citas, código y tablas comparten ritmo; las listas ganan aire, los títulos se separan y el código mantiene un interlineado legible.
+• Exporta el historial como imagen — exportar el historial ofrece ya el formato Imagen elijas cuantos elijas: con uno se abre un PNG largo y con varios se empaqueta un ZIP con una imagen larga por conversación.
+• Ajustes de datos más limpios — Ajustes -> Datos tiene dos filas: Exportar e importar, y Copia y restauración. El catálogo de modelos pasa a Acerca de.
+• Limpieza de archivos viejos al arrancar — los temporales de copias, importaciones y compartidos sin terminar se borran al arrancar, y cada trabajo borra los suyos al acabar, así que lo que no se usa no ocupa almacenamiento.
+
+También en esta actualización:
+• Cada fila del selector de turnos lleva una casilla delante del prompt, el panel de historial responde con suavidad al abrir y cerrar (sigue a Háptica) y el botón de enviar es un círculo de 36 puntos. Arreglar citas deja de listar punteros internos y enlaces de imagen como fuentes.
+• Las conversaciones importadas llevan una marca nativa de importación, los chips de origen ya no arrastran la barra lateral al desplazarse, las copias de Chatbox conservan su hora e imágenes y las marcas de DeepSeek, ChatGPT, Grok y Open WebUI se ven en tema oscuro.
+• Se quitó el ajuste Al arrancar: un arranque en frío abre un chat nuevo vacío y, si la app sigue en marcha, vuelve adonde estabas. El filtro de importación deja de mostrar Todos los orígenes y la página de importación ya no muestra omitidos ni la nota de privacidad.
+• La exportación a PDF ya no añade páginas en blanco, el código en imágenes y PDF compartidos pasa de línea en vez de cortarse y al compartir se entrega a la hoja del sistema un PNG temporal.
+• Cambiar entre claro y oscuro con el sistema actualiza toda la página a la vez; importación y pago usan la superficie del tema de la app, y la marca de Amap en el directorio MCP quedó redonda.

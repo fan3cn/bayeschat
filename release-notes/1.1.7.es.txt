@@ -1,0 +1,30 @@
+Release date: 29 de octubre de 2026
+
+
+Novedades destacadas:
+• El razonamiento tiene su propio panel: muestra solo los niveles que tu modelo acepta y enseña la solicitud exacta que se enviará.
+• Los extremos que la app no conoce también se explican solos: la detección inteligente lee la plantilla de chat del modelo, lista los niveles que encuentra y guarda la respuesta con ese modelo.
+• Las listas de proveedores y modelos se mantienen al día solas: un fabricante que se suma al catálogo público aparece en Elegir proveedor con su icono, sin esperar versión nueva.
+• Las conversaciones llevan fecha: los chats que pasan la medianoche se separan por día, y Hoy, Ayer y fechas anteriores usan el mismo nombre en la lista.
+• La memoria dice en tus palabras lo que acaba de aprender: una cápsula sube desde la píldora sobre el compositor y pasa por las notas; cada nota admite hasta 1.000 caracteres.
+
+También en esta actualización:
+• El desplazamiento, el efecto de máquina de escribir y todas las animaciones corren a la frecuencia máxima de la pantalla en lugar de quedarse a 60 fps, y una lista larga se desliza sin tirones.
+• Abrir el teclado ya no muestra el aviso de pegar.
+• Las tablas que llegan en streaming conservan todas sus columnas: el precio dentro de una celda se tragaba el resto de la fila y la última columna quedaba cortada, y no se arreglaba hasta reabrir el chat.
+• Cuando la respuesta de arriba crece, encoge o cambia de tarjeta, las líneas que lees ya no se mueven.
+• El catálogo de modelos y niveles de razonamiento se actualiza solo una vez al día en segundo plano, y Soporte de razonamiento en Ajustes dice qué sabe, cuándo lo comprobó y qué cambió.
+• Verificar y obtener modelos ahora sustituye la lista de modelos del proveedor en lugar de añadirlos, y los modelos escritos a mano quedan marcados como Manual y sobreviven a las actualizaciones.
+• Cada proveedor recibe el control de pensamiento con la forma de su documentación: objeto anidado de OpenRouter, interruptor de Kimi y Z.ai, enable_thinking de Qwen, pensamiento adaptativo de Claude; y solo se ofrecen los niveles que ese extremo publica.
+• El resumen de pensamiento de Claude ahora se pide de forma explícita, DeepSeek y Kimi llegan a Max, y un modelo que no puede dejar de pensar no envía nada cuando eliges Off.
+• Hasta que eliges un nivel no se envía ningún parámetro de razonamiento, así que una instalación nueva no pisa el valor por defecto de cada modelo.
+• Añadir un proveedor es una sola lista de servicios en la nube con un orden, suma un preajuste Magpie y OpenCode tiene su marca; Azure se retiró porque su dirección necesita el nombre del recurso.
+• Mantener pulsado tu mensaje abre el menú del sistema para copiar, editar y borrar, con respuesta háptica, sobre el mensaje y no encima.
+• Todo el texto discreto de la conversación comparte una escala de tamaños pequeños, y la hora, la fecha, el modelo y los tokens dejan de competir.
+• Un preajuste de chat lleva un solo juego de parámetros, las tarjetas mantienen el orden que elegiste y el prompt se puede renombrar o editar desde el preajuste.
+• Cada parámetro de generación tiene su interruptor; al apagarlo se conserva el valor que ajustaste y Top P deja de enviarse junto a Temperature.
+• Una respuesta larga pedida con la app abierta sigue hasta terminar aunque se bloquee el teléfono, y la tarjeta del sistema solo aparece cuando sales de la app.
+• What's New pasa a ser una hoja real del sistema, con su atenuado, esquinas y gesto para cerrar, y se abre igual desde Acerca de.
+• Una pasarela que rechaza una petición por carga se vuelve a preguntar dos veces antes del error.
+• Las fotos enviadas conservan el tamaño de miniatura durante todo el turno, un prompt largo mantiene su altura mientras llega la respuesta y la negrita de tu burbuja sigue en blanco.
+• Regenerar se quitó del menú de tu mensaje: editar el prompt y enviarlo otra vez es lo mismo.

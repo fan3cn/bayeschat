@@ -1,0 +1,23 @@
+Release date: 12 de diciembre de 2026
+
+
+Novedades destacadas:
+• Herramientas integradas — dieciséis herramientas en seis familias, sin claves ni servidores: búsqueda, lectura de páginas, calendario, recordatorios, ubicación, lugares, trayecto y preguntarte. Van en el mismo selector que tus servidores MCP.
+• Citas en las respuestas — cada frase que se sostiene en una página web lleva un número, y la fila bajo la respuesta lista todas las páginas leídas con su icono, título y dirección. Tocar el número abre la página; una dirección escrita de memoria nunca se cita.
+• Rastro de trabajo — el pensamiento y las llamadas de herramientas de un turno se pliegan en una línea que dice cuánto pensó y cuántas herramientas llamó, hayan sido las rondas que fueran. La línea sigue ahí al terminar y al abrirla muestra cada llamada y su resultado.
+• Estadísticas de sesión — el anillo sobre el cuadro de texto abre la cuenta de la ventana: reparto del contexto entre prompt del sistema, herramientas y mensajes, acierto de caché, espera del primer token y velocidad.
+• Ventana de contexto por modelo — el editor de modelos toma la ventana como número, con seis preajustes a un toque. Si la dejas, viene del proveedor, luego de models.dev y al final 128K; lo que escribas no se pisa al refrescar.
+• Compact — Compact en el menú + pliega la conversación en un resumen y deja una línea que dice cuánto ahorró el pliegue. El resumen se envía como bloque aparte delante del prompt. Es una función Pro.
+• Tipografía — las respuestas se recomponen: control de 12 a 21 pt con 16,5 por defecto; cuerpo en peso 350; pasos y cifras bajo la respuesta en tinta más callada; 16 pt de margen a cada lado.
+• Una fila más estrecha sobre el compositor — la fila pasa de cinco controles a dos: el anillo de contexto y los preajustes de chat. Parámetros, razonamiento, memoria y prompts se pliegan tras una flecha y siguen así entre arranques.
+• Preguntas de inicio en los preajustes — un preajuste puede llevar las preguntas más frecuentes. Se colocan bajo un chat vacío y al tocarlas rellenan el cuadro de texto sin enviar. Los preajustes son una función Pro.
+• Conversaciones archivadas por preajuste — una conversación queda bajo el preajuste de su primer mensaje y no se mueve aunque luego cambies parámetros o edites el preajuste. La lista se puede filtrar por un preajuste.
+• Sincronización y copia con iCloud — las claves y los tokens MCP se sincronizan con el llavero de iCloud y siguen apagados hasta que lo pides. La copia es un archivo cifrado en tu iCloud Drive, se verifica elemento a elemento y al restaurar se puede combinar o reemplazar todo.
+• Tarjetas de error — cuando falla un turno sale una sola tarjeta con la causa y el único botón que lo arregla: reintentar, desbloquear o cambiar de modelo. Una conexión caída falla al instante; los límites y los 5xx esperan y reintentan solos.
+• Títulos más listos — el título espera a que la conversación se calme, nombra el tema entero en vez de la primera pregunta y lo escribe tu modelo elegido. Una pulsación larga permite renombrar.
+• Máquina de escribir más suave — las respuestas salen al ritmo del propio modelo en todos los dispositivos: los fotogramas lentos conservan su tiempo, las burbujas fijadas no tiemblan y redibujar no hace parpadear la respuesta.
+• Tareas en segundo plano domesticadas — los trabajos de continuación se recogen solo cuando la app sale de pantalla de verdad, así la respuesta de la que te fuiste termina, y las tarjetas de tareas del sistema dejan de colarse en la conversación que lees.
+• Prueba de Pro — tres días de Pro, solo si lo pides: el reloj empieza al tocar, todas las funciones Pro se abren 72 horas, un Apple ID lo recibe una vez y la membresía cuenta atrás la última hora.
+
+También en esta actualización:
+• Esta versión registra 473 cambios; cada familia de herramientas integradas añade ajustes, un nivel de confirmación antes de escribir y su propia fila en el selector.

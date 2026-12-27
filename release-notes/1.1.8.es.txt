@@ -1,0 +1,12 @@
+Release date: 2 de noviembre de 2026
+
+
+Novedades destacadas:
+• El modelo sabe qué hora es: cada mensaje lleva la hora local en que se escribió, y las variables de fecha, hora, día de la semana y zona horaria del prompt desaparecieron.
+• La hora viaja con el mensaje en lugar de quedarse en las instrucciones, así que la conversación deja de reescribir el prompt del sistema cada minuto y la caché de prompts sigue donde iba.
+• Acerca de suma una página de teorema de Bayes: la fórmula compuesta en fracciones, un pastor que nunca lo publicó en vida y por qué un modelo de lenguaje es esa línea ejecutada miles de millones de veces.
+
+También en esta actualización:
+• Hablar con el desarrollador abre un borrador que ya lleva la versión de la app, el modelo del dispositivo, la versión de iOS y el idioma de la app.
+• La dirección de soporte pasa a support@bayeschat.xyz, y las páginas de Acerca de, Privacidad y Condiciones también se actualizan.
+• El texto que se desplaza se detiene justo en el borde superior del cuadro de texto: la sombra de la tarjeta ya no derrama una banda gris sobre ese borde.

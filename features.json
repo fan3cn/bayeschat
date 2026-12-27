@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "updated": "2026-12-27",
-  "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters).",
+  "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters). Optional `translations` objects carry localized copies (keys: zh = zh-Hans, zh-Hant, ja, ko, es): per-feature `translations.<lang>` = {name, summary, points}, per-category `translations.<lang>` = {name}, top-level `translations.<lang>.limits` mirrors `limits` one-to-one. Build scripts fall back to English for anything missing; check-features fails on gaps.",
   "categories": [
-    { "id": "providers", "name": "BYOK & Providers" },
-    { "id": "mcp-tools", "name": "MCP & Built-in Tools" },
-    { "id": "chat", "name": "Chat, Presets & Memory" },
-    { "id": "rendering", "name": "Input, Rendering & Appearance" },
-    { "id": "data", "name": "Data, Import & Privacy" },
-    { "id": "plans", "name": "Plans & Pricing" }
+    { "id": "providers", "name": "BYOK & Providers", "translations": {"zh": {"name": "BYOK 与服务商"}, "zh-Hant": {"name": "BYOK 與服務商"}, "ja": {"name": "BYOK とプロバイダー"}, "ko": {"name": "BYOK 및 공급자"}, "es": {"name": "BYOK y proveedores"}} },
+    { "id": "mcp-tools", "name": "MCP & Built-in Tools", "translations": {"zh": {"name": "MCP 与内置工具"}, "zh-Hant": {"name": "MCP 與內建工具"}, "ja": {"name": "MCP と内蔵ツール"}, "ko": {"name": "MCP 및 기본 도구"}, "es": {"name": "MCP y herramientas integradas"}} },
+    { "id": "chat", "name": "Chat, Presets & Memory", "translations": {"zh": {"name": "对话、预设与记忆"}, "zh-Hant": {"name": "對話、預設與記憶"}, "ja": {"name": "チャット・プリセット・メモリ"}, "ko": {"name": "채팅·프리셋·메모리"}, "es": {"name": "Chat, presets y memoria"}} },
+    { "id": "rendering", "name": "Input, Rendering & Appearance", "translations": {"zh": {"name": "输入、渲染与外观"}, "zh-Hant": {"name": "輸入、渲染與外觀"}, "ja": {"name": "入力・表示・外観"}, "ko": {"name": "입력·렌더링·외관"}, "es": {"name": "Entrada, renderizado y apariencia"}} },
+    { "id": "data", "name": "Data, Import & Privacy", "translations": {"zh": {"name": "数据、导入与隐私"}, "zh-Hant": {"name": "資料、匯入與隱私"}, "ja": {"name": "データ・インポート・プライバシー"}, "ko": {"name": "데이터·가져오기·개인정보"}, "es": {"name": "Datos, importación y privacidad"}} },
+    { "id": "plans", "name": "Plans & Pricing", "translations": {"zh": {"name": "套餐与价格"}, "zh-Hant": {"name": "方案與價格"}, "ja": {"name": "プランと料金"}, "ko": {"name": "플랜 및 가격"}, "es": {"name": "Planes y precios"}} }
   ],
   "features": [
     {
@@ -25,7 +25,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "BYOK —— 自带 API Key",
+          "summary": "用自己的 API Key 连接 OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter、本地或任意 OpenAI 兼容模型；Key 保存在 Apple 钥匙串，费用直接付给服务商。",
+          "points": [
+            "你自己的 Key，不转售 token，没有中间商",
+            "OpenAI、Anthropic、Google Gemini、OpenRouter、DeepSeek、Mistral、Ollama、LM Studio 及任意 OpenAI 兼容端点",
+            "API Key 和 MCP Token 存放在 Apple 钥匙串"
+          ]
+        },
+        "zh-Hant": {
+          "name": "BYOK —— 自帶 API Key",
+          "summary": "用自己的 API Key 連接 OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter、本地或任意 OpenAI 相容模型；Key 保存在 Apple 鑰匙圈，費用直接付給服務商。",
+          "points": [
+            "你自己的 Key，不轉售 token，沒有中間商",
+            "OpenAI、Anthropic、Google Gemini、OpenRouter、DeepSeek、Mistral、Ollama、LM Studio 及任意 OpenAI 相容端點",
+            "API Key 和 MCP Token 存放在 Apple 鑰匙圈"
+          ]
+        },
+        "ja": {
+          "name": "BYOK — 自分の API キーを持ち込む",
+          "summary": "自分の API キーで OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter、ローカル、または任意の OpenAI 互換モデルに接続。キーは Apple キーチェーンに保存され、料金はプロバイダーへ直接支払います。",
+          "points": [
+            "自分のキーを使い、トークンの転売も仲介もなし",
+            "OpenAI、Anthropic、Google Gemini、OpenRouter、DeepSeek、Mistral、Ollama、LM Studio、OpenAI 互換のあらゆるエンドポイント",
+            "API キーと MCP トークンは Apple キーチェーンに保存"
+          ]
+        },
+        "ko": {
+          "name": "BYOK — 내 API 키 가져오기",
+          "summary": "자신의 API 키로 OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, 로컬 또는 모든 OpenAI 호환 모델에 연결하세요. 키는 Apple 키체인에 보관되고 요금은 공급자에게 직접 지불합니다.",
+          "points": [
+            "내 키를 사용, 토큰 재판매·중개인 없음",
+            "OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Ollama, LM Studio 및 모든 OpenAI 호환 엔드포인트",
+            "API 키와 MCP 토큰을 Apple 키체인에 저장"
+          ]
+        },
+        "es": {
+          "name": "BYOK — trae tu propia clave de API",
+          "summary": "Conecta OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, modelos locales o cualquier modelo compatible con OpenAI con tu propia clave de API; las claves se guardan en el Llavero de Apple y pagas directamente al proveedor.",
+          "points": [
+            "Tu propia clave, sin reventa de tokens ni intermediarios",
+            "OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Ollama, LM Studio y cualquier endpoint compatible con OpenAI",
+            "Claves de API y tokens MCP guardados en el Llavero de Apple"
+          ]
+        }
+      }
     },
     {
       "id": "openai",
@@ -37,7 +84,49 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "OpenAI —— Chat Completions 与 Responses API",
+          "summary": "通过 Chat Completions 和 Responses API 使用 OpenAI 模型。",
+          "points": [
+            "Chat Completions",
+            "Responses API"
+          ]
+        },
+        "zh-Hant": {
+          "name": "OpenAI —— Chat Completions 與 Responses API",
+          "summary": "透過 Chat Completions 和 Responses API 使用 OpenAI 模型。",
+          "points": [
+            "Chat Completions",
+            "Responses API"
+          ]
+        },
+        "ja": {
+          "name": "OpenAI — Chat Completions と Responses API",
+          "summary": "Chat Completions と Responses API の両方から OpenAI モデルを使えます。",
+          "points": [
+            "Chat Completions",
+            "Responses API"
+          ]
+        },
+        "ko": {
+          "name": "OpenAI — Chat Completions 및 Responses API",
+          "summary": "Chat Completions와 Responses API 모두에서 OpenAI 모델을 사용합니다.",
+          "points": [
+            "Chat Completions",
+            "Responses API"
+          ]
+        },
+        "es": {
+          "name": "OpenAI — Chat Completions y Responses API",
+          "summary": "Usa modelos de OpenAI con Chat Completions y con Responses API.",
+          "points": [
+            "Chat Completions",
+            "Responses API"
+          ]
+        }
+      }
     },
     {
       "id": "anthropic",
@@ -49,7 +138,44 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "Anthropic —— Messages API",
+          "summary": "用自己的 Anthropic Key，通过 Anthropic Messages API 使用 Claude 模型。",
+          "points": [
+            "Anthropic Messages 协议"
+          ]
+        },
+        "zh-Hant": {
+          "name": "Anthropic —— Messages API",
+          "summary": "用你自己的 Anthropic Key，透過 Anthropic Messages API 使用 Claude 模型。",
+          "points": [
+            "Anthropic Messages 協定"
+          ]
+        },
+        "ja": {
+          "name": "Anthropic — Messages API",
+          "summary": "自分の Anthropic キーで、Anthropic Messages API から Claude モデルを使えます。",
+          "points": [
+            "Anthropic Messages プロトコル"
+          ]
+        },
+        "ko": {
+          "name": "Anthropic — Messages API",
+          "summary": "자신의 Anthropic 키로 Anthropic Messages API를 통해 Claude 모델을 사용합니다.",
+          "points": [
+            "Anthropic Messages 프로토콜"
+          ]
+        },
+        "es": {
+          "name": "Anthropic — Messages API",
+          "summary": "Usa modelos Claude mediante la API Anthropic Messages con tu propia clave de Anthropic.",
+          "points": [
+            "Protocolo Anthropic Messages"
+          ]
+        }
+      }
     },
     {
       "id": "gemini",
@@ -61,7 +187,44 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "Google Gemini",
+          "summary": "用自己的 Key，通过 Google 的 OpenAI 兼容端点使用 Gemini 模型。",
+          "points": [
+            "Google Gemini 作为内置服务商"
+          ]
+        },
+        "zh-Hant": {
+          "name": "Google Gemini",
+          "summary": "用你自己的 Key，透過 Google 的 OpenAI 相容端點使用 Gemini 模型。",
+          "points": [
+            "Google Gemini 作為內建服務商"
+          ]
+        },
+        "ja": {
+          "name": "Google Gemini",
+          "summary": "自分のキーで、Google の OpenAI 互換エンドポイントから Gemini モデルを使えます。",
+          "points": [
+            "Google Gemini を内蔵プロバイダーとして搭載"
+          ]
+        },
+        "ko": {
+          "name": "Google Gemini",
+          "summary": "자신의 키로 Google의 OpenAI 호환 엔드포인트를 통해 Gemini 모델을 사용합니다.",
+          "points": [
+            "Google Gemini 기본 공급자"
+          ]
+        },
+        "es": {
+          "name": "Google Gemini",
+          "summary": "Usa modelos Gemini a través del endpoint compatible con OpenAI de Google con tu propia clave.",
+          "points": [
+            "Google Gemini como proveedor integrado"
+          ]
+        }
+      }
     },
     {
       "id": "provider-catalog",
@@ -77,7 +240,54 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Add your provider"
+      "readmeSection": "Add your provider",
+      "translations": {
+        "zh": {
+          "name": "服务商目录，实时更新",
+          "summary": "公开目录列出 OpenRouter、DeepSeek、Mistral、xAI、Groq、Together AI、Fireworks AI 等；新服务商无需更新 App 即可到达。",
+          "points": [
+            "浏览常见服务商，不用手填 Base URL",
+            "目录更新无需 App Store 发版",
+            "第三方可以通过 pull request 向公开仓库添加服务商"
+          ]
+        },
+        "zh-Hant": {
+          "name": "服務商目錄與即時更新",
+          "summary": "公開目錄列出 OpenRouter、DeepSeek、Mistral、xAI、Groq、Together AI、Fireworks AI 等；新的服務商不必更新 App 就能出現在應用裡。",
+          "points": [
+            "瀏覽常見服務商，不必手動填 Base URL",
+            "目錄更新無需發佈 App Store 新版",
+            "第三方可以向公開倉庫提 Pull Request 新增服務商"
+          ]
+        },
+        "ja": {
+          "name": "ライブ更新されるプロバイダーカタログ",
+          "summary": "公開カタログに OpenRouter、DeepSeek、Mistral、xAI、Groq、Together AI、Fireworks AI などが並び、新しいプロバイダーはアプリの更新なしで使えます。",
+          "points": [
+            "ベース URL を入力せずによく使うプロバイダーを選べる",
+            "App Store リリースなしでカタログが更新される",
+            "第三者は公開リポジトリへのプルリクエストでプロバイダーを追加できる"
+          ]
+        },
+        "ko": {
+          "name": "실시간 업데이트 공급자 카탈로그",
+          "summary": "공개 카탈로그에 OpenRouter, DeepSeek, Mistral, xAI, Groq, Together AI, Fireworks AI 등이 있으며, 새 공급자는 앱 업데이트 없이 추가됩니다.",
+          "points": [
+            "Base URL을 입력하지 않고 자주 쓰는 공급자 탐색",
+            "App Store 릴리스 없이 카탈로그 업데이트",
+            "제3자가 공개 저장소에 PR로 공급자 추가"
+          ]
+        },
+        "es": {
+          "name": "Catálogo de proveedores con actualizaciones en vivo",
+          "summary": "Un catálogo público incluye OpenRouter, DeepSeek, Mistral, xAI, Groq, Together AI, Fireworks AI y más; los nuevos proveedores llegan a la app sin actualizarla.",
+          "points": [
+            "Explora proveedores comunes sin escribir una URL base",
+            "El catálogo se actualiza sin publicar en la App Store",
+            "Terceros pueden añadir un proveedor con una pull request al repositorio público"
+          ]
+        }
+      }
     },
     {
       "id": "local-models",
@@ -93,7 +303,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "本地运行时与 OpenAI 兼容端点",
+          "summary": "把 BayesChat 指向 Ollama、LM Studio、llama.cpp server 或任意 OpenAI 兼容 URL，支持自定义 Base URL 和协议识别。",
+          "points": [
+            "Ollama，含 keep_alive 处理",
+            "LM Studio、llama.cpp server 及其他 OpenAI 兼容运行时",
+            "自定义 Base URL；根据你粘贴的 URL 识别协议"
+          ]
+        },
+        "zh-Hant": {
+          "name": "本地執行環境與 OpenAI 相容端點",
+          "summary": "讓 BayesChat 連接 Ollama、LM Studio、llama.cpp server 或任意 OpenAI 相容 URL，包括自訂 Base URL 與協定偵測。",
+          "points": [
+            "Ollama 並支援 keep_alive 處理",
+            "LM Studio、llama.cpp server 及其他 OpenAI 相容執行環境",
+            "自訂 Base URL；協定由你貼上的 URL 自動判定"
+          ]
+        },
+        "ja": {
+          "name": "ローカルランタイムと OpenAI 互換エンドポイント",
+          "summary": "Ollama、LM Studio、llama.cpp server、または OpenAI 互換の任意の URL に BayesChat を接続。カスタムベース URL とプロトコル自動判定に対応します。",
+          "points": [
+            "Ollama（keep_alive 処理に対応）",
+            "LM Studio、llama.cpp server などの OpenAI 互換ランタイム",
+            "カスタムベース URL と、貼り付けた URL からのプロトコル自動判定"
+          ]
+        },
+        "ko": {
+          "name": "로컬 런타임 및 OpenAI 호환 엔드포인트",
+          "summary": "BayesChat을 Ollama, LM Studio, llama.cpp server 또는 모든 OpenAI 호환 URL에 연결합니다. 사용자 설정 Base URL과 프로토콜 자동 감지 지원.",
+          "points": [
+            "Ollama(keep_alive 처리 포함)",
+            "LM Studio, llama.cpp server 및 기타 OpenAI 호환 런타임",
+            "사용자 설정 Base URL, 붙여넣은 URL에서 프로토콜 자동 감지"
+          ]
+        },
+        "es": {
+          "name": "Entornos locales y endpoints compatibles con OpenAI",
+          "summary": "Apunta BayesChat a Ollama, LM Studio, llama.cpp server o cualquier URL compatible con OpenAI, incluidas URL base personalizadas y detección de protocolo.",
+          "points": [
+            "Ollama con gestión de keep_alive",
+            "LM Studio, llama.cpp server y otros entornos compatibles con OpenAI",
+            "URL base personalizada; el protocolo se detecta desde la URL que pegues"
+          ]
+        }
+      }
     },
     {
       "id": "custom-providers",
@@ -109,7 +366,54 @@
       "since": "1.1.3",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "自定义服务商与按服务商的请求头",
+          "summary": "自定义 Base URL 和按服务商的请求头（支持 {session_id} 与 {model_id} 占位符），让多协议网关也能工作。",
+          "points": [
+            "按服务商自定义请求头",
+            "{session_id} 与 {model_id} 占位符按请求展开",
+            "多协议网关的协议识别"
+          ]
+        },
+        "zh-Hant": {
+          "name": "自訂服務商與按服務商的請求標頭",
+          "summary": "自訂 Base URL 與按服務商設定的請求標頭，支援 {session_id} 和 {model_id} 佔位符，讓多協定閘道也能正常運作。",
+          "points": [
+            "每個服務商可自訂標頭",
+            "{session_id} 和 {model_id} 佔位符在每次請求時展開",
+            "為多協定閘道自動偵測協定"
+          ]
+        },
+        "ja": {
+          "name": "カスタムプロバイダーとプロバイダー別ヘッダー",
+          "summary": "カスタムベース URL とプロバイダー別ヘッダー、{session_id}・{model_id} プレースホルダーで多プロトコルギャートウェイも使えます。",
+          "points": [
+            "プロバイダーごとのカスタムヘッダー",
+            "{session_id} と {model_id} はリクエストごとに展開",
+            "多プロトコルギャートウェイのプロトコル自動判定"
+          ]
+        },
+        "ko": {
+          "name": "사용자 설정 공급자 및 공급자별 헤더",
+          "summary": "사용자 설정 Base URL과 공급자별 헤더, {session_id}·{model_id} 자리표시자로 멀티 프로토콜 게이트웨이를 지원합니다.",
+          "points": [
+            "공급자별 사용자 설정 헤더",
+            "{session_id}와 {model_id} 자리표시자를 요청마다 확장",
+            "멀티 프로토콜 게이트웨이용 프로토콜 감지"
+          ]
+        },
+        "es": {
+          "name": "Proveedores personalizados y cabeceras por proveedor",
+          "summary": "Las URL base personalizadas y las cabeceras por proveedor con marcadores {session_id} y {model_id} hacen funcionar pasarelas multiprotocolo.",
+          "points": [
+            "Cabeceras personalizadas por proveedor",
+            "Marcadores {session_id} y {model_id} expandidos en cada petición",
+            "Detección de protocolo para pasarelas multiprotocolo"
+          ]
+        }
+      }
     },
     {
       "id": "live-model-list",
@@ -121,7 +425,44 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "BYOK: any provider, local or cloud"
+      "readmeSection": "BYOK: any provider, local or cloud",
+      "translations": {
+        "zh": {
+          "name": "实时模型列表",
+          "summary": "模型选择器显示你的 Key 实际能调用的模型，而不是一张固定表格。",
+          "points": [
+            "从服务商拉取可用模型"
+          ]
+        },
+        "zh-Hant": {
+          "name": "即時模型列表",
+          "summary": "模型選擇器顯示你的 Key 實際能呼叫的模型，而不是固定的表格。",
+          "points": [
+            "從服務商取得可用模型"
+          ]
+        },
+        "ja": {
+          "name": "ライブモデル一覧",
+          "summary": "モデルピッカーには、そのキーで実際に呼び出せるモデルが表示されます。固定の表ではありません。",
+          "points": [
+            "プロバイダーから利用可能なモデルを取得"
+          ]
+        },
+        "ko": {
+          "name": "실시간 모델 목록",
+          "summary": "모델 선택기는 고정 목록이 아니라 내 키로 실제 호출할 수 있는 모델을 보여줍니다.",
+          "points": [
+            "공급자에서 사용 가능한 모델 가져오기"
+          ]
+        },
+        "es": {
+          "name": "Lista de modelos en vivo",
+          "summary": "El selector de modelos muestra los modelos que tu clave puede llamar de verdad, no una tabla fija.",
+          "points": [
+            "Obtiene los modelos disponibles del proveedor"
+          ]
+        }
+      }
     },
     {
       "id": "model-catalog",
@@ -137,7 +478,54 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "模型目录与推理能力",
+          "summary": "模型详情和推理能力来自 models.dev 数据和内置推理目录，对未知模型有智能端点识别。",
+          "points": [
+            "来自 models.dev 的模型目录",
+            "只在模型支持时提供推理档位",
+            "智能识别读取未知端点的聊天模板并记住结果"
+          ]
+        },
+        "zh-Hant": {
+          "name": "模型目錄與推理能力",
+          "summary": "模型細節與推理能力來自 models.dev 資料和內建的推理目錄，並對未知模型提供智慧端點偵測。",
+          "points": [
+            "模型目錄來自 models.dev",
+            "只在模型支援時提供推理等級",
+            "智慧偵測會讀取未知端點的聊天模板並記住結果"
+          ]
+        },
+        "ja": {
+          "name": "モデルカタログと推論機能",
+          "summary": "モデルの詳細と推論機能は models.dev のデータと同梱の推論カタログから取得し、未知のモデルにはスマートなエンドポイント検出を適用します。",
+          "points": [
+            "models.dev のモデルカタログ",
+            "モデルが対応する場合のみ推論レベルを表示",
+            "未知のエンドポイントのチャットテンプレートを読み取って結果を保持"
+          ]
+        },
+        "ko": {
+          "name": "모델 카탈로그 및 추론 기능",
+          "summary": "모델 세부 정보와 추론 기능은 models.dev 데이터와 내장 추론 카탈로그에서 가져오며, 알 수 없는 모델은 스마트 엔드포인트 감지를 사용합니다.",
+          "points": [
+            "models.dev 모델 카탈로그",
+            "모델이 지원할 때만 추론 수준 제공",
+            "스마트 감지로 알 수 없는 엔드포인트의 채팅 템플릿을 읽고 결과 저장"
+          ]
+        },
+        "es": {
+          "name": "Catálogo de modelos y capacidades de razonamiento",
+          "summary": "Los detalles de los modelos y sus capacidades de razonamiento vienen de datos de models.dev y del catálogo de razonamiento incluido, con detección inteligente de endpoints para modelos desconocidos.",
+          "points": [
+            "Catálogo de modelos de models.dev",
+            "Los niveles de razonamiento se ofrecen solo si el modelo los admite",
+            "La detección inteligente lee la plantilla de chat de un endpoint desconocido y guarda el resultado"
+          ]
+        }
+      }
     },
     {
       "id": "add-provider-pr",
@@ -149,7 +537,49 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Add your provider"
+      "readmeSection": "Add your provider",
+      "translations": {
+        "zh": {
+          "name": "把你的服务商加入公开目录",
+          "summary": "讲 OpenAI Chat Completions 或 Anthropic Messages 的服务商，可以通过 pull request 加入 App 的服务商列表，无需发版。",
+          "points": [
+            "需要 BayesChat 1.1.7 或更高版本",
+            "图标与元数据规则见 PROVIDERS.md"
+          ]
+        },
+        "zh-Hant": {
+          "name": "把你的服務商加入公開目錄",
+          "summary": "支援 OpenAI Chat Completions 或 Anthropic Messages 的服務商，只要向應用程式的服務商清單提 Pull Request 就能加入，無需發版。",
+          "points": [
+            "需要 BayesChat 1.1.7 或更高版本",
+            "Logo 與中繼資料規則寫在 PROVIDERS.md"
+          ]
+        },
+        "ja": {
+          "name": "公開カタログにプロバイダーを追加",
+          "summary": "OpenAI Chat Completions または Anthropic Messages に対応するプロバイダーは、プルリクエストだけでアプリのプロバイダー一覧に追加できます。リリースは不要です。",
+          "points": [
+            "BayesChat 1.1.7 以降が必要",
+            "ロゴとメタデータのルールは PROVIDERS.md に記載"
+          ]
+        },
+        "ko": {
+          "name": "공개 카탈로그에 내 공급자 추가",
+          "summary": "OpenAI Chat Completions 또는 Anthropic Messages를 지원하는 공급자는 PR만으로 앱 공급자 목록에 추가할 수 있으며 릴리스가 필요 없습니다.",
+          "points": [
+            "BayesChat 1.1.7 이상 필요",
+            "로고와 메타데이터 규칙은 PROVIDERS.md에 문서화"
+          ]
+        },
+        "es": {
+          "name": "Añade tu proveedor al catálogo público",
+          "summary": "Los proveedores que hablan OpenAI Chat Completions o Anthropic Messages pueden añadirse a la lista de proveedores de la app con una pull request, sin nuevo lanzamiento.",
+          "points": [
+            "Requiere BayesChat 1.1.7 o posterior",
+            "Las reglas de logo y metadatos están documentadas en PROVIDERS.md"
+          ]
+        }
+      }
     },
     {
       "id": "mcp",
@@ -167,7 +597,64 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "MCP: Plug in your AI into the real world"
+      "readmeSection": "MCP: Plug in your AI into the real world",
+      "translations": {
+        "zh": {
+          "name": "基于 Streamable HTTP 的 MCP 工具",
+          "summary": "通过 Streamable HTTP 连接远程 MCP 服务器，支持 Bearer Token 或自定义请求头、按工具开关、按对话启用。",
+          "points": [
+            "仅远程 MCP 服务器（iOS 无法启动 stdio 进程）",
+            "Bearer Token 或自定义请求头",
+            "Validate & Fetch Tools 自动发现服务器的工具",
+            "逐个开关工具；按对话启用",
+            "并发调用、原地重试，大结果头尾截断"
+          ]
+        },
+        "zh-Hant": {
+          "name": "透過 Streamable HTTP 使用 MCP 工具",
+          "summary": "透過 Streamable HTTP 連接遠端 MCP 伺服器，支援 Bearer Token 或自訂標頭、按工具開關以及按對話啟用。",
+          "points": [
+            "僅支援遠端 MCP 伺服器（iOS 無法啟動 stdio 程序）",
+            "Bearer Token 或自訂標頭",
+            "Validate & Fetch Tools 會發現伺服器的工具",
+            "可單獨開關工具；按對話啟用",
+            "並行呼叫、原地重試，以及大型結果的頭尾截斷"
+          ]
+        },
+        "ja": {
+          "name": "Streamable HTTP の MCP ツール",
+          "summary": "Streamable HTTP でリモート MCP サーバーに接続。ベアラートークンやカスタムヘッダー、ツールごとの切り替え、チャットごとの有効化に対応します。",
+          "points": [
+            "リモート MCP サーバーのみ（iOS は stdio プロセスを起動できない）",
+            "ベアラートークンまたはカスタムヘッダー",
+            "Validate & Fetch Tools がサーバーのツールを検出",
+            "ツールを個別に切り替え、チャットごとに有効化",
+            "同時実行、その場でのリトライ、大きな結果の先頭と末尾の切り詰め"
+          ]
+        },
+        "ko": {
+          "name": "Streamable HTTP 기반 MCP 도구",
+          "summary": "Streamable HTTP로 원격 MCP 서버에 연결합니다. 베어러 토큰 또는 사용자 설정 헤더, 도구별 전환, 대화별 활성화를 지원합니다.",
+          "points": [
+            "원격 MCP 서버만 지원(iOS는 stdio 프로세스를 실행할 수 없음)",
+            "베어러 토큰 또는 사용자 설정 헤더",
+            "Validate & Fetch Tools로 서버 도구 검색",
+            "도구를 개별 전환, 대화별 활성화",
+            "동시 호출, 제자리 재시도, 큰 결과의 앞뒤 잘라내기"
+          ]
+        },
+        "es": {
+          "name": "Herramientas MCP por Streamable HTTP",
+          "summary": "Conecta servidores MCP remotos por Streamable HTTP, con tokens bearer o cabeceras personalizadas, interruptores por herramienta y activación por chat.",
+          "points": [
+            "Solo servidores MCP remotos (iOS no puede iniciar procesos stdio)",
+            "Token bearer o cabeceras personalizadas",
+            "Validate & Fetch Tools descubre las herramientas del servidor",
+            "Activa o desactiva herramientas una a una; habilitadas por chat",
+            "Llamadas concurrentes, reintento en el sitio y truncado de cabeza y cola en resultados grandes"
+          ]
+        }
+      }
     },
     {
       "id": "mcp-directory",
@@ -183,7 +670,54 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "MCP: Plug in your AI into the real world"
+      "readmeSection": "MCP: Plug in your AI into the real world",
+      "translations": {
+        "zh": {
+          "name": "MCP 服务器目录",
+          "summary": "MCP 页面会推荐常用服务器，引导式连接会说明数据发往哪里，并在保存前验证服务器能正常响应。",
+          "points": [
+            "推荐用于搜索、读页面、地图和开发者工具的服务器",
+            "引导式连接，附获取密钥的链接和连通性检查",
+            "空的工具选择器打开目录，而不是一张空白表单"
+          ]
+        },
+        "zh-Hant": {
+          "name": "MCP 伺服器目錄",
+          "summary": "MCP 頁面會推薦常用伺服器，並提供引導式連接：說明資料會送往哪裡，並在儲存前驗證伺服器能正常回應。",
+          "points": [
+            "推薦用於搜尋、讀取頁面、地圖與開發者工具的伺服器",
+            "引導式連接，附取得 Key 的連結與連線檢查",
+            "沒有工具時，選擇器會開啟目錄而不是空白表單"
+          ]
+        },
+        "ja": {
+          "name": "MCP サーバーディレクトリ",
+          "summary": "MCP 画面がよく使うサーバーを比較し、データの送り先を説明し、保存前に応答を確認するガイド付き接続を提供します。",
+          "points": [
+            "検索、ページ読み取り、地図、開発者ツール向けの推奨サーバー",
+            "キー入手リンクと接続確認を備えたガイド付き接続",
+            "ツールがないときは空白のフォームではなくディレクトリを開く"
+          ]
+        },
+        "ko": {
+          "name": "MCP 서버 디렉터리",
+          "summary": "MCP 화면이 자주 쓰는 서버를 추천하고, 데이터가 어디로 가는지 설명하며 저장 전에 서버 응답을 확인하는 안내 연결을 제공합니다.",
+          "points": [
+            "검색, 페이지 읽기, 지도, 개발자 도구용 추천 서버",
+            "키 발급 링크와 연결 확인이 있는 안내 연결",
+            "도구가 없으면 빈 양식 대신 디렉터리 열기"
+          ]
+        },
+        "es": {
+          "name": "Directorio de servidores MCP",
+          "summary": "La pantalla MCP recomienda servidores habituales y ofrece una conexión guiada que indica a dónde viajan los datos y comprueba que el servidor responde antes de guardar.",
+          "points": [
+            "Servidores recomendados para búsqueda, lectura de páginas, mapas y herramientas de desarrollo",
+            "Conexión guiada con enlace para obtener la clave y comprobación de conectividad",
+            "Si no hay herramientas, el selector abre el directorio en vez de un formulario vacío"
+          ]
+        }
+      }
     },
     {
       "id": "built-in-tools",
@@ -202,7 +736,69 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+      "readmeSection": "Built-in tools: sixteen that need no key and no server",
+      "translations": {
+        "zh": {
+          "name": "十六个内置工具",
+          "summary": "十六个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、日历、提醒、位置、地点、行程时间和向你提问。",
+          "points": [
+            "网页搜索 —— Exa 优先，背后是 Bing 和 DuckDuckGo",
+            "读页面 / 抓取 URL",
+            "日历与提醒，写入前确认",
+            "位置、地点与行程时间",
+            "向你提问 —— 回答中途最多问四个问题",
+            "和 MCP 服务器在同一个选择器里"
+          ]
+        },
+        "zh-Hant": {
+          "name": "十六個內建工具",
+          "summary": "六個家族共十六個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、日曆、提醒事項、位置、地點、行程時間與向你提問。",
+          "points": [
+            "網頁搜尋 —— 優先 Exa，其次 Bing 與 DuckDuckGo",
+            "讀取頁面 / 取得 URL",
+            "日曆與提醒事項，寫入前先確認",
+            "位置、地點與行程時間",
+            "向你提問 —— 回答中途最多問四個問題",
+            "與 MCP 伺服器在同一個選擇器裡"
+          ]
+        },
+        "ja": {
+          "name": "16 個の内蔵ツール",
+          "summary": "6 ファミリー・16 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
+          "points": [
+            "Web 検索 — Exa を優先し、Bing と DuckDuckGo をフォールバック",
+            "Read Page / Fetch URL",
+            "カレンダーとリマインダー（書き込み前に確認）",
+            "位置情報、場所、移動時間",
+            "Ask You — 回答の途中で最大 4 つの質問",
+            "MCP サーバーと同じピッカーに並ぶ"
+          ]
+        },
+        "ko": {
+          "name": "16개 기본 도구",
+          "summary": "6개 계열 16개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
+          "points": [
+            "웹 검색 — Exa 우선, Bing과 DuckDuckGo 대체",
+            "페이지 읽기 / URL 가져오기",
+            "캘린더와 미리 알림, 쓰기 전 확인",
+            "위치, 장소, 이동 시간",
+            "Ask You — 답변 중 최대 4개 질문",
+            "MCP 서버와 같은 선택기"
+          ]
+        },
+        "es": {
+          "name": "Dieciséis herramientas integradas",
+          "summary": "Dieciséis herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
+          "points": [
+            "Búsqueda web — Exa primero, Bing y DuckDuckGo detrás",
+            "Leer página / obtener URL",
+            "Calendario y recordatorios con confirmación antes de escribir",
+            "Ubicación, lugares y tiempo de trayecto",
+            "Preguntarte — hasta cuatro preguntas durante la respuesta",
+            "Conviven en el mismo selector que los servidores MCP"
+          ]
+        }
+      }
     },
     {
       "id": "asks-before-writes",
@@ -218,7 +814,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#asks",
-      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+      "readmeSection": "Built-in tools: sixteen that need no key and no server",
+      "translations": {
+        "zh": {
+          "name": "写入之前先问你",
+          "summary": "任何要改动日历事件或提醒的工具都会停在一张确认卡上；在你按下 Proceed 之前什么都不会写入。",
+          "points": [
+            "确认卡上旧值画删除线，新值在旁边",
+            "询问频率是 Settings · Tools 里的一个设置",
+            "有歧义的请求会停在向你提问的表单上，而不是瞎猜"
+          ]
+        },
+        "zh-Hant": {
+          "name": "寫入前先詢問",
+          "summary": "任何會修改日曆事件或提醒事項的工具都會停在確認卡片上；按下「繼續」之前不會寫入任何內容。",
+          "points": [
+            "確認卡片以刪除線顯示舊值，旁邊顯示新值",
+            "詢問頻率可在 設定 · 工具 中調整",
+            "有歧義的請求會停在向你提問的表單，而不是自行猜測"
+          ]
+        },
+        "ja": {
+          "name": "書き込む前に確認",
+          "summary": "カレンダーやリマインダーを変更するツールは確認カードで止まり、Proceed を押すまで書き込みません。",
+          "points": [
+            "確認カードは旧値を取り消し線で、新値を隣に表示",
+            "確認の頻度は「設定 · ツール」で変更",
+            "あいまいな依頼は推測せず、ユーザーへの質問フォームで止まる"
+          ]
+        },
+        "ko": {
+          "name": "쓰기 전에 묻기",
+          "summary": "캘린더 일정이나 미리 알림을 바꾸는 도구는 확인 카드에서 멈추며, 계속을 누르기 전에는 아무것도 쓰지 않습니다.",
+          "points": [
+            "확인 카드에 이전 값은 취소선, 새 값은 옆에 표시",
+            "묻는 빈도는 설정 · 도구에서 변경",
+            "모호한 요청은 추측하지 않고 사용자 질문 양식에서 멈춤"
+          ]
+        },
+        "es": {
+          "name": "Pregunta antes de escribir",
+          "summary": "Cualquier herramienta que cambie un evento del calendario o un recordatorio se detiene en una tarjeta de confirmación; no se escribe nada hasta que pulsas Continuar.",
+          "points": [
+            "La tarjeta de confirmación muestra el valor antiguo tachado y el nuevo al lado",
+            "La frecuencia de preguntas se ajusta en Ajustes · Herramientas",
+            "Las peticiones ambiguas se detienen en un formulario de preguntas en vez de adivinar"
+          ]
+        }
+      }
     },
     {
       "id": "citations",
@@ -234,7 +877,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#sources",
-      "readmeSection": "Citations: an answer that names the page it used"
+      "readmeSection": "Citations: an answer that names the page it used",
+      "translations": {
+        "zh": {
+          "name": "引用作答 —— 标注来源",
+          "summary": "每一句依托网页的话都带编号引用，回答下方的 Sources 行列出答案读过的每个页面。",
+          "points": [
+            "适用于返回页面的内置工具和 MCP 服务器",
+            "Sources 面板列出每个页面的图标、标题和地址",
+            "模型凭记忆写出的地址永远不会被标注"
+          ]
+        },
+        "zh-Hant": {
+          "name": "引用作答 —— 標記來源",
+          "summary": "每一句依賴網頁的句子都帶編號引用，Sources 列會列出答案讀過的每個頁面。",
+          "points": [
+            "適用於內建工具與會回傳頁面的 MCP 伺服器",
+            "Sources 面板列出每個頁面的圖示、標題與網址",
+            "模型憑記憶寫出的網址絕不會被標記"
+          ]
+        },
+        "ja": {
+          "name": "引用付き回答 — Mark Sources",
+          "summary": "Web ページに基づく文には番号付きの引用が付き、Sources 行に回答が読んだすべてのページが並びます。",
+          "points": [
+            "ページを返す内蔵ツールと MCP サーバーに対応",
+            "Sources シートは各ページのアイコン、タイトル、アドレスを表示",
+            "モデルが記憶から書いたアドレスは決してマークしない"
+          ]
+        },
+        "ko": {
+          "name": "인용 답변 — 출처 표시",
+          "summary": "웹페이지에 근거한 모든 문장에 번호 인용이 붙고, Sources 줄에 답변이 읽은 모든 페이지가 표시됩니다.",
+          "points": [
+            "페이지를 반환하는 기본 도구와 MCP 서버 지원",
+            "Sources 시트에 각 페이지의 아이콘, 제목, 주소 표시",
+            "모델이 기억에서 쓴 주소는 표시하지 않음"
+          ]
+        },
+        "es": {
+          "name": "Respuestas con citas — Mark Sources",
+          "summary": "Cada frase basada en una página web lleva una cita numerada y la fila Sources enumera cada página que leyó la respuesta.",
+          "points": [
+            "Funciona con herramientas integradas y servidores MCP que devuelven páginas",
+            "La hoja Sources enumera cada página con su icono, título y dirección",
+            "Una dirección que el modelo escribió de memoria nunca se marca"
+          ]
+        }
+      }
     },
     {
       "id": "work-trace",
@@ -250,7 +940,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#trace",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "工作轨迹",
+          "summary": "一轮里的思考和工具调用折成一行，写着想了多久、调了几次工具；展开是每个调用和它的结果。",
+          "points": [
+            "回答结束后仍然留着",
+            "显示每次调用的参数、耗时、token 增减和结果",
+            "聊天偏好设置里有自动展开开关"
+          ]
+        },
+        "zh-Hant": {
+          "name": "工作軌跡",
+          "summary": "一輪對話的思考與工具呼叫會收成一行，說明思考了多久、呼叫了幾個工具；展開後可看到每次呼叫與其結果。",
+          "points": [
+            "對話結束後仍然保留",
+            "每次呼叫顯示參數、延遲、Token 變化與結果",
+            "自動展開可在聊天偏好設定中開啟"
+          ]
+        },
+        "ja": {
+          "name": "作業トレース",
+          "summary": "1 ターンの思考とツール呼び出しが 1 行にまとまり、思考時間とツール呼び出し回数を表示。開くと各呼び出しと結果を確認できます。",
+          "points": [
+            "ターンの終了後も残る",
+            "呼び出しごとの引数、遅延、トークン増減、結果を表示",
+            "チャット設定で自動展開を指定可能"
+          ]
+        },
+        "ko": {
+          "name": "작업 추적",
+          "summary": "한 턴의 사고와 도구 호출이 한 줄로 접혀, 얼마나 생각했고 도구를 몇 번 불렀는지 표시합니다. 펼치면 각 호출과 결과를 봅니다.",
+          "points": [
+            "턴이 끝난 뒤에도 유지",
+            "호출별 인수, 지연, 토큰 증감, 결과 표시",
+            "채팅 설정에서 자동 펼치기 설정"
+          ]
+        },
+        "es": {
+          "name": "Traza de trabajo",
+          "summary": "El razonamiento y las llamadas a herramientas de un turno se pliegan en una línea que dice cuánto pensó y cuántas herramientas llamó; ábrela para ver cada llamada y su resultado.",
+          "points": [
+            "Permanece cuando termina el turno",
+            "Muestra argumentos, latencia, diferencia de tokens y resultado de cada llamada",
+            "Ajuste de autoexpandir en preferencias de chat"
+          ]
+        }
+      }
     },
     {
       "id": "weather",
@@ -262,7 +999,54 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "Built-in tools: sixteen that need no key and no server"
+      "readmeSection": "Built-in tools: sixteen that need no key and no server",
+      "translations": {
+        "zh": {
+          "name": "天气工具与天气卡片",
+          "summary": "内置天气工具无需 Key 或账号，即可从 Open-Meteo 读取实时天气和简短预报；回复里可以显示带逐时细节的天气卡片。",
+          "points": [
+            "实时天气、体感温度、湿度和风力",
+            "逐日预报和逐时条",
+            "无需 API Key"
+          ]
+        },
+        "zh-Hant": {
+          "name": "天氣工具與天氣卡片",
+          "summary": "內建天氣工具無需 Key 或帳號，即可從 Open-Meteo 讀取任何地點或你目前位置的天氣現況與簡短預報；回覆可顯示含逐時細節的天氣卡片。",
+          "points": [
+            "天氣現況、體感溫度、濕度與風速",
+            "每日預報與逐時帶狀列",
+            "無需 API Key"
+          ]
+        },
+        "ja": {
+          "name": "天気ツールと天気カード",
+          "summary": "内蔵の天気ツールはキーやアカウントなしで Open-Meteo から現在の天気と短い予報を取得し、回答に時間別の詳細を含む天気カードを表示できます。",
+          "points": [
+            "現在の天気、体感温度、湿度、風",
+            "日別予報と時間別ストリップ",
+            "API キー不要"
+          ]
+        },
+        "ko": {
+          "name": "날씨 도구와 날씨 카드",
+          "summary": "기본 날씨 도구는 키나 계정 없이 Open-Meteo에서 현재 날씨와 짧은 예보를 읽고, 답변에 시간별 세부 정보가 담긴 날씨 카드를 표시할 수 있습니다.",
+          "points": [
+            "현재 날씨, 체감 온도, 습도, 바람",
+            "일별 예보와 시간별 스트립",
+            "API 키 불필요"
+          ]
+        },
+        "es": {
+          "name": "Herramienta de clima y tarjetas de clima",
+          "summary": "Una herramienta de clima integrada lee condiciones actuales y un pronóstico breve de Open-Meteo sin clave ni cuenta; las respuestas pueden mostrar una tarjeta del clima con detalles por hora.",
+          "points": [
+            "Condiciones actuales, sensación térmica, humedad y viento",
+            "Pronóstico diario y tira por horas",
+            "No hace falta clave de API"
+          ]
+        }
+      }
     },
     {
       "id": "map-cards",
@@ -274,7 +1058,49 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "地图链接卡片",
+          "summary": "回复里的地图链接会变成一张可点击的卡片：显示地点、地图预览，还有一个按钮可在高德、Apple 地图、Google 地图或百度地图中打开。",
+          "points": [
+            "链接带坐标时显示地图预览",
+            "打开已安装的地图 App，没装则回退网页"
+          ]
+        },
+        "zh-Hant": {
+          "name": "地圖連結卡片",
+          "summary": "回覆裡的地圖連結會變成一張可點擊的卡片：顯示地點、地圖預覽，以及在高德地圖、Apple 地圖、Google 地圖或百度地圖中開啟的按鈕。",
+          "points": [
+            "連結帶座標時顯示地圖預覽",
+            "開啟已安裝的地圖 App，否則改用網頁"
+          ]
+        },
+        "ja": {
+          "name": "地図リンクカード",
+          "summary": "回答内の地図リンクはタップできるカードになり、場所、地図プレビュー、Amap・Apple マップ・Google マップ・Baidu マップで開くボタンを表示します。",
+          "points": [
+            "リンクに座標が含まれる場合は地図プレビューを表示",
+            "インストール済みの地図アプリで開き、なければ Web で代替"
+          ]
+        },
+        "ko": {
+          "name": "지도 링크 카드",
+          "summary": "답변의 지도 링크가 장소, 지도 미리보기, Amap·Apple 지도·Google 지도·Baidu 지도에서 여는 버튼이 있는 탭 가능한 카드로 바뀝니다.",
+          "points": [
+            "링크에 좌표가 있으면 지도 미리보기",
+            "설치된 지도 앱으로 열고 없으면 웹으로 대체"
+          ]
+        },
+        "es": {
+          "name": "Tarjetas de enlaces de mapas",
+          "summary": "Un enlace de mapa en una respuesta se convierte en una tarjeta pulsable con el lugar, una vista previa del mapa y un botón para abrirlo en Amap, Apple Maps, Google Maps o Baidu Maps.",
+          "points": [
+            "Vista previa del mapa cuando el enlace lleva coordenadas",
+            "Abre la app de mapas instalada, con alternativa web"
+          ]
+        }
+      }
     },
     {
       "id": "chat-presets",
@@ -291,7 +1117,59 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": "#presets",
-      "readmeSection": "Chat Presets: saved configuration, one tap to switch"
+      "readmeSection": "Chat Presets: saved configuration, one tap to switch",
+      "translations": {
+        "zh": {
+          "name": "聊天预设",
+          "summary": "把模型、提示词、参数、工具和记忆保存成一个可复用的聊天预设，还能带上起始问题 —— 一键切换。",
+          "points": [
+            "一键切换模型、提示词、参数、工具和记忆",
+            "起始问题出现在空对话下；点一下只填进去，不会发送",
+            "对话自动归到开始时的预设下，列表可按预设筛选",
+            "修改预设不影响已有对话"
+          ]
+        },
+        "zh-Hant": {
+          "name": "聊天預設",
+          "summary": "把模型、提示詞、參數、工具和記憶存成一個可重複使用的聊天預設，並附上起始問題，一鍵切換。",
+          "points": [
+            "一鍵切換模型、提示詞、參數、工具和記憶",
+            "起始問題顯示在空白對話下方；點一下填入但不送出",
+            "對話歸入開始時使用的預設，並可按預設篩選",
+            "編輯預設不會移動舊對話"
+          ]
+        },
+        "ja": {
+          "name": "チャットプリセット",
+          "summary": "モデル、プロンプト、パラメータ、ツール、メモリを 1 つの再利用可能なチャットプリセットとして保存し、スターターメッセージ付きでワンタップで切り替えられます。",
+          "points": [
+            "ワンタップでモデル、プロンプト、パラメータ、ツール、メモリを切り替え",
+            "スターターメッセージは空のチャット下に表示され、タップで入力欄に反映（送信はしない）",
+            "チャットは開始時のプリセットに分類され、プリセットで絞り込み可能",
+            "プリセットを編集しても既存のチャットは移動しない"
+          ]
+        },
+        "ko": {
+          "name": "채팅 프리셋",
+          "summary": "모델, 프롬프트, 매개변수, 도구, 메모리를 시작 질문이 있는 재사용 가능한 채팅 프리셋 하나로 저장하고 한 번에 전환합니다.",
+          "points": [
+            "한 번에 모델, 프롬프트, 매개변수, 도구, 메모리 전환",
+            "시작 질문은 빈 대화 아래 표시, 탭하면 입력창에 채워지고 전송하지 않음",
+            "대화는 시작한 프리셋에 분류되며 프리셋으로 필터링 가능",
+            "프리셋을 편집해도 기존 대화는 이동하지 않음"
+          ]
+        },
+        "es": {
+          "name": "Chat Presets",
+          "summary": "Guarda modelo, prompt, parámetros, herramientas y memoria como un Chat Preset reutilizable, con preguntas iniciales, y cámbialo con un toque.",
+          "points": [
+            "Un toque cambia modelo, prompt, parámetros, herramientas y memoria",
+            "Las preguntas iniciales aparecen bajo un chat vacío; al tocarlas se rellenan sin enviar",
+            "Los chats se archivan bajo el preset con el que empezaron y se filtran por preset",
+            "Editar un preset no mueve los chats antiguos"
+          ]
+        }
+      }
     },
     {
       "id": "prompt-templates",
@@ -300,14 +1178,61 @@
       "summary": "Reusable system prompts live in a template library; prompts resolve variables such as {{model_id}} at send time.",
       "points": [
         "Prompt template picker in the composer",
-        "Per-chat system prompt switch",
+        "Per-chat system prompt switch on every plan",
         "Variables resolved when sending"
       ],
       "tier": "pro",
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "提示词模板与变量",
+          "summary": "可复用的系统提示词放在模板库里；提示词在发送时解析 {{model_id}} 等变量。",
+          "points": [
+            "输入框里有提示词模板选择器",
+            "所有套餐均可按对话切换系统提示词",
+            "变量在发送时解析"
+          ]
+        },
+        "zh-Hant": {
+          "name": "提示詞模板與變數",
+          "summary": "可重複使用的系統提示詞存放在模板庫中；傳送時解析 {{model_id}} 等變數。",
+          "points": [
+            "輸入框中的提示詞模板選擇器",
+            "所有方案均可按對話切換系統提示詞",
+            "傳送時解析變數"
+          ]
+        },
+        "ja": {
+          "name": "プロンプトテンプレートと変数",
+          "summary": "再利用可能なシステムプロンプトはテンプレートライブラリに保存され、{{model_id}} などの変数を送信時に展開します。",
+          "points": [
+            "コンポーザー内のプロンプトテンプレートピッカー",
+            "全プランでチャットごとのシステムプロンプトスイッチ",
+            "送信時に変数を展開"
+          ]
+        },
+        "ko": {
+          "name": "프롬프트 템플릿과 변수",
+          "summary": "재사용 가능한 시스템 프롬프트를 템플릿 라이브러리에 저장하며, {{model_id}} 같은 변수를 보낼 때 해석합니다.",
+          "points": [
+            "입력창의 프롬프트 템플릿 선택기",
+            "모든 요금제에서 대화별 시스템 프롬프트 스위치",
+            "보낼 때 변수 해석"
+          ]
+        },
+        "es": {
+          "name": "Plantillas de prompt y variables",
+          "summary": "Los prompts de sistema reutilizables viven en una biblioteca de plantillas; los prompts resuelven variables como {{model_id}} al enviar.",
+          "points": [
+            "Selector de plantillas de prompt en el compositor",
+            "Interruptor de prompt de sistema por chat en todos los planes",
+            "Variables resueltas al enviar"
+          ]
+        }
+      }
     },
     {
       "id": "memory",
@@ -324,7 +1249,59 @@
       "since": "1.1.4",
       "status": "live",
       "homeAnchor": "#memory",
-      "readmeSection": "Memory: AI remembers you across chats"
+      "readmeSection": "Memory: AI remembers you across chats",
+      "translations": {
+        "zh": {
+          "name": "记忆 —— 存在设备上的长期记忆",
+          "summary": "助手从你的对话里学习持久的事实和偏好，存在你的设备上，并在之后的对话中应用。",
+          "points": [
+            "查看、修改或删除任意记忆",
+            "按对话开关记忆",
+            "记忆保存在 SwiftData；每条笔记最多 1000 字",
+            "胶囊显示刚学到的内容"
+          ]
+        },
+        "zh-Hant": {
+          "name": "記憶 —— 裝置上的長期記憶",
+          "summary": "助理會從對話中學習長期有效的事實與偏好，存在你的裝置上，並在之後的對話中套用。",
+          "points": [
+            "檢視、編輯或刪除任何記憶",
+            "按對話開啟或關閉記憶",
+            "記憶保存在 SwiftData；每則筆記最多 1,000 字元",
+            "膠囊會顯示剛剛學到的內容"
+          ]
+        },
+        "ja": {
+          "name": "メモリ — 端末内の長期記憶",
+          "summary": "アシスタントはチャットから長く使える事実や好みを学び、端末内に保存して以降の会話で活かします。",
+          "points": [
+            "メモリを確認、編集、削除",
+            "チャットごとにメモリをオン／オフ",
+            "メモリは SwiftData に保存され、1 件最大 1,000 文字",
+            "新しく学習した内容をカプセルで表示"
+          ]
+        },
+        "ko": {
+          "name": "메모리 — 기기 내 장기 기억",
+          "summary": "어시스턴트가 대화에서 오래 유효한 사실과 선호를 배우고, 기기에 저장해 이후 대화에 적용합니다.",
+          "points": [
+            "메모리 검토, 편집 또는 삭제",
+            "대화별 메모리 켜기/끄기",
+            "메모리는 SwiftData에 저장, 항목당 최대 1,000자",
+            "방금 배운 내용을 캡슐로 표시"
+          ]
+        },
+        "es": {
+          "name": "Memoria — memoria a largo plazo en el dispositivo",
+          "summary": "El asistente aprende hechos y preferencias duraderos de tus chats, los guarda en tu dispositivo y los aplica en conversaciones posteriores.",
+          "points": [
+            "Revisa, edita o borra cualquier recuerdo",
+            "Activa o desactiva la memoria por chat",
+            "Los recuerdos se guardan en SwiftData; cada nota admite hasta 1.000 caracteres",
+            "Una cápsula muestra lo que acaba de aprender"
+          ]
+        }
+      }
     },
     {
       "id": "compact",
@@ -341,7 +1318,59 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#trace",
-      "readmeSection": "Compact: fold a long conversation without losing it"
+      "readmeSection": "Compact: fold a long conversation without losing it",
+      "translations": {
+        "zh": {
+          "name": "Compact —— 上下文压缩",
+          "summary": "把长对话最早的几轮折成一份摘要，在原处留一条标记，让对话继续而不是失败。",
+          "points": [
+            "标记折叠位置和省了多少（例如 123K 折成 22K）",
+            "摘要作为独立一块放在提示前面发送",
+            "每一轮原始对话都留在记录里",
+            "Pro 功能，只在你要求时运行"
+          ]
+        },
+        "zh-Hant": {
+          "name": "Compact —— 上下文壓縮",
+          "summary": "把長對話最早的幾輪收成一段摘要，並標記發生位置，讓對話可以繼續而不是失敗。",
+          "points": [
+            "標記壓縮位置與效果（例如 123K 變 22K）",
+            "摘要作為獨立區塊放在提示詞之前送出",
+            "每一輪原始對話仍保留在紀錄中",
+            "Pro 功能，僅在你要求時執行"
+          ]
+        },
+        "ja": {
+          "name": "Compact — コンテキスト圧縮",
+          "summary": "長い会話の最初のターンを 1 つの要約にまとめ、その位置を示すので、会話が失敗せず続けられます。",
+          "points": [
+            "圧縮した位置と効果を表示（例：123K を 22K に）",
+            "要約はプロンプトの前に独立したブロックとして送信",
+            "元のターンはすべて履歴に残る",
+            "Pro 機能、求められたときだけ実行"
+          ]
+        },
+        "ko": {
+          "name": "Compact — 컨텍스트 압축",
+          "summary": "긴 대화의 처음 몇 턴을 하나의 요약으로 접고 위치를 표시해, 대화가 실패하지 않고 계속됩니다.",
+          "points": [
+            "접은 위치와 효과 표시(예: 123K → 22K)",
+            "요약은 프롬프트 앞에 별도 블록으로 전송",
+            "모든 원본 턴은 기록에 남음",
+            "Pro 기능, 요청할 때만 실행"
+          ]
+        },
+        "es": {
+          "name": "Compact — compactación de contexto",
+          "summary": "Pliega los primeros turnos de una conversación larga en un resumen, marcado donde ocurrió, para que el chat siga en vez de fallar.",
+          "points": [
+            "Marca el pliegue y lo que valió (por ejemplo 123K a 22K)",
+            "El resumen se envía como bloque propio delante del prompt",
+            "Todos los turnos originales permanecen en la transcripción",
+            "Pro, se ejecuta solo cuando se pide"
+          ]
+        }
+      }
     },
     {
       "id": "context-window",
@@ -357,7 +1386,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "按模型的上下文窗口",
+          "summary": "每个模型带着自己的上下文窗口数值，有六个预设，也会自动从服务商、models.dev 或 128K 查找。",
+          "points": [
+            "接受 131072、128K 和 1M 等格式",
+            "六个一键预设：8K、32K、128K、200K、262,144、1M",
+            "你手填的数值永远不会被刷新覆盖"
+          ]
+        },
+        "zh-Hant": {
+          "name": "按模型的上下文視窗",
+          "summary": "每個模型都有自己的上下文視窗數值，提供六個預設，並依序從服務商、models.dev 或 128K 自動取得。",
+          "points": [
+            "支援 131072、128K 和 1M 格式",
+            "六個一鍵預設：8K、32K、128K、200K、262,144、1M",
+            "你輸入的數值不會被重新整理覆蓋"
+          ]
+        },
+        "ja": {
+          "name": "モデル別コンテキストウィンドウ",
+          "summary": "各モデルにコンテキストウィンドウの数値を持ち、6 つのプリセットと、プロバイダー → models.dev → 128K の自動取得に対応します。",
+          "points": [
+            "131072、128K、1M の形式に対応",
+            "ワンタップの 6 プリセット：8K、32K、128K、200K、262,144、1M",
+            "入力した値は更新で上書きされない"
+          ]
+        },
+        "ko": {
+          "name": "모델별 컨텍스트 창",
+          "summary": "각 모델에 컨텍스트 창을 숫자로 저장하며 6개 프리셋과 공급자 → models.dev → 128K 자동 조회를 지원합니다.",
+          "points": [
+            "131072, 128K, 1M 형식 지원",
+            "한 번에 설정하는 6개 프리셋: 8K, 32K, 128K, 200K, 262,144, 1M",
+            "직접 입력한 값은 새로 고침으로 덮이지 않음"
+          ]
+        },
+        "es": {
+          "name": "Ventana de contexto por modelo",
+          "summary": "Cada modelo lleva su propia ventana de contexto como número, con seis presets y consulta automática del proveedor, models.dev o 128K.",
+          "points": [
+            "Acepta formatos 131072, 128K y 1M",
+            "Seis presets de un toque: 8K, 32K, 128K, 200K, 262.144 y 1M",
+            "Un valor que escribiste nunca se sobrescribe al actualizar"
+          ]
+        }
+      }
     },
     {
       "id": "session-statistics",
@@ -373,7 +1449,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#trace",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "会话统计",
+          "summary": "输入框上方的圆环打开这一窗口的账目：上下文怎么分、缓存命中率、首字等待和回复速度。",
+          "points": [
+            "上下文在系统提示、工具定义和消息之间怎么分",
+            "缓存命中率与 token 总量",
+            "耗时：LLM 耗时、工具耗时、总耗时、TTFT 和每秒 token 数"
+          ]
+        },
+        "zh-Hant": {
+          "name": "工作階段統計",
+          "summary": "輸入框上方的圓環會打開這個對話的帳單：上下文分配、快取命中比例、首字等待與回覆速度。",
+          "points": [
+            "系統提示詞、工具定義與訊息之間的上下文分配",
+            "快取命中比例與 Token 總數",
+            "計時：LLM 時間、工具時間、總時間、TTFT 與每秒 Token 數"
+          ]
+        },
+        "ja": {
+          "name": "セッション統計",
+          "summary": "入力欄上のリングから、この会話の内訳を開けます。コンテキストの配分、キャッシュヒット率、初回トークン待ち、回答速度を表示します。",
+          "points": [
+            "システムプロンプト、ツール定義、メッセージ間のコンテキスト配分",
+            "キャッシュヒット率とトークン合計",
+            "時間：LLM 時間、ツール時間、合計時間、TTFT、毎秒トークン数"
+          ]
+        },
+        "ko": {
+          "name": "세션 통계",
+          "summary": "입력창 위 링을 누르면 이 대화의 내역이 열립니다. 컨텍스트 배분, 캐시 적중률, 첫 토큰 대기, 답변 속도를 표시합니다.",
+          "points": [
+            "시스템 프롬프트, 도구 정의, 메시지 간 컨텍스트 배분",
+            "캐시 적중률과 토큰 합계",
+            "시간: LLM 시간, 도구 시간, 총 시간, TTFT, 초당 토큰"
+          ]
+        },
+        "es": {
+          "name": "Estadísticas de sesión",
+          "summary": "El anillo sobre la entrada abre la cuenta de la ventana: reparto del contexto, porcentaje de aciertos de caché, espera del primer token y velocidad de respuesta.",
+          "points": [
+            "Reparto del contexto entre prompt de sistema, definiciones de herramientas y mensajes",
+            "Porcentaje de aciertos de caché y totales de tokens",
+            "Tiempos: tiempo de LLM, de herramientas, total, TTFT y tokens por segundo"
+          ]
+        }
+      }
     },
     {
       "id": "reply-statistics",
@@ -385,7 +1508,49 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": "#trace",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "回复页脚与回复统计",
+          "summary": "每条回复的页脚带着回复统计、复制、分享，以及含重试和删除的更多菜单；数字打开在独立面板里。",
+          "points": [
+            "从饼图按钮打开回复统计面板",
+            "删除会在系统弹窗里先确认"
+          ]
+        },
+        "zh-Hant": {
+          "name": "回覆頁尾與回覆統計",
+          "summary": "每則回覆的頁尾有回覆統計、複製、分享，以及含重試和刪除的更多選單；數字在獨立面板中開啟。",
+          "points": [
+            "從圓餅圖按鈕開啟回覆統計面板",
+            "刪除時在系統提示中確認"
+          ]
+        },
+        "ja": {
+          "name": "返信フッターと返信統計",
+          "summary": "各返信のフッターに返信統計、コピー、共有、リトライと削除を含むその他メニューがあります。数値は専用パネルで開きます。",
+          "points": [
+            "円グラフボタンから返信統計パネルを開く",
+            "削除はシステムの確認アラートで確認"
+          ]
+        },
+        "ko": {
+          "name": "답변 푸터와 답변 통계",
+          "summary": "각 답변 푸터에 답변 통계, 복사, 공유, 재시도와 삭제가 있는 더보기 메뉴가 있습니다. 수치는 별도 패널에서 엽니다.",
+          "points": [
+            "원형 차트 버튼에서 답변 통계 패널 열기",
+            "삭제는 시스템 알림에서 확인"
+          ]
+        },
+        "es": {
+          "name": "Pie de respuesta y estadísticas de respuesta",
+          "summary": "El pie de cada respuesta lleva Estadísticas de respuesta, copiar, compartir y un menú más con reintentar y borrar; las cifras se abren en su propio panel.",
+          "points": [
+            "Panel de estadísticas de respuesta desde el botón de gráfico circular",
+            "Borrar confirma en una alerta del sistema"
+          ]
+        }
+      }
     },
     {
       "id": "smart-titles",
@@ -401,7 +1566,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Smart titles: named for the conversation, not the first question"
+      "readmeSection": "Smart titles: named for the conversation, not the first question",
+      "translations": {
+        "zh": {
+          "name": "智能标题",
+          "summary": "对话安静下来后，用你选择的模型根据整个话题命名；长按可以自己命名。",
+          "points": [
+            "在预算内使用首条消息、摘要和最近几条消息",
+            "标题模型可以独立于对话模型固定",
+            "你输入的名字永远不会被覆盖"
+          ]
+        },
+        "zh-Hant": {
+          "name": "智慧標題",
+          "summary": "對話安靜下來後，會依整個主題由你選擇的模型命名；長按可自行命名。",
+          "points": [
+            "在預算內使用第一則訊息、摘要與最近幾則訊息",
+            "標題模型可獨立於對話的模型固定設定",
+            "你輸入的名稱不會被覆蓋"
+          ]
+        },
+        "ja": {
+          "name": "スマートタイトル",
+          "summary": "会話が落ち着くと、選んだモデルで会話全体の話題からタイトルを付けます。長押しで自分で名前を付けられます。",
+          "points": [
+            "最初のメッセージ、要約、直近数件のメッセージを予算内で使用",
+            "タイトル用モデルはチャットのモデルと別に固定可能",
+            "入力した名前は上書きされない"
+          ]
+        },
+        "ko": {
+          "name": "스마트 제목",
+          "summary": "대화가 잠잠해지면 선택한 모델로 전체 주제를 바탕으로 제목을 붙입니다. 길게 눌러 직접 이름을 붙일 수 있습니다.",
+          "points": [
+            "예산 안에서 첫 메시지, 요약, 마지막 몇 메시지 사용",
+            "제목 모델을 대화 모델과 별도로 고정 가능",
+            "직접 입력한 이름은 덮어쓰지 않음"
+          ]
+        },
+        "es": {
+          "name": "Títulos inteligentes",
+          "summary": "Las conversaciones se nombran cuando se calman, a partir de todo el tema, con un modelo que elijas; mantén pulsado para nombrarla tú.",
+          "points": [
+            "Usa el primer mensaje, un resumen y los últimos mensajes dentro de un presupuesto",
+            "El modelo de títulos puede fijarse aparte del modelo del chat",
+            "Un nombre que escribas nunca se sobrescribe"
+          ]
+        }
+      }
     },
     {
       "id": "reasoning",
@@ -417,7 +1629,54 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "推理档位与推理面板",
+          "summary": "推理面板只列出模型真正接受的档位，并把即将发出的请求原样显示出来。",
+          "points": [
+            "思考标签和推理字段折进自己的块里",
+            "档位来自模型的真实能力，并有智能识别",
+            "发送前显示最终请求"
+          ]
+        },
+        "zh-Hant": {
+          "name": "推理等級與推理面板",
+          "summary": "推理面板只提供模型真正支援的等級，並顯示即將送出的確切請求。",
+          "points": [
+            "思考標籤與推理欄位收成自己的區塊",
+            "等級來自模型的真實能力，並支援智慧偵測",
+            "送出前顯示最終請求"
+          ]
+        },
+        "ja": {
+          "name": "推論レベルと推論パネル",
+          "summary": "推論パネルはモデルが実際に受け付けるレベルだけを提示し、これから送るリクエストをそのまま表示します。",
+          "points": [
+            "思考タグと推論フィールドを専用ブロックにまとめる",
+            "レベルはモデルの実際の能力から取得し、スマート検出に対応",
+            "送信前に最終リクエストを表示"
+          ]
+        },
+        "ko": {
+          "name": "추론 수준과 추론 패널",
+          "summary": "추론 패널은 모델이 실제로 받는 수준만 제공하고 곧 보낼 정확한 요청을 표시합니다.",
+          "points": [
+            "생각 태그와 추론 필드를 별도 블록으로 접음",
+            "수준은 모델의 실제 능력에서 가져오며 스마트 감지 지원",
+            "보내기 전에 최종 요청 표시"
+          ]
+        },
+        "es": {
+          "name": "Niveles de razonamiento y panel de razonamiento",
+          "summary": "El panel de razonamiento ofrece solo los niveles que el modelo acepta de verdad y muestra la petición exacta que se va a enviar.",
+          "points": [
+            "Las etiquetas de pensamiento y campos de razonamiento se pliegan en su bloque",
+            "Los niveles salen de las capacidades reales del modelo, con detección inteligente",
+            "Muestra la petición final antes de enviar"
+          ]
+        }
+      }
     },
     {
       "id": "parameters",
@@ -433,7 +1692,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "参数与精细调节",
+          "summary": "Temperature、Top P、Top K、Min P、Max Tokens、惩罚项、seed、停止序列和原始 JSON 都按对话可调；基础参数免费，高级参数是 Pro。",
+          "points": [
+            "免费版有基础参数",
+            "Pro 有高级参数、推理强度和服务商原始 JSON",
+            "按模型的默认值与会话参数"
+          ]
+        },
+        "zh-Hant": {
+          "name": "參數與精細控制",
+          "summary": "Temperature、Top P、Top K、Min P、Max Tokens、懲罰、Seed、停止序列與原始 JSON 都按對話提供；基本參數免費，進階參數為 Pro。",
+          "points": [
+            "免費版提供基本參數",
+            "Pro 提供進階參數、推理強度與原始服務商 JSON",
+            "按模型的預設值與工作階段參數"
+          ]
+        },
+        "ja": {
+          "name": "パラメータと細かな制御",
+          "summary": "Temperature、Top P、Top K、Min P、Max Tokens、ペナルティ、シード、停止シーケンス、生の JSON をチャットごとに設定可能。基本パラメータは無料、詳細は Pro です。",
+          "points": [
+            "基本パラメータは無料",
+            "詳細パラメータ、推論の強さ、プロバイダーの生 JSON は Pro",
+            "モデルごとの既定値とセッションパラメータ"
+          ]
+        },
+        "ko": {
+          "name": "매개변수와 세밀한 제어",
+          "summary": "Temperature, Top P, Top K, Min P, Max Tokens, 페널티, 시드, 중지 시퀀스, 원시 JSON을 대화별로 설정합니다. 기본 매개변수는 무료, 고급은 Pro입니다.",
+          "points": [
+            "무료에서 기본 매개변수",
+            "Pro에서 고급 매개변수, 추론 강도, 공급자 원시 JSON",
+            "모델별 기본값과 세션 매개변수"
+          ]
+        },
+        "es": {
+          "name": "Parámetros y control fino",
+          "summary": "Temperature, Top P, Top K, Min P, Max Tokens, penalizaciones, semilla, secuencias de parada y JSON sin procesar están disponibles por chat; los parámetros básicos son gratis, los avanzados son Pro.",
+          "points": [
+            "Parámetros básicos en Gratis",
+            "Parámetros avanzados, esfuerzo de razonamiento y JSON sin procesar del proveedor en Pro",
+            "Valores por defecto por modelo y parámetros de sesión"
+          ]
+        }
+      }
     },
     {
       "id": "error-card",
@@ -445,7 +1751,49 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "错误卡片与自动重试",
+          "summary": "一轮失败时，一张卡片给出原因和唯一的修复动作；连接断开立刻失败，限流和 5xx 自己等着重试。",
+          "points": [
+            "在卡片上重试、解锁或换个模型",
+            "长按最新的提示词可手动重试"
+          ]
+        },
+        "zh-Hant": {
+          "name": "錯誤卡片與自動重試",
+          "summary": "一輪對話失敗時，一張卡片會給出原因與一個修復動作；連線中斷立即失敗，限流與 5xx 會自動重試。",
+          "points": [
+            "從卡片重試、解鎖或切換模型",
+            "長按最新的提示詞可手動重試"
+          ]
+        },
+        "ja": {
+          "name": "エラーカードと自動リトライ",
+          "summary": "ターンが失敗すると、1 枚のカードが理由と解決ボタンを提示します。接続断はすぐ失敗し、スロットリングと 5xx は自動リトライします。",
+          "points": [
+            "カードからリトライ、ロック解除、モデル変更",
+            "最新のプロンプトを長押しで手動リトライ"
+          ]
+        },
+        "ko": {
+          "name": "오류 카드와 자동 재시도",
+          "summary": "턴이 실패하면 카드 하나가 이유와 해결 버튼 하나를 제시합니다. 연결 끊김은 즉시 실패하고 제한과 5xx는 자동 재시도합니다.",
+          "points": [
+            "카드에서 재시도, 잠금 해제, 모델 전환",
+            "최신 프롬프트를 길게 눌러 수동 재시도"
+          ]
+        },
+        "es": {
+          "name": "Tarjeta de error y reintentos automáticos",
+          "summary": "Cuando falla un turno, una tarjeta da la razón y una acción de arreglo; las conexiones caídas fallan rápido, mientras que la limitación de tasa y los 5xx reintentan solos.",
+          "points": [
+            "Reintentar, desbloquear o cambiar de modelo desde la tarjeta",
+            "Mantén pulsado el prompt más reciente para reintentar manualmente"
+          ]
+        }
+      }
     },
     {
       "id": "message-actions",
@@ -457,7 +1805,49 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "消息操作",
+          "summary": "编辑、重新生成、复制、删除和钉住消息；长按任意消息打开它的菜单。",
+          "points": [
+            "钉住一条消息，让它在卡片展开时保持不动",
+            "删除会在系统弹窗里先确认"
+          ]
+        },
+        "zh-Hant": {
+          "name": "訊息操作",
+          "summary": "編輯、重新產生、複製、刪除與釘選訊息；長按任何訊息開啟選單。",
+          "points": [
+            "釘選訊息，讓卡片展開時它保持不動",
+            "刪除時在系統提示中確認"
+          ]
+        },
+        "ja": {
+          "name": "メッセージ操作",
+          "summary": "メッセージの編集、再生成、コピー、削除、ピン留め。長押しでメニューを開きます。",
+          "points": [
+            "カードが展開しても動かないようメッセージをピン留め",
+            "削除はシステムの確認アラートで確認"
+          ]
+        },
+        "ko": {
+          "name": "메시지 작업",
+          "summary": "메시지 편집, 다시 생성, 복사, 삭제, 고정. 메시지를 길게 누르면 메뉴가 열립니다.",
+          "points": [
+            "카드가 펼쳐져도 움직이지 않도록 메시지 고정",
+            "삭제는 시스템 알림에서 확인"
+          ]
+        },
+        "es": {
+          "name": "Acciones de mensaje",
+          "summary": "Edita, regenera, copia, borra y fija mensajes; mantén pulsado cualquier mensaje para su menú.",
+          "points": [
+            "Fija un mensaje para que no se mueva mientras se expanden tarjetas",
+            "Borrar pide confirmación en una alerta del sistema"
+          ]
+        }
+      }
     },
     {
       "id": "clear-context",
@@ -469,7 +1859,49 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "清空上下文",
+          "summary": "在同一对话里开始一段全新的上下文，之前的消息留在记录里，但不再发给模型。",
+          "points": [
+            "之前的消息仍然可见",
+            "只有之后的内容会发给模型"
+          ]
+        },
+        "zh-Hant": {
+          "name": "清除上下文",
+          "summary": "在同一個對話中開啟全新上下文，保留先前訊息在紀錄中但不送給模型。",
+          "points": [
+            "先前的訊息仍然可見",
+            "只有之後的內容會送給模型"
+          ]
+        },
+        "ja": {
+          "name": "コンテキストをクリア",
+          "summary": "同じ会話の中で新しいコンテキストを開始し、以前のメッセージは履歴に残したままモデルには送りません。",
+          "points": [
+            "以前のメッセージは表示されたまま",
+            "以後の内容だけがモデルに送られる"
+          ]
+        },
+        "ko": {
+          "name": "컨텍스트 지우기",
+          "summary": "같은 대화에서 새 컨텍스트를 시작하며, 이전 메시지는 기록에 남기되 모델에 보내지 않습니다.",
+          "points": [
+            "이전 메시지는 계속 표시",
+            "이후 내용만 모델에 전송"
+          ]
+        },
+        "es": {
+          "name": "Limpiar contexto",
+          "summary": "Empieza un contexto nuevo dentro de la misma conversación, manteniendo los mensajes anteriores en la transcripción sin enviarlos al modelo.",
+          "points": [
+            "Los mensajes anteriores siguen visibles",
+            "Solo lo que sigue se envía al modelo"
+          ]
+        }
+      }
     },
     {
       "id": "message-time",
@@ -481,7 +1913,49 @@
       "since": "1.1.8",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "带时间的消息与按日分组的对话",
+          "summary": "每条消息带着本地时间，问「今天」的问题会用上时钟；跨过午夜的对话按天分开。",
+          "points": [
+            "本地时间固定在每一条用户消息上",
+            "历史列表里有今天、昨天和更早的日期"
+          ]
+        },
+        "zh-Hant": {
+          "name": "時間感知訊息與按日期分隔的對話",
+          "summary": "每則訊息都帶著當地時間，讓關於「今天」的問題能使用時鐘，跨午夜的對話會按日期分開。",
+          "points": [
+            "當地時間固定在每一則使用者訊息上",
+            "歷史列表顯示今天、昨天與更早的日期"
+          ]
+        },
+        "ja": {
+          "name": "時刻を認識するメッセージと日付区切りの会話",
+          "summary": "すべてのメッセージが現地時刻を持ち、「今日」についての質問に時計を使えます。日付をまたぐチャットは日ごとに分割されます。",
+          "points": [
+            "ユーザーの各ターンに現地時刻を固定",
+            "履歴一覧に今日、昨日、それ以前の日付を表示"
+          ]
+        },
+        "ko": {
+          "name": "시간 인식 메시지와 날짜별 대화",
+          "summary": "모든 메시지에 현지 시간이 담겨 '오늘'에 대한 질문이 시계를 사용할 수 있고, 자정을 넘긴 대화는 날짜별로 나뉩니다.",
+          "points": [
+            "사용자 턴마다 현지 시간 고정",
+            "기록 목록에 오늘, 어제, 이전 날짜 표시"
+          ]
+        },
+        "es": {
+          "name": "Mensajes con hora y conversaciones con fecha",
+          "summary": "Cada mensaje lleva su hora local para que las preguntas sobre hoy usen el reloj, y los chats que cruzan medianoche se separan por día.",
+          "points": [
+            "Hora local fijada en cada turno del usuario",
+            "Hoy, ayer y fechas anteriores en la lista de historial"
+          ]
+        }
+      }
     },
     {
       "id": "history-search",
@@ -493,7 +1967,49 @@
       "since": "1.1.9",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "搜索、收藏与历史列表",
+          "summary": "按标题、副标题或首条消息搜索对话；星标收藏；按聊天预设或导入来源筛选。",
+          "points": [
+            "收藏分组排在抽屉顶部",
+            "按预设或导入来源筛选列表"
+          ]
+        },
+        "zh-Hant": {
+          "name": "搜尋、收藏與歷史列表",
+          "summary": "依標題、副標題或第一則訊息搜尋對話；加星收藏；按聊天預設或匯入來源篩選。",
+          "points": [
+            "收藏群組位於抽屜最上方",
+            "按預設或匯入來源篩選列表"
+          ]
+        },
+        "ja": {
+          "name": "検索、お気に入り、履歴一覧",
+          "summary": "タイトル、サブタイトル、最初のメッセージで会話を検索。お気に入りに星を付け、チャットプリセットやインポート元で絞り込みます。",
+          "points": [
+            "お気に入りグループをドロワー上部に表示",
+            "プリセットやインポート元で一覧を絞り込み"
+          ]
+        },
+        "ko": {
+          "name": "검색, 즐겨찾기, 기록 목록",
+          "summary": "제목, 부제목, 첫 메시지로 대화를 검색하고 별표로 즐겨찾기하며 채팅 프리셋이나 가져온 출처로 필터링합니다.",
+          "points": [
+            "드로어 상단에 즐겨찾기 그룹",
+            "프리셋 또는 가져온 출처로 목록 필터링"
+          ]
+        },
+        "es": {
+          "name": "Búsqueda, favoritos y lista de historial",
+          "summary": "Busca conversaciones por título, subtítulo o primer mensaje; marca favoritos con estrella; filtra por Chat Preset o por fuente importada.",
+          "points": [
+            "Grupo de favoritos en la parte superior del cajón",
+            "Filtra la lista por preset o fuente de importación"
+          ]
+        }
+      }
     },
     {
       "id": "composer",
@@ -509,7 +2025,54 @@
       "since": "1.1.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "输入框",
+          "summary": "输入框跟着你的文字长大，可以展开成全屏编辑器，用键盘的发送键提交；上面一行放着上下文圆环和聊天预设。",
+          "points": [
+            "参数、推理、记忆和提示折进一个箭头后面",
+            "上下文圆环和当前聊天预设保持可见",
+            "发送按钮是 36 点的圆形，空和就绪状态一目了然"
+          ]
+        },
+        "zh-Hant": {
+          "name": "輸入框",
+          "summary": "輸入框隨文字成長，可展開成全螢幕編輯器，並用鍵盤的傳送鍵送出；上方一列保留上下文圓環與預設。",
+          "points": [
+            "參數、推理、記憶與提示詞收在一個箭頭後",
+            "上下文圓環與目前的聊天預設保持可見",
+            "傳送按鈕是 36 點的圓形，有清楚的空白與就緒狀態"
+          ]
+        },
+        "ja": {
+          "name": "コンポーザー",
+          "summary": "入力欄はテキストに合わせて伸び、全画面エディタにも展開でき、キーボードの送信キーで送信します。上の行にはコンテキストリングとプリセットがあります。",
+          "points": [
+            "パラメータ、推論、メモリ、プロンプトを 1 つの矢印に折りたたむ",
+            "コンテキストリングと現在のチャットプリセットは常に表示",
+            "送信ボタンは 36 ポイントの円形で、空・準備完了の状態が明確"
+          ]
+        },
+        "ko": {
+          "name": "입력창",
+          "summary": "입력창은 텍스트에 맞춰 커지고 전체 화면 편집기로 펼쳐지며 키보드 전송 키로 보냅니다. 위 줄에는 컨텍스트 링과 프리셋이 있습니다.",
+          "points": [
+            "매개변수, 추론, 메모리, 프롬프트를 화살표 하나로 접음",
+            "컨텍스트 링과 현재 채팅 프리셋 항상 표시",
+            "전송 버튼은 36포인트 원형, 비어 있음·전송 가능 상태가 명확"
+          ]
+        },
+        "es": {
+          "name": "Compositor",
+          "summary": "La entrada crece con tu texto, se abre en un editor a pantalla completa y se envía con la tecla Enviar del teclado; la fila superior contiene el anillo de contexto y el preset.",
+          "points": [
+            "Parámetros, razonamiento, memoria y prompt se pliegan tras una flecha",
+            "El anillo de contexto y el Chat Preset actual permanecen visibles",
+            "El botón de enviar es un disco de 36 puntos con estados vacío y listo claros"
+          ]
+        }
+      }
     },
     {
       "id": "chat-preferences",
@@ -521,7 +2084,49 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "聊天偏好设置与通知",
+          "summary": "工作轨迹自动展开、标注来源、自动总结标题、触感反馈，以及你离开时回答完成的通知。",
+          "points": [
+            "标题模型选择器",
+            "完成通知直接打开完成的对话"
+          ]
+        },
+        "zh-Hant": {
+          "name": "聊天偏好設定與通知",
+          "summary": "自動展開工作軌跡、標記來源、自動摘要標題、觸覺回饋，以及你離開時回覆完成的通知。",
+          "points": [
+            "標題模型選擇器",
+            "完成通知會開啟已完成的對話"
+          ]
+        },
+        "ja": {
+          "name": "チャット設定と通知",
+          "summary": "作業トレースの自動展開、Mark Sources、タイトルの自動要約、触覚フィードバック、離席中の回答完了通知。",
+          "points": [
+            "タイトル用モデルのピッカー",
+            "完了通知をタップすると完成した会話が開く"
+          ]
+        },
+        "ko": {
+          "name": "채팅 환경 설정과 알림",
+          "summary": "작업 추적 자동 펼치기, Mark Sources, 제목 자동 요약, 햅틱 피드백, 자리를 비웠을 때 답변 완료 알림.",
+          "points": [
+            "제목 모델 선택기",
+            "완료 알림을 누르면 완료된 대화 열림"
+          ]
+        },
+        "es": {
+          "name": "Preferencias de chat y notificaciones",
+          "summary": "Autoexpandir la traza de trabajo, Mark Sources, resumir títulos automáticamente, vibración y una notificación cuando una respuesta termina mientras estás fuera.",
+          "points": [
+            "Selector del modelo de títulos",
+            "La notificación de fin abre la conversación terminada"
+          ]
+        }
+      }
     },
     {
       "id": "attachments",
@@ -538,7 +2143,59 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "附件 —— 照片、PDF 和文本文件",
+          "summary": "在提示词里发送照片、PDF 和文本文件；PDF 以文本读取，照片按原始分辨率打开，粘贴的图片也能用。",
+          "points": [
+            "照片、PDF 和文本文件",
+            "点照片打开原始图片",
+            "文档预览可以通过分享面板保存到「文件」",
+            "粘贴的图片和最近照片快捷入口"
+          ]
+        },
+        "zh-Hant": {
+          "name": "附件 —— 照片、PDF 與文字檔",
+          "summary": "在提示詞中傳送照片、PDF 與文字檔；PDF 讀取為文字，照片以原始解析度開啟，貼上的圖片也可使用。",
+          "points": [
+            "照片、PDF 與文字檔",
+            "點一下照片開啟原始圖片",
+            "文件預覽可透過分享面板儲存到「檔案」",
+            "貼上的圖片與最近照片捷徑"
+          ]
+        },
+        "ja": {
+          "name": "添付 — 写真、PDF、テキストファイル",
+          "summary": "プロンプトに写真、PDF、テキストファイルを添付できます。PDF はテキストとして読み込み、写真は元の解像度で開き、貼り付け画像にも対応します。",
+          "points": [
+            "写真、PDF、テキストファイル",
+            "写真をタップすると元画像を開く",
+            "ドキュメントのプレビューは共有シートからファイルに保存可能",
+            "貼り付けた画像と最近の写真ショートカット"
+          ]
+        },
+        "ko": {
+          "name": "첨부 — 사진, PDF, 텍스트 파일",
+          "summary": "프롬프트에 사진, PDF, 텍스트 파일을 보냅니다. PDF는 텍스트로 읽고, 사진은 원본 해상도로 열며, 붙여넣은 이미지도 작동합니다.",
+          "points": [
+            "사진, PDF, 텍스트 파일",
+            "사진을 누르면 원본 이미지 열림",
+            "문서 미리보기를 공유 시트로 파일에 저장 가능",
+            "붙여넣은 이미지와 최근 사진 바로가기"
+          ]
+        },
+        "es": {
+          "name": "Adjuntos — fotos, PDF y archivos de texto",
+          "summary": "Envía fotos, PDF y archivos de texto en el prompt; los PDF se leen como texto, las fotos se abren a resolución original y las imágenes pegadas funcionan.",
+          "points": [
+            "Fotos, PDF y archivos de texto",
+            "Tocar una foto abre la imagen original",
+            "Las vistas previas de documentos se pueden guardar en Archivos mediante la hoja de compartir",
+            "Imágenes pegadas y atajo a fotos recientes"
+          ]
+        }
+      }
     },
     {
       "id": "rendering",
@@ -550,7 +2207,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "富渲染与流式输出",
+          "summary": "Markdown、KaTeX 公式、语法高亮代码和表格渲染在同一份记录里，流式输出顺滑，不会整篇重排。",
+          "points": [
+            "Markdown、LaTeX、代码高亮和表格",
+            "合并的流式输出，打字机式呈现",
+            "长回答依然顺滑"
+          ]
+        },
+        "zh-Hant": {
+          "name": "豐富渲染與串流",
+          "summary": "Markdown、KaTeX 數學、語法高亮程式碼與表格在同一個紀錄中渲染，串流順暢而不重新排版整則回答。",
+          "points": [
+            "Markdown、LaTeX、程式碼高亮與表格",
+            "合併式串流與打字機顯示",
+            "長回答保持順暢"
+          ]
+        },
+        "ja": {
+          "name": "リッチ表示とストリーミング",
+          "summary": "Markdown、KaTeX の数式、シンタックスハイライト、表を 1 つのトランスクリプトに表示し、全体を再レイアウトせずスムーズにストリーミングします。",
+          "points": [
+            "Markdown、LaTeX、コードハイライト、表",
+            "まとめて更新するストリーミングとタイプライター表示",
+            "長い回答も滑らかなまま"
+          ]
+        },
+        "ko": {
+          "name": "리치 렌더링과 스트리밍",
+          "summary": "Markdown, KaTeX 수식, 구문 강조 코드, 표를 하나의 기록에 렌더링하며 전체 답변을 다시 배치하지 않고 부드럽게 스트리밍합니다.",
+          "points": [
+            "Markdown, LaTeX, 코드 강조, 표",
+            "합쳐서 갱신하는 스트리밍과 타자기 표시",
+            "긴 답변도 부드럽게 유지"
+          ]
+        },
+        "es": {
+          "name": "Renderizado enriquecido y streaming",
+          "summary": "Markdown, matemáticas KaTeX, código con resaltado de sintaxis y tablas se renderizan en una transcripción que hace streaming con fluidez sin volver a maquetar toda la respuesta.",
+          "points": [
+            "Markdown, LaTeX, resaltado de código y tablas",
+            "Streaming fusionado con revelado de máquina de escribir",
+            "Las respuestas largas siguen fluidas"
+          ]
+        }
+      }
     },
     {
       "id": "typography",
@@ -562,7 +2266,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#appearance",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "排版设置",
+          "summary": "12–21pt 字号滑杆、Regular 字重的回复、更柔和的墨色，标题、段落、列表和代码共用一套间距节奏。",
+          "points": [
+            "字号滑杆 12–21pt",
+            "正文字重和行高随字号缩放",
+            "块之间共用间距"
+          ]
+        },
+        "zh-Hant": {
+          "name": "文字排版設定",
+          "summary": "12–21pt 字級滑桿、Regular 字重的回覆、較柔和的墨色，以及標題、段落、列表與程式碼一致的間距節奏。",
+          "points": [
+            "字級滑桿 12–21pt",
+            "內文字重與行高隨字級縮放",
+            "區塊之間共用間距"
+          ]
+        },
+        "ja": {
+          "name": "タイポグラフィ設定",
+          "summary": "12〜21pt の文字サイズスライダー、Regular ウェイトの返信、柔らかいインク色、見出し・段落・リスト・コードに共通する行間リズム。",
+          "points": [
+            "文字サイズスライダー 12〜21pt",
+            "本文ウェイトと行間は文字サイズに連動",
+            "ブロック間の余白は共通"
+          ]
+        },
+        "ko": {
+          "name": "타이포그래피 설정",
+          "summary": "12~21pt 글자 크기 슬라이더, Regular 굵기의 답변, 부드러운 잉크색, 제목·문단·목록·코드에 일관된 간격 리듬.",
+          "points": [
+            "글자 크기 슬라이더 12~21pt",
+            "본문 굵기와 줄 높이가 글자 크기에 맞춰 확대",
+            "블록 간 간격 공유"
+          ]
+        },
+        "es": {
+          "name": "Ajustes de tipografía",
+          "summary": "Un deslizador de tamaño de 12 a 21 pt, respuestas en peso regular, tinta más suave y un ritmo de espaciado común en títulos, párrafos, listas y código.",
+          "points": [
+            "Deslizador de tamaño 12–21 pt",
+            "Peso del cuerpo y altura de línea escalan con el tamaño",
+            "Espaciado común entre bloques"
+          ]
+        }
+      }
     },
     {
       "id": "themes",
@@ -574,7 +2325,54 @@
       "since": "1.0.8",
       "status": "live",
       "homeAnchor": "#appearance",
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "主题与强调色",
+          "summary": "浅色和深色外观，六种对话主题（含 Sepia、Solarized、Nord 和 Gruvbox），十种强调色。",
+          "points": [
+            "浅色和深色外观",
+            "六种对话主题",
+            "十种强调色和对话主题"
+          ]
+        },
+        "zh-Hant": {
+          "name": "主題與強調色",
+          "summary": "淺色與深色外觀、六種對話紀錄主題（含 Sepia、Solarized、Nord 與 Gruvbox），以及十種強調色。",
+          "points": [
+            "淺色與深色外觀",
+            "六種對話紀錄主題",
+            "十種強調色與聊天主題"
+          ]
+        },
+        "ja": {
+          "name": "テーマとアクセントカラー",
+          "summary": "ライト／ダーク表示、Sepia・Solarized・Nord・Gruvbox を含む 6 つのトランスクリプトテーマ、10 色のアクセントカラー。",
+          "points": [
+            "ライト／ダーク表示",
+            "6 つのトランスクリプトテーマ",
+            "10 色のアクセントカラーとチャットテーマ"
+          ]
+        },
+        "ko": {
+          "name": "테마와 강조색",
+          "summary": "라이트·다크 외관, Sepia·Solarized·Nord·Gruvbox를 포함한 6개 기록 테마, 10개 강조색.",
+          "points": [
+            "라이트·다크 외관",
+            "6개 기록 테마",
+            "10개 강조색과 채팅 테마"
+          ]
+        },
+        "es": {
+          "name": "Temas y colores de acento",
+          "summary": "Apariencia clara y oscura, seis temas de transcripción incluidos Sepia, Solarized, Nord y Gruvbox, y diez colores de acento.",
+          "points": [
+            "Apariencia clara y oscura",
+            "Seis temas de transcripción",
+            "Diez colores de acento y tema del chat"
+          ]
+        }
+      }
     },
     {
       "id": "background-tasks",
@@ -590,7 +2388,54 @@
       "since": "1.1.5",
       "status": "live",
       "homeAnchor": "#tasks",
-      "readmeSection": "Background tasks: leave the app, nothing stops"
+      "readmeSection": "Background tasks: leave the app, nothing stops",
+      "translations": {
+        "zh": {
+          "name": "后台任务与实时活动",
+          "summary": "在 iOS 26 上，长回答和工具调用在你离开 App 后继续运行，锁定屏幕和灵动岛显示进度。",
+          "points": [
+            "进度卡片在工具调用之间持续计数",
+            "被中断的回合在挂起前会保存",
+            "运行结束时有完成通知"
+          ]
+        },
+        "zh-Hant": {
+          "name": "背景任務與即時動態",
+          "summary": "在 iOS 26 上，長回答與工具執行在你離開 App 後仍會繼續，並在鎖定畫面與動態島顯示進度。",
+          "points": [
+            "進度卡片在工具呼叫期間持續更新",
+            "被中斷的輪次會在被暫停前儲存",
+            "執行完成時發出通知"
+          ]
+        },
+        "ja": {
+          "name": "バックグラウンドタスクとライブアクティビティ",
+          "summary": "iOS 26 では、アプリを離れても長い回答やツール実行が続き、ロック画面とダイナミックアイランドに進捗を表示します。",
+          "points": [
+            "進捗カードはツール呼び出し中も更新され続ける",
+            "中断されたターンはサスペンド前に保存",
+            "実行が終わると完了通知"
+          ]
+        },
+        "ko": {
+          "name": "백그라운드 작업과 라이브 액티비티",
+          "summary": "iOS 26에서 앱을 떠난 뒤에도 긴 답변과 도구 실행이 계속되며, 잠금 화면과 다이내믹 아일랜드에 진행 상황을 표시합니다.",
+          "points": [
+            "도구 호출 중에도 진행 카드 계속 갱신",
+            "중단된 턴은 일시 중지 전에 저장",
+            "실행이 끝나면 완료 알림"
+          ]
+        },
+        "es": {
+          "name": "Tareas en segundo plano y Live Activity",
+          "summary": "En iOS 26 las respuestas largas y las ejecuciones de herramientas siguen tras dejar la app, con progreso en la pantalla de bloqueo y en la Dynamic Island.",
+          "points": [
+            "La tarjeta de progreso sigue contando durante las llamadas a herramientas",
+            "Los turnos interrumpidos se guardan antes de la suspensión",
+            "Notificación al terminar la ejecución"
+          ]
+        }
+      }
     },
     {
       "id": "ipad-duo",
@@ -602,7 +2447,54 @@
       "since": "1.1.9",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "iPad 与 iPhone Duo 布局",
+          "summary": "iPad 上对话列表在两种方向下都停在对话旁边；iPhone Duo 的外屏和展开布局保持同一对话加载；键盘和菜单栏快捷键可用。",
+          "points": [
+            "iPad 分栏布局和居中的设置面板",
+            "iPhone Duo 外屏和分栏布局",
+            "新对话、历史和设置的键盘快捷键"
+          ]
+        },
+        "zh-Hant": {
+          "name": "iPad 與 iPhone Duo 版面",
+          "summary": "在 iPad 上，對話列表在兩種方向都留在聊天旁；iPhone Duo 的封面與展開版面保留同一個對話；支援硬體鍵盤與選單列快速鍵。",
+          "points": [
+            "iPad 分割版面與置中的設定面板",
+            "iPhone Duo 封面與欄位版面",
+            "新對話、歷史與設定的鍵盤快速鍵"
+          ]
+        },
+        "ja": {
+          "name": "iPad と iPhone Duo のレイアウト",
+          "summary": "iPad では縦横どちらでも会話一覧がチャットの横に残り、iPhone Duo のカバーと展開レイアウトは同じ会話を保ち、ハードウェアキーボードとメニューバーのショートカットも使えます。",
+          "points": [
+            "iPad の分割レイアウトと中央表示の設定シート",
+            "iPhone Duo のカバーとカラムレイアウト",
+            "新規チャット、履歴、設定のキーボードショートカット"
+          ]
+        },
+        "ko": {
+          "name": "iPad 및 iPhone Duo 레이아웃",
+          "summary": "iPad에서는 가로·세로 모두 대화 목록이 채팅 옆에 유지되고, iPhone Duo 커버와 펼침 레이아웃은 같은 대화를 유지하며, 하드웨어 키보드와 메뉴 막대 단축키가 작동합니다.",
+          "points": [
+            "iPad 분할 레이아웃과 가운데 설정 시트",
+            "iPhone Duo 커버와 칼럼 레이아웃",
+            "새 대화, 기록, 설정 키보드 단축키"
+          ]
+        },
+        "es": {
+          "name": "Diseños de iPad e iPhone Duo",
+          "summary": "En iPad la lista de conversaciones queda junto al chat en ambas orientaciones; los diseños de tapa y desplegado de iPhone Duo mantienen la misma conversación cargada; los atajos de teclado y barra de menús funcionan.",
+          "points": [
+            "Diseño dividido de iPad y hoja de ajustes centrada",
+            "Diseños de tapa y columnas de iPhone Duo",
+            "Atajos de teclado para nuevo chat, historial y ajustes"
+          ]
+        }
+      }
     },
     {
       "id": "localisation",
@@ -614,7 +2506,49 @@
       "since": "1.1.4",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "22 种语言",
+          "summary": "App 本地化为 22 种语言，包括简体中文和繁体中文。",
+          "points": [
+            "Localizable.xcstrings 中的 22 种语言",
+            "设置里的语言选择器"
+          ]
+        },
+        "zh-Hant": {
+          "name": "22 種語言",
+          "summary": "App 已本地化為 22 種語言，包括簡體與繁體中文。",
+          "points": [
+            "Localizable.xcstrings 中有 22 種語言",
+            "設定中的語言選擇器"
+          ]
+        },
+        "ja": {
+          "name": "22 言語",
+          "summary": "アプリは簡体字・繁体字中国語を含む 22 言語にローカライズされています。",
+          "points": [
+            "Localizable.xcstrings に 22 言語",
+            "設定の言語ピッカー"
+          ]
+        },
+        "ko": {
+          "name": "22개 언어",
+          "summary": "앱은 간체·번체 중국어를 포함한 22개 언어로 현지화되어 있습니다.",
+          "points": [
+            "Localizable.xcstrings에 22개 언어",
+            "설정의 언어 선택기"
+          ]
+        },
+        "es": {
+          "name": "22 idiomas",
+          "summary": "La app está localizada en 22 idiomas, incluidos chino simplificado y tradicional.",
+          "points": [
+            "22 idiomas en Localizable.xcstrings",
+            "Selector de idioma en Ajustes"
+          ]
+        }
+      }
     },
     {
       "id": "onboarding-whatsnew",
@@ -626,7 +2560,49 @@
       "since": "1.1.2",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "上手引导与应用内更新说明",
+          "summary": "一份上手引导带你从安装到第一个回答；每次更新后会出现一次更新说明卡片。",
+          "points": [
+            "带上手引导和首条消息卡片",
+            "按版本号显示的更新说明卡片"
+          ]
+        },
+        "zh-Hant": {
+          "name": "新手引導與 App 內新功能",
+          "summary": "設定指南帶你從安裝走到第一個回答，每次更新後會出現一次新功能卡片。",
+          "points": [
+            "附第一則訊息卡片的設定指南",
+            "依行銷版本顯示的新功能卡片"
+          ]
+        },
+        "ja": {
+          "name": "オンボーディングとアプリ内の新着情報",
+          "summary": "セットアップガイドがインストールから最初の回答まで案内し、更新ごとに新着情報カードが 1 回表示されます。",
+          "points": [
+            "最初のメッセージカード付きのセットアップガイド",
+            "マーケティングバージョンに紐づく新着情報カード"
+          ]
+        },
+        "ko": {
+          "name": "온보딩과 앱 내 새 소식",
+          "summary": "설정 가이드가 설치부터 첫 답변까지 안내하고, 업데이트마다 새 소식 카드가 한 번 표시됩니다.",
+          "points": [
+            "첫 메시지 카드가 있는 설정 가이드",
+            "마케팅 버전에 연결된 새 소식 카드"
+          ]
+        },
+        "es": {
+          "name": "Guía inicial y Novedades dentro de la app",
+          "summary": "Una guía de configuración te lleva de la instalación a la primera respuesta, y una tarjeta de Novedades aparece una vez tras cada actualización.",
+          "points": [
+            "Guía de configuración con tarjeta de primer mensaje",
+            "Tarjeta de Novedades ligada a la versión de marketing"
+          ]
+        }
+      }
     },
     {
       "id": "haptics",
@@ -638,7 +2614,44 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "触感反馈",
+          "summary": "发送时一触，回答开始时更轻的一触，完成时再一触；历史面板打开和收起时也有轻触。",
+          "points": [
+            "开关在聊天偏好设置里"
+          ]
+        },
+        "zh-Hant": {
+          "name": "觸覺回饋",
+          "summary": "送出時輕點一下，回答開始時更輕一下，完成時再一下；歷史面板開啟與收起時也有輕觸回饋。",
+          "points": [
+            "開關位於聊天偏好設定"
+          ]
+        },
+        "ja": {
+          "name": "触覚フィードバック",
+          "summary": "送信時に軽く、回答開始時にもっと軽く、完了時にもう一度。履歴パネルの開閉時にも柔らかいフィードバックがあります。",
+          "points": [
+            "チャット設定のスイッチ"
+          ]
+        },
+        "ko": {
+          "name": "햅틱 피드백",
+          "summary": "보낼 때 톡, 답변이 시작될 때 더 부드럽게, 끝날 때 한 번. 기록 패널이 열고 닫힐 때도 부드러운 진동.",
+          "points": [
+            "채팅 환경 설정의 스위치"
+          ]
+        },
+        "es": {
+          "name": "Respuesta háptica",
+          "summary": "Un toque al enviar, uno más suave cuando empieza la respuesta y otro al terminar; el panel de historial vibra suavemente al abrirse y cerrarse.",
+          "points": [
+            "Interruptor en preferencias de chat"
+          ]
+        }
+      }
     },
     {
       "id": "bayes-theorem",
@@ -650,7 +2663,44 @@
       "since": "1.1.8",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "贝叶斯定理页",
+          "summary": "关于页把公式排成分数形式，并讲述 App 名字背后的故事。",
+          "points": [
+            "关于页里的公式与故事"
+          ]
+        },
+        "zh-Hant": {
+          "name": "貝氏定理頁面",
+          "summary": "「關於」以分數排列公式，並講述 App 名稱背後的故事。",
+          "points": [
+            "「關於」中的公式與故事"
+          ]
+        },
+        "ja": {
+          "name": "ベイズの定理ページ",
+          "summary": "「About」で公式を分数として表示し、アプリ名の由来を紹介します。",
+          "points": [
+            "About にある公式と物語"
+          ]
+        },
+        "ko": {
+          "name": "베이즈 정리 페이지",
+          "summary": "정보 화면에서 공식을 분수로 표시하고 앱 이름의 유래를 들려줍니다.",
+          "points": [
+            "정보 화면의 공식과 이야기"
+          ]
+        },
+        "es": {
+          "name": "Página del teorema de Bayes",
+          "summary": "Acerca de presenta la fórmula como fracción y cuenta la historia detrás del nombre de la app.",
+          "points": [
+            "Fórmula e historia en Acerca de"
+          ]
+        }
+      }
     },
     {
       "id": "import-chats",
@@ -666,7 +2716,54 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "从其他 App 导入聊天记录",
+          "summary": "从 Claude、ChatGPT、Grok、DeepSeek、Chatbox、Kelivo、Open WebUI、LobeChat、NextChat、TypingMind 或自定义 JSON 文件导入对话，只在设备上处理。",
+          "points": [
+            "导出里有的原文、推理、模型备注、时间戳、图片和文档都会保留",
+            "设置 -> 数据 -> 导入聊天记录 列出支持的 App",
+            "其他来源可使用有文档的自定义 JSON 格式"
+          ]
+        },
+        "zh-Hant": {
+          "name": "從其他 App 匯入對話",
+          "summary": "從 Claude、ChatGPT、Grok、DeepSeek、Chatbox、Kelivo、Open WebUI、LobeChat、NextChat、TypingMind 或自訂 JSON 檔匯入對話，只在裝置上處理。",
+          "points": [
+            "在匯出檔包含時保留文字、推理、模型備註、時間戳、圖片與文件",
+            "支援的 App 列在 設定 -> 資料 -> 匯入聊天記錄",
+            "為其他來源提供文件化的自訂 JSON 格式"
+          ]
+        },
+        "ja": {
+          "name": "他のアプリからチャットをインポート",
+          "summary": "Claude、ChatGPT、Grok、DeepSeek、Chatbox、Kelivo、Open WebUI、LobeChat、NextChat、TypingMind、またはカスタム JSON ファイルから会話を取り込みます。処理は端末内のみです。",
+          "points": [
+            "エクスポートに含まれるテキスト、推論、モデルの注記、タイムスタンプ、画像、ドキュメントを保持",
+            "対応アプリは設定 → データ → チャット履歴をインポート に表示",
+            "他のソース向けにカスタム JSON 形式を文書化"
+          ]
+        },
+        "ko": {
+          "name": "다른 앱에서 대화 가져오기",
+          "summary": "Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind 또는 사용자 설정 JSON 파일에서 대화를 가져오며, 기기에서만 처리합니다.",
+          "points": [
+            "내보내기에 포함된 텍스트, 추론, 모델 메모, 타임스탬프, 이미지, 문서 유지",
+            "지원 앱은 설정 -> 데이터 -> 채팅 기록 가져오기에 표시",
+            "다른 출처용 사용자 설정 JSON 형식 문서화"
+          ]
+        },
+        "es": {
+          "name": "Importar chats de otras apps",
+          "summary": "Trae conversaciones de Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind o un archivo JSON personalizado, procesado solo en el dispositivo.",
+          "points": [
+            "Conserva texto, razonamiento, notas de modelo, marcas de tiempo, imágenes y documentos cuando la exportación los incluye",
+            "Apps compatibles en Ajustes -> Datos -> Importar historial de chat",
+            "Formato JSON personalizado documentado para otras fuentes"
+          ]
+        }
+      }
     },
     {
       "id": "export-share",
@@ -682,7 +2779,54 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "导出与分享对话",
+          "summary": "把选中的轮次或整段对话分享为长图、Markdown、HTML 或 PDF。",
+          "points": [
+            "轮次选择器精确选出要分享的回复",
+            "长图按手机宽度排版、以 3x 渲染",
+            "HTML 是内嵌字体的单个离线文件；PDF 是带页码的 A4 分页"
+          ]
+        },
+        "zh-Hant": {
+          "name": "匯出與分享對話",
+          "summary": "把選取的輪次或整個對話分享成長圖、Markdown、HTML 或 PDF。",
+          "points": [
+            "輪次選擇器精確選擇要分享的回覆",
+            "長圖按手機寬度排版並以 3x 渲染",
+            "HTML 是內嵌字型的單一離線檔；PDF 為帶頁碼的 A4 分頁"
+          ]
+        },
+        "ja": {
+          "name": "会話のエクスポートと共有",
+          "summary": "選択したターンや会話全体を、長い画像、Markdown、HTML、PDF として共有します。",
+          "points": [
+            "ターンピッカーで共有する返信を正確に選択",
+            "長い画像はスマホ幅でレイアウトし 3x でレンダリング",
+            "HTML はフォントを埋め込んだオフライン 1 ファイル。PDF はページ番号付きの A4 分割"
+          ]
+        },
+        "ko": {
+          "name": "대화 내보내기와 공유",
+          "summary": "선택한 턴이나 전체 대화를 긴 이미지, Markdown, HTML 또는 PDF로 공유합니다.",
+          "points": [
+            "턴 선택기로 공유할 답변을 정확히 선택",
+            "긴 이미지는 휴대폰 너비로 배치하고 3x로 렌더링",
+            "HTML은 글꼴을 내장한 단일 오프라인 파일, PDF는 페이지 번호가 있는 A4 분할"
+          ]
+        },
+        "es": {
+          "name": "Exportar y compartir conversaciones",
+          "summary": "Comparte turnos seleccionados o toda una conversación como imagen larga, Markdown, HTML o PDF.",
+          "points": [
+            "El selector de turnos elige exactamente qué respuestas compartir",
+            "Imagen larga maquetada a ancho de teléfono y renderizada a 3x",
+            "HTML es un archivo sin conexión con fuentes incrustadas; PDF es A4 paginado con números de página"
+          ]
+        }
+      }
     },
     {
       "id": "backup-restore",
@@ -699,7 +2843,59 @@
       "since": "1.0.8",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "备份与恢复",
+          "summary": "按类别导出带版本号的 JSON 备份并在 App 内恢复；加密备份使用 AES-256-GCM，密码或 iCloud 钥匙串密钥。",
+          "points": [
+            "API Key 和自定义请求头永不包含",
+            "选择要备份的类别",
+            "恢复时按 id 或名称合并，不删除任何内容",
+            "AES-256-GCM 加密"
+          ]
+        },
+        "zh-Hant": {
+          "name": "備份與還原",
+          "summary": "按類別匯出版本化 JSON 備份並在 App 內還原；加密備份使用 AES-256-GCM，以密碼或 iCloud 鑰匙圈 Key 保護。",
+          "points": [
+            "絕不包含 API Key 與自訂標頭",
+            "選擇要備份的類別",
+            "還原時按 id 或名稱合併，不刪除任何內容",
+            "AES-256-GCM 加密"
+          ]
+        },
+        "ja": {
+          "name": "バックアップと復元",
+          "summary": "バージョン付き JSON バックアップをカテゴリごとにエクスポートし、アプリ内で復元。暗号化バックアップはパスワードまたは iCloud キーチェーンのキーを使って AES-256-GCM で保護します。",
+          "points": [
+            "API キーとカスタムヘッダーは含まない",
+            "バックアップするカテゴリを選択",
+            "復元は id か名前でマージし、何も削除しない",
+            "AES-256-GCM 暗号化"
+          ]
+        },
+        "ko": {
+          "name": "백업과 복원",
+          "summary": "버전이 있는 JSON 백업을 범주별로 내보내고 앱에서 복원합니다. 암호화 백업은 비밀번호 또는 iCloud 키체인 키로 AES-256-GCM을 사용합니다.",
+          "points": [
+            "API 키와 사용자 설정 헤더는 절대 포함하지 않음",
+            "백업할 범주 선택",
+            "복원은 id 또는 이름으로 병합하며 아무것도 삭제하지 않음",
+            "AES-256-GCM 암호화"
+          ]
+        },
+        "es": {
+          "name": "Copia de seguridad y restauración",
+          "summary": "Exporta una copia JSON versionada categoría por categoría y restáurala en la app; las copias cifradas usan AES-256-GCM con contraseña o clave del Llavero de iCloud.",
+          "points": [
+            "Las claves de API y cabeceras personalizadas nunca se incluyen",
+            "Elige las categorías que copiar",
+            "La restauración combina por id o nombre sin borrar nada",
+            "Cifrado AES-256-GCM"
+          ]
+        }
+      }
     },
     {
       "id": "icloud-key-sync",
@@ -711,7 +2907,49 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices"
+      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices",
+      "translations": {
+        "zh": {
+          "name": "iCloud Key Sync",
+          "summary": "服务商 Key 和 MCP Token 通过 iCloud 钥匙串同步到同一 Apple ID 的其他设备；默认关闭，打开后才同步。",
+          "points": [
+            "默认关闭",
+            "关闭会移除 iCloud 副本，Key 保留在这台 iPhone 上"
+          ]
+        },
+        "zh-Hant": {
+          "name": "iCloud Key Sync",
+          "summary": "服務商 Key 與 MCP Token 透過 iCloud 鑰匙圈同步到同一 Apple ID 的其他裝置，預設關閉，需由你開啟。",
+          "points": [
+            "預設關閉",
+            "關閉時會移除 iCloud 副本，Key 只留在這台 iPhone"
+          ]
+        },
+        "ja": {
+          "name": "iCloud Key Sync",
+          "summary": "プロバイダーのキーと MCP トークンを iCloud キーチェーンで同じ Apple ID の他の端末に同期します。オフが既定で、オンにするまで動きません。",
+          "points": [
+            "既定はオフ",
+            "オフにすると iCloud のコピーを消し、キーはこの iPhone に残る"
+          ]
+        },
+        "ko": {
+          "name": "iCloud Key Sync",
+          "summary": "공급자 키와 MCP 토큰을 iCloud 키체인으로 같은 Apple ID의 다른 기기에 동기화합니다. 기본은 꺼짐이며 켜야 작동합니다.",
+          "points": [
+            "기본 꺼짐",
+            "끄면 iCloud 사본을 제거하고 키는 이 iPhone에 남김"
+          ]
+        },
+        "es": {
+          "name": "iCloud Key Sync",
+          "summary": "Las claves de proveedores y tokens MCP se sincronizan mediante el Llavero de iCloud con otros dispositivos del mismo Apple ID; está desactivado hasta que lo activas.",
+          "points": [
+            "Desactivado por defecto",
+            "Al desactivarlo se borra la copia en iCloud y las claves se quedan en este iPhone"
+          ]
+        }
+      }
     },
     {
       "id": "icloud-backup",
@@ -727,7 +2965,54 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices"
+      "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices",
+      "translations": {
+        "zh": {
+          "name": "自动 iCloud Drive 备份",
+          "summary": "Pro 自动把每台设备的一份加密备份写入你自己的 iCloud Drive，恢复时可选择合并或全部替换。",
+          "points": [
+            "你自己的 iCloud Drive 中每台设备一个加密文件",
+            "信任备份前会校验每一项和校验和",
+            "合并恢复或全部替换"
+          ]
+        },
+        "zh-Hant": {
+          "name": "自動 iCloud Drive 備份",
+          "summary": "Pro 會自動為每台裝置在你自己的 iCloud Drive 寫入一份加密備份，還原時可合併或全部取代。",
+          "points": [
+            "每台裝置在 iCloud Drive 中有一個加密檔",
+            "信任備份前會驗證每個項目與校驗和",
+            "還原時合併或全部取代"
+          ]
+        },
+        "ja": {
+          "name": "iCloud Drive への自動バックアップ",
+          "summary": "Pro は自分の iCloud Drive に端末ごとの暗号化バックアップを自動で 1 つ書き込み、復元時はマージか全置換を選べます。",
+          "points": [
+            "自分の iCloud Drive に端末ごと 1 つの暗号化ファイル",
+            "バックアップを信頼する前に全項目とチェックサムを検証",
+            "復元はマージまたは全置換"
+          ]
+        },
+        "ko": {
+          "name": "iCloud Drive 자동 백업",
+          "summary": "Pro는 자신의 iCloud Drive에 기기별 암호화 백업을 자동으로 하나씩 쓰고, 복원 시 병합 또는 전체 교체를 선택할 수 있습니다.",
+          "points": [
+            "자신의 iCloud Drive에 기기별 암호화 파일 하나",
+            "백업을 신뢰하기 전에 모든 항목과 체크섬 검증",
+            "복원은 병합 또는 전체 교체"
+          ]
+        },
+        "es": {
+          "name": "Copia automática en iCloud Drive",
+          "summary": "Pro escribe automáticamente una copia cifrada por dispositivo en tu propio iCloud Drive y puede restaurarla combinada o reemplazando todo.",
+          "points": [
+            "Un archivo cifrado por dispositivo en tu propio iCloud Drive",
+            "Verifica cada elemento y suma de comprobación antes de confiar en una copia",
+            "Restaurar combinado o reemplazar todo"
+          ]
+        }
+      }
     },
     {
       "id": "privacy",
@@ -744,7 +3029,59 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Privacy: your data stays on your device"
+      "readmeSection": "Privacy: your data stays on your device",
+      "translations": {
+        "zh": {
+          "name": "为隐私而设计",
+          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串，请求只发给你配置的服务商和 MCP 服务器。",
+          "points": [
+            "无账号、无注册、无身份",
+            "请求只发往已配置的服务商端点和 MCP 服务器",
+            "隐私清单声明不收集数据、无跟踪域名",
+            "无需经过任何人即可导出和备份你的数据"
+          ]
+        },
+        "zh-Hant": {
+          "name": "隱私優先設計",
+          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈，請求只送往你的服務商與 MCP 伺服器。",
+          "points": [
+            "沒有帳號、註冊或身分",
+            "請求只送往設定好的服務商端點與 MCP 伺服器",
+            "隱私權限清單宣告不收集任何資料、沒有追蹤網域",
+            "匯出與備份你的資料，無需詢問任何人"
+          ]
+        },
+        "ja": {
+          "name": "プライバシー・バイ・デザイン",
+          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存され、リクエストは設定したプロバイダーと MCP サーバーにだけ送られます。",
+          "points": [
+            "アカウント、サインアップ、ID なし",
+            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信",
+            "プライバシーマニフェストは収集データなし・追跡ドメインなしを宣言",
+            "誰にも頼まずにデータをエクスポート、バックアップ"
+          ]
+        },
+        "ko": {
+          "name": "설계부터 개인정보 보호",
+          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다.",
+          "points": [
+            "계정, 가입, 신원 없음",
+            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송",
+            "개인정보 매니페스트에 수집 데이터 없음, 추적 도메인 없음 선언",
+            "누구에게도 묻지 않고 데이터 내보내기와 백업"
+          ]
+        },
+        "es": {
+          "name": "Privacidad por diseño",
+          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local, las claves en el Llavero de Apple y las peticiones solo van a tu proveedor y a los servidores MCP.",
+          "points": [
+            "Sin cuenta, registro ni identidad",
+            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP",
+            "El manifiesto de privacidad declara datos no recogidos y dominios no rastreados",
+            "Exporta y copia tus datos sin pedir permiso a nadie"
+          ]
+        }
+      }
     },
     {
       "id": "temp-cleanup",
@@ -756,7 +3093,49 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "临时文件清理",
+          "summary": "被中断的备份、导入和未完成分享留下的临时副本，会在 App 启动时和每项任务结束时清理。",
+          "points": [
+            "存储空间不会悄悄增长",
+            "包括被中断的加密备份留下的未加密部分"
+          ]
+        },
+        "zh-Hant": {
+          "name": "暫存檔清理",
+          "summary": "被中斷的備份、匯入與未完成的分享留下的暫存副本，會在啟動時及每項工作結束時移除。",
+          "points": [
+            "儲存空間不會持續膨脹",
+            "包括被中斷的加密備份留下的未加密半份檔"
+          ]
+        },
+        "ja": {
+          "name": "一時ファイルのクリーンアップ",
+          "summary": "中断されたバックアップやインポート、未完了の共有が残した一時コピーは、起動時と各ジョブの終了時に削除されます。",
+          "points": [
+            "ストレージが増え続けない",
+            "中断された暗号化バックアップの未暗号化の片方も含む"
+          ]
+        },
+        "ko": {
+          "name": "임시 파일 정리",
+          "summary": "중단된 백업, 가져오기, 미완료 공유가 남긴 임시 사본은 앱 시작 시와 각 작업이 끝날 때 제거됩니다.",
+          "points": [
+            "저장 공간이 계속 늘지 않음",
+            "중단된 암호화 백업의 암호화되지 않은 반쪽 파일 포함"
+          ]
+        },
+        "es": {
+          "name": "Limpieza de archivos temporales",
+          "summary": "Las copias temporales que dejan copias, importaciones y envíos interrumpidos se eliminan al iniciar y cuando termina cada tarea.",
+          "points": [
+            "El almacenamiento no crece sin control",
+            "Incluye las mitades sin cifrar de copias cifradas interrumpidas"
+          ]
+        }
+      }
     },
     {
       "id": "bulk-export",
@@ -768,7 +3147,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else"
+      "readmeSection": "Everything else",
+      "translations": {
+        "zh": {
+          "name": "批量导出历史",
+          "summary": "一次性把多条对话导出为可分享的压缩包，每条对话一张长图 PNG 打包进 zip；免费版也能导出单条对话。",
+          "points": [
+            "Pro 的批量压缩包",
+            "多条对话导出为一个长图 PNG 的 zip",
+            "免费版可导出单条对话"
+          ]
+        },
+        "zh-Hant": {
+          "name": "批次匯出歷史",
+          "summary": "一次匯出多個對話成可分享的封存檔，包括以 zip 打包每個對話一張長 PNG；免費方案可匯出單一對話。",
+          "points": [
+            "Pro 提供批次封存",
+            "多個對話匯出為一個裝有長 PNG 的 zip",
+            "免費版可匯出單一對話"
+          ]
+        },
+        "ja": {
+          "name": "履歴の一括エクスポート",
+          "summary": "複数の会話を共有可能なアーカイブとして一度にエクスポート。会話ごとに 1 枚の長い PNG を zip にまとめます。単一の会話のエクスポートは無料プランでも可能です。",
+          "points": [
+            "一括アーカイブは Pro",
+            "複数の会話は長い PNG をまとめた 1 つの zip に",
+            "1 会話のエクスポートは無料"
+          ]
+        },
+        "ko": {
+          "name": "기록 일괄 내보내기",
+          "summary": "여러 대화를 공유 가능한 아카이브로 한 번에 내보내며, 대화마다 긴 PNG 하나를 zip으로 묶습니다. 단일 대화 내보내기는 무료 플랜에서도 가능합니다.",
+          "points": [
+            "Pro에서 일괄 아카이브",
+            "여러 대화는 긴 PNG를 모은 zip 하나로",
+            "무료에서 단일 대화 내보내기"
+          ]
+        },
+        "es": {
+          "name": "Exportar historial en bloque",
+          "summary": "Exporta muchas conversaciones a la vez como un archivo compartible, con una imagen larga PNG por conversación empaquetada en un zip; exportar una sola conversación está disponible en el plan Gratis.",
+          "points": [
+            "Archivo en bloque en Pro",
+            "Varias conversaciones se exportan como un zip de PNG largos",
+            "Exportar un chat en Gratis"
+          ]
+        }
+      }
     },
     {
       "id": "free-plan",
@@ -786,7 +3212,64 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": null
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "免费版",
+          "summary": "免费下载：BYOK、设备本地存储、流式 Markdown/LaTeX、主题、基础参数和提示词模板；30 条起始消息，之后每月 50 条，1 个服务商。",
+          "points": [
+            "BYOK，1 个服务商",
+            "30 条起始消息，之后每月 50 条",
+            "对话存本地，密钥进钥匙串",
+            "流式 Markdown/LaTeX、主题与基础参数",
+            "恢复备份，单条对话导出"
+          ]
+        },
+        "zh-Hant": {
+          "name": "免費方案",
+          "summary": "免費下載：BYOK、裝置上儲存、串流 Markdown/LaTeX、主題、基本參數與提示詞模板；30 則起始訊息，之後每月 50 則，1 個服務商。",
+          "points": [
+            "BYOK，1 個服務商",
+            "30 則起始訊息，之後每月 50 則",
+            "裝置上的對話與鑰匙圈",
+            "串流 Markdown/LaTeX、主題與基本參數",
+            "還原備份與匯出單一對話"
+          ]
+        },
+        "ja": {
+          "name": "無料プラン",
+          "summary": "無料ダウンロード：BYOK、端末内保存、ストリーミング Markdown/LaTeX、テーマ、基本パラメータ、プロンプトテンプレート。お試し 30 メッセージのあと月 50 メッセージ、プロバイダー 1 つ。",
+          "points": [
+            "BYOK、プロバイダー 1 つ",
+            "お試し 30 メッセージ、その後は月 50 メッセージ",
+            "端末内のチャットとキーチェーン",
+            "ストリーミング Markdown/LaTeX、テーマ、基本パラメータ",
+            "バックアップの復元と 1 会話のエクスポート"
+          ]
+        },
+        "ko": {
+          "name": "무료 플랜",
+          "summary": "무료 다운로드: BYOK, 기기 내 저장, 스트리밍 Markdown/LaTeX, 테마, 기본 매개변수, 프롬프트 템플릿. 시작 메시지 30개 후 월 50개, 공급자 1개.",
+          "points": [
+            "공급자 1개로 BYOK",
+            "시작 메시지 30개, 이후 월 50개",
+            "기기 내 대화와 키체인",
+            "스트리밍 Markdown/LaTeX, 테마, 기본 매개변수",
+            "백업 복원과 단일 대화 내보내기"
+          ]
+        },
+        "es": {
+          "name": "Plan gratuito",
+          "summary": "Gratis de descargar: BYOK, almacenamiento en el dispositivo, streaming Markdown/LaTeX, temas, parámetros básicos y plantillas de prompt; 30 mensajes de inicio y luego 50 al mes, 1 proveedor.",
+          "points": [
+            "BYOK con un proveedor",
+            "30 mensajes de inicio y luego 50 al mes",
+            "Chats en el dispositivo y Llavero",
+            "Streaming Markdown/LaTeX, temas y parámetros básicos",
+            "Restaurar una copia y exportar un solo chat"
+          ]
+        }
+      }
     },
     {
       "id": "pro-plan",
@@ -802,7 +3285,54 @@
       "since": "1.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": null
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "Pro —— 一次性 $14.99 购买",
+          "summary": "一次 $14.99 的 App 内购买，解锁无限消息与服务商、聊天预设、内置工具、MCP、记忆、Compact、Key Sync、iCloud 备份、高级参数和批量导出。",
+          "points": [
+            "一次性购买，无订阅",
+            "终身使用",
+            "无限消息与服务商"
+          ]
+        },
+        "zh-Hant": {
+          "name": "Pro —— 一次性 $14.99 購買",
+          "summary": "一次 $14.99 的 App 內購買即可解鎖無限訊息與服務商、聊天預設、內建工具、MCP、記憶、Compact、Key Sync、iCloud 備份、進階參數與批次匯出。",
+          "points": [
+            "一次性購買，無訂閱",
+            "終身使用",
+            "無限訊息與服務商"
+          ]
+        },
+        "ja": {
+          "name": "Pro — $14.99 の買い切り",
+          "summary": "$14.99 のアプリ内課金 1 回で、無制限のメッセージとプロバイダー、チャットプリセット、内蔵ツール、MCP、メモリ、Compact、Key Sync、iCloud バックアップ、詳細パラメータ、一括エクスポートが解放されます。",
+          "points": [
+            "買い切り、サブスクなし",
+            "永久に利用可能",
+            "メッセージとプロバイダーが無制限"
+          ]
+        },
+        "ko": {
+          "name": "Pro — $14.99 일회성 구매",
+          "summary": "$14.99 앱 내 구매 한 번으로 무제한 메시지와 공급자, 채팅 프리셋, 기본 도구, MCP, 메모리, Compact, Key Sync, iCloud 백업, 고급 매개변수, 일괄 내보내기가 열립니다.",
+          "points": [
+            "일회성 구매, 구독 없음",
+            "평생 이용",
+            "무제한 메시지와 공급자"
+          ]
+        },
+        "es": {
+          "name": "Pro — compra única de 14,99 $",
+          "summary": "Una sola compra integrada de 14,99 $ desbloquea mensajes y proveedores ilimitados, Chat Presets, herramientas integradas, MCP, memoria, Compact, Key Sync, copia en iCloud, parámetros avanzados y exportación en bloque.",
+          "points": [
+            "Compra única, sin suscripción",
+            "Acceso de por vida",
+            "Mensajes y proveedores ilimitados"
+          ]
+        }
+      }
     },
     {
       "id": "pro-trial",
@@ -814,7 +3344,49 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": null
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "3 天 Pro 试用",
+          "summary": "3 天 Pro，只在你主动开启时生效：所有 Pro 功能开放 72 小时，每个 Apple ID 限一次。",
+          "points": [
+            "计时从点击开始",
+            "每个 Apple ID 一次试用"
+          ]
+        },
+        "zh-Hant": {
+          "name": "3 天 Pro 試用",
+          "summary": "三天的 Pro，只有在你要求時才開始：所有 Pro 功能開啟 72 小時，每個 Apple 帳號一次。",
+          "points": [
+            "點擊當下開始計時",
+            "每個 Apple 帳號一次試用"
+          ]
+        },
+        "ja": {
+          "name": "3 日間の Pro トライアル",
+          "summary": "求めたときだけ始まる 3 日間の Pro：すべての Pro 機能が 72 時間有効で、Apple アカウントごとに 1 回です。",
+          "points": [
+            "タップした時点で開始",
+            "Apple アカウントごとに 1 回"
+          ]
+        },
+        "ko": {
+          "name": "Pro 3일 체험",
+          "summary": "요청할 때만 시작되는 3일 Pro 체험: 모든 Pro 기능이 72시간 동안 켜지며 Apple 계정당 한 번입니다.",
+          "points": [
+            "탭한 순간 시작",
+            "Apple 계정당 체험 1회"
+          ]
+        },
+        "es": {
+          "name": "Prueba Pro de 3 días",
+          "summary": "Tres días de Pro, tomados solo cuando lo pides: todas las funciones Pro se activan durante 72 horas, una vez por cuenta de Apple.",
+          "points": [
+            "El reloj empieza al pulsar",
+            "Una prueba por cuenta de Apple"
+          ]
+        }
+      }
     }
   ],
   "limits": [
@@ -823,5 +3395,52 @@
     "Remote MCP servers only — iOS cannot spawn local processes, so stdio servers are not supported.",
     "Mac is coming soon; no Android or Windows version yet.",
     "BayesChat does not proxy, resell or route requests through its own servers."
-  ]
+  ],
+  "translations": {
+    "zh": {
+      "limits": [
+        "iOS 和 iPadOS 17 或更高版本。",
+        "后台延续和实时活动需要 iOS 26。",
+        "仅支持远程 MCP 服务器 —— iOS 无法启动本地进程，因此不支持 stdio 服务器。",
+        "Mac 版即将推出；暂无 Android 或 Windows 版。",
+        "BayesChat 不通过自己的服务器代理、转售或路由请求。"
+      ]
+    },
+    "zh-Hant": {
+      "limits": [
+        "iOS 和 iPadOS 17 或以上。",
+        "背景延續和即時動態需要 iOS 26。",
+        "僅支援遠端 MCP 伺服器 —— iOS 無法啟動本地程序，因此不支援 stdio 伺服器。",
+        "Mac 版即將推出；暫無 Android 或 Windows 版。",
+        "BayesChat 不透過自己的伺服器代理、轉售或路由請求。"
+      ]
+    },
+    "ja": {
+      "limits": [
+        "iOS／iPadOS 17 以降。",
+        "バックグラウンド継続とライブアクティビティには iOS 26 が必要です。",
+        "リモート MCP サーバーのみ対応 — iOS はローカルプロセスを起動できないため、stdio サーバーは非対応です。",
+        "Mac は近日公開。Android 版・Windows 版はまだありません。",
+        "BayesChat は自分のサーバーを経由してリクエストをプロキシ、転売、ルーティングしません。"
+      ]
+    },
+    "ko": {
+      "limits": [
+        "iOS 및 iPadOS 17 이상.",
+        "백그라운드 계속 실행과 라이브 액티비티에는 iOS 26이 필요합니다.",
+        "원격 MCP 서버만 지원 — iOS는 로컬 프로세스를 실행할 수 없어 stdio 서버는 지원되지 않습니다.",
+        "Mac 버전은 출시 예정이며 Android·Windows 버전은 아직 없습니다.",
+        "BayesChat은 자체 서버를 통해 요청을 프록시, 재판매 또는 라우팅하지 않습니다."
+      ]
+    },
+    "es": {
+      "limits": [
+        "iOS y iPadOS 17 o posterior.",
+        "Las continuaciones en segundo plano y Live Activity necesitan iOS 26.",
+        "Solo servidores MCP remotos: iOS no puede iniciar procesos locales, así que no se admiten servidores stdio.",
+        "Mac llegará pronto; todavía no hay versión para Android ni Windows.",
+        "BayesChat no actúa de proxy, no revende ni enruta peticiones a través de sus propios servidores."
+      ]
+    }
+  }
 }

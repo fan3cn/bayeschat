@@ -1,0 +1,9 @@
+Release date: December 27, 2026
+
+
+Highlights:
+• Swipe anywhere to open history — The history drawer now opens from a rightward swipe that starts anywhere in the chat, not only from the screen edge; tables, code blocks and the composer's footer keep their own sideways scroll, so a swipe over them no longer opens the drawer.
+• The system prompt switch on every plan — The prompt template picker now carries the per-chat system prompt switch on every plan, so a chat that had it turned off can be switched back on from the composer.
+• The prompt pill greys out with the request — The composer's prompt pill now greys out when a chat will not send its system prompt, instead of staying lit for a request that leaves the prompt out.
+Also in this update:
+• BayesChat may now ask for an App Store rating after you share or export a conversation, and at most three times a year.

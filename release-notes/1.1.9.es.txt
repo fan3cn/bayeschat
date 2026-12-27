@@ -1,0 +1,21 @@
+Release date: 22 de noviembre de 2026
+
+
+Novedades destacadas:
+• En iPad, la lista de conversaciones queda siempre junto al chat en vertical y en horizontal, y el texto se compone en una columna centrada de lectura en lugar de ir de lado a lado.
+• En iPad, Ajustes se abre como hoja centrada y se cierra con Listo, y Nuevo chat, Historial y Ajustes también se invocan desde el teclado físico y la barra de menús.
+• En iPhone Duo, la cubierta usa toda la pantalla, y al desplegar en vertical el chat gana una columna junto a la lista; plegar y desplegar ya no reconstruye la conversación.
+• El razonamiento y la salida de las herramientas aparecen en el texto como anotaciones: una línea fina de acento con texto en color secundario en lugar de tarjetas rellenas, así la respuesta es lo primero que ves.
+• El panel de modelos se unifica en una lista y un buscador: favoritos, proveedores y modelos responden a la misma búsqueda en cualquier pantalla.
+
+También en esta actualización:
+• Al girar, cambiar el tamaño de la ventana o dividir la pantalla, la conversación se queda en el mismo texto; quien estaba abajo sigue abajo.
+• OpenCode y OpenCode Go se añaden solo con una clave: la cabecera de sesión que piden se agrega sola, y OpenCode Go lleva la marca de OpenCode.
+• El acceso a la fototeca se pide cuando eliges una foto, no al abrir la app por primera vez.
+• En iOS 17.5 vuelven a responder la guía de ajustes, su botón de cerrar y el texto de la conversación.
+• El buscador en la cubierta de Duo usa la cápsula Liquid Glass del sistema.
+• En una ventana de iPad, Split View o Escenario, el cuadro de texto queda pegado al teclado en lugar de flotar una altura entera por encima; el botón de historial y el título dejan de meterse bajo los controles de la ventana.
+• Una fila con varios precios conserva su tabla en columnas en vez de colapsar en una celda larga.
+• Una tarea en segundo plano que termina después de cambiar de conversación cierra su tarjeta con una frase completa.
+• El modelo que eliges al añadir un proveedor es el que usa la conversación al enviar.
+• Se corrigen la cubierta que quedaba en diseño de barra lateral al plegar, el engranaje de Ajustes de la barra lateral de Duo que no abría y el giro de Duo que se atascaba.

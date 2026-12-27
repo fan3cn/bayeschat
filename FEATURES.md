@@ -235,7 +235,7 @@ Save model, prompt, parameters, tools and memory as one reusable Chat Preset, wi
 Reusable system prompts live in a template library; prompts resolve variables such as {{model_id}} at send time.
 
 - Prompt template picker in the composer
-- Per-chat system prompt switch
+- Per-chat system prompt switch on every plan
 - Variables resolved when sending
 
 *Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#prompt-templates) · [see it in action](https://bayeschat.xyz/#params)*
