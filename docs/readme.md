@@ -144,6 +144,13 @@ There is deliberately no CI, coverage, downloads or license badge. The repositor
 has no CI and no `LICENSE` file, so those would either be fabricated or need a
 dynamic badge service.
 
+## Screenshot language sets
+
+`docs/screenshots/` carries the English frames used by `README.md`;
+`docs/screenshots/zh/` carries the same nine frames in Chinese for
+`README.zh-CN.md`. The two directories must hold the same file names, and
+`check-readme.mjs` fails when one README reaches into the other language's set.
+
 ## Keeping it honest
 
 The version badge is the only part that changes on its own schedule, so it is not

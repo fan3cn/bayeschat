@@ -96,14 +96,34 @@ for (const dir of ['docs/badges', 'docs/brand']) {
   }
 }
 
-// The Chinese README is a hand translation of the English one, so it shows the
-// same frames at the same paths; a set that drifted apart is a half-done update.
-for (const name of readdirSync(path.join(root, 'docs/screenshots'))) {
+// The Chinese README shows the same frames in Chinese, from docs/screenshots/zh.
+// The two sets must carry the same file names (so they cannot drift apart) and
+// each README must use only its own language's set and every file in it.
+const shotsDir = path.join(root, 'docs/screenshots');
+const zhShotsDir = path.join(shotsDir, 'zh');
+const enShots = readdirSync(shotsDir).filter((name) => statSync(path.join(shotsDir, name)).isFile()).sort();
+const zhShots = existsSync(zhShotsDir)
+  ? readdirSync(zhShotsDir).filter((name) => statSync(path.join(zhShotsDir, name)).isFile()).sort()
+  : [];
+if (zhShots.join('\n') !== enShots.join('\n')) {
+  fail('docs/screenshots/zh must hold the same file names as docs/screenshots/ — the Chinese set drifted');
+}
+for (const name of enShots) {
   const rel = `docs/screenshots/${name}`;
-  if (!shipped.has(rel)) fail(`${rel} is committed but no README image uses it`);
-  if (referenced.has(rel) !== referencedZh.has(rel)) {
-    fail(`${rel} is shown in one README but not the other`);
+  if (!referenced.has(rel)) fail(`${rel} is committed but README.md does not use it`);
+  if (referencedZh.has(rel)) fail(`README.zh-CN.md uses the English screenshot ${rel}; use docs/screenshots/zh/${name}`);
+  const bytes = statSync(path.join(root, rel)).size;
+  if (bytes > SCREENSHOT_MAX_BYTES) {
+    fail(
+      `${rel} is ${Math.round(bytes / 1024)} KB, over the ${SCREENSHOT_MAX_BYTES / 1024} KB cap.\n` +
+        '    Screenshots ship at 2× their 240 px display width (480 px) — see docs/readme.md.'
+    );
   }
+}
+for (const name of zhShots) {
+  const rel = `docs/screenshots/zh/${name}`;
+  if (!referencedZh.has(rel)) fail(`${rel} is committed but README.zh-CN.md does not use it`);
+  if (referenced.has(rel)) fail(`README.md uses the Chinese screenshot ${rel}`);
   const bytes = statSync(path.join(root, rel)).size;
   if (bytes > SCREENSHOT_MAX_BYTES) {
     fail(
