@@ -7,7 +7,7 @@
 
 <h1 align="center">BayesChat</h1>
 
-<p align="center"><b>私密的 iOS AI 对话：自带 API Key、MCP、记忆与预设 —— 全部在你的设备上完成。</b></p>
+<p align="center"><b>为 iPhone 与 iPad 打造的 BYOK AI 聊天 App，支持 MCP —— 自带 API Key 的原生 iOS ChatGPT 替代品。</b></p>
 
 <p align="center">
   <img src="docs/badges/ios.svg" alt="iOS 17 及以上">
@@ -40,7 +40,6 @@
 <p align="center"><sub>88 秒，浏览器里实时播放。没有视频文件，无需下载。</sub></p>
 
 <p align="center">
-  <a href="docs/"><code>文档</code></a> &nbsp;
   <a href="#截图"><code>截图</code></a> &nbsp;
   <a href="FEATURES.md"><code>全部功能</code></a> &nbsp;
   <a href="WHATS_NEW.md"><code>更新说明</code></a> &nbsp;
@@ -49,7 +48,7 @@
   <a href="README.md"><code>English</code></a>
 </p>
 
-**BayesChat 官方仓库** —— 发布动态、文档、全部功能以及每个版本的更新说明。
+**BayesChat 官方仓库** —— 发布动态、全部功能以及每个版本的更新说明。
 
 **服务商可以从这个仓库列进 BayesChat。** 内置服务商列表是一份公开目录：只要你的接口讲 OpenAI Chat Completions 或 Anthropic Messages，一个 PR 就能把它加进 App 的 *Choose Provider* 列表 —— 不用发版、不用改代码。规则和提交步骤见 [`PROVIDERS.md`](PROVIDERS.md)（需要 BayesChat 1.1.7 或更高版本）。
 

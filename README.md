@@ -7,7 +7,7 @@
 
 <h1 align="center">BayesChat</h1>
 
-<p align="center"><b>Private iOS AI chat: BYOK, MCP, memory and presets — all on your device.</b></p>
+<p align="center"><b>BYOK AI chat app for iPhone &amp; iPad with MCP support — a native iOS ChatGPT alternative that uses your own API key.</b></p>
 
 <p align="center">
   <img src="docs/badges/ios.svg" alt="iOS 17 or later">
@@ -40,7 +40,6 @@
 <p align="center"><sub>88 seconds of the app, played live in the browser. No video file, nothing to download.</sub></p>
 
 <p align="center">
-  <a href="docs/"><code>Docs</code></a> &nbsp;
   <a href="#screenshots"><code>Screenshots</code></a> &nbsp;
   <a href="FEATURES.md"><code>Features</code></a> &nbsp;
   <a href="WHATS_NEW.md"><code>What's new</code></a> &nbsp;
@@ -49,7 +48,7 @@
   <a href="README.zh-CN.md"><code>简体中文</code></a>
 </p>
 
-**The official BayesChat repo** — news, docs, every feature and every release's notes.
+**The official BayesChat repo** — news, every feature and every release's notes.
 
 - **[All features](FEATURES.md)** — the full catalogue, generated from `features.json`
 - **[What's new](WHATS_NEW.md)** — release notes for every version, generated from `release-notes/`
