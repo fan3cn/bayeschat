@@ -879,7 +879,7 @@
       "id": "built-in-tools",
       "category": "mcp-tools",
       "name": "Sixteen built-in tools",
-      "summary": "Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.",
+      "summary": "Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
       "points": [
         "Web Search — Exa first, Bing and DuckDuckGo behind it",
         "Read Page / Fetch URL",
@@ -896,7 +896,7 @@
       "translations": {
         "zh": {
           "name": "十六个内置工具",
-          "summary": "十六个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、日历、提醒、位置、地点、行程时间和向你提问。",
+          "summary": "十六个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、天气、日历、提醒、位置、地点、行程时间和向你提问。",
           "points": [
             "网页搜索 —— Exa 优先，背后是 Bing 和 DuckDuckGo",
             "读页面 / 抓取 URL",
@@ -908,7 +908,7 @@
         },
         "zh-Hant": {
           "name": "十六個內建工具",
-          "summary": "六個家族共十六個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、日曆、提醒事項、位置、地點、行程時間與向你提問。",
+          "summary": "六個家族共十六個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、天氣、日曆、提醒事項、位置、地點、行程時間與向你提問。",
           "points": [
             "網頁搜尋 —— 優先 Exa，其次 Bing 與 DuckDuckGo",
             "讀取頁面 / 取得 URL",
@@ -920,7 +920,7 @@
         },
         "ja": {
           "name": "16 個の内蔵ツール",
-          "summary": "6 ファミリー・16 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
+          "summary": "6 ファミリー・16 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、天気、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
           "points": [
             "Web 検索 — Exa を優先し、Bing と DuckDuckGo をフォールバック",
             "Read Page / Fetch URL",
@@ -932,7 +932,7 @@
         },
         "ko": {
           "name": "16개 기본 도구",
-          "summary": "6개 계열 16개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
+          "summary": "6개 계열 16개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 날씨, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
           "points": [
             "웹 검색 — Exa 우선, Bing과 DuckDuckGo 대체",
             "페이지 읽기 / URL 가져오기",
@@ -944,7 +944,7 @@
         },
         "es": {
           "name": "Dieciséis herramientas integradas",
-          "summary": "Dieciséis herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
+          "summary": "Dieciséis herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, clima, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
           "points": [
             "Búsqueda web — Exa primero, Bing y DuckDuckGo detrás",
             "Leer página / obtener URL",
@@ -957,10 +957,11 @@
       },
       "core": true,
       "readme": {
-        "intro": "Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.",
+        "intro": "Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
         "points": [
           "**Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show",
           "**Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen",
+          "**Weather** reads current conditions and a short forecast from Open-Meteo with no key or account — temperature, feels-like, humidity and wind — and a reply can carry a weather card with an hourly strip and the next days",
           "**Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose",
           "**Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored",
           "**Location**, **Places** and **Travel Time** answer from the phone's own map data, so \"how long to the airport\" comes back as a duration and a distance",
@@ -1797,7 +1798,7 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Smart titles: named for the conversation, not the first question",
+      "readmeSection": "Smart titles: named when the conversation falls quiet — no interruption, low token cost",
       "translations": {
         "zh": {
           "name": "智能标题",

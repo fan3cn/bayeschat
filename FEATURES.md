@@ -150,7 +150,7 @@ The MCP screen recommends common servers, with a guided connect that shows where
 <a id="built-in-tools"></a>
 ### Sixteen built-in tools
 
-Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.
+Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
 
 - Web Search — Exa first, Bing and DuckDuckGo behind it
 - Read Page / Fetch URL

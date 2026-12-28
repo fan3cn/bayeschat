@@ -139,10 +139,11 @@ On iOS 26 long answers and tool runs keep going after you leave the app, with pr
 
 ## Built-in tools: sixteen that need no key and no server
 
-Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.
+Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
 
 - **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show
 - **Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen
+- **Weather** reads current conditions and a short forecast from Open-Meteo with no key or account — temperature, feels-like, humidity and wind — and a reply can carry a weather card with an hourly strip and the next days
 - **Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose
 - **Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored
 - **Location**, **Places** and **Travel Time** answer from the phone's own map data, so "how long to the airport" comes back as a duration and a distance
@@ -216,7 +217,7 @@ Share selected turns or a whole conversation as a long image, Markdown, HTML or 
 - **Long image** laid out at phone width and rendered at 3x
 - HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers
 
-## Smart titles: named for the conversation, not the first question
+## Smart titles: named when the conversation falls quiet — no interruption, low token cost
 
 Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.
 
