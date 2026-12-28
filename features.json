@@ -3018,10 +3018,10 @@
       "id": "privacy",
       "category": "data",
       "name": "Privacy by design",
-      "summary": "No account, no cloud, no analytics SDK; chats and memories live in local SwiftData, keys in Apple Keychain, and requests go only to your provider and MCP servers.",
+      "summary": "No account, no cloud, no analytics SDK; chats and memories live in local SwiftData and keys in Apple Keychain. Requests go only to the provider and MCP servers you configure; the built-in web search and weather tools additionally contact their own services (Exa, Bing or DuckDuckGo; Open-Meteo) when you invoke them.",
       "points": [
         "No account, sign-up or identity",
-        "Requests go only to configured provider endpoints and MCP servers",
+        "Requests go only to configured provider endpoints and MCP servers — built-in tools use their own services when you invoke them (web search: Exa, Bing or DuckDuckGo; weather: Open-Meteo)",
         "Privacy manifest declares no collected data and no tracking domains",
         "Export and back up your data without asking anyone"
       ],
@@ -3033,50 +3033,50 @@
       "translations": {
         "zh": {
           "name": "为隐私而设计",
-          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串，请求只发给你配置的服务商和 MCP 服务器。",
+          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串。请求只发给你配置的服务商和 MCP 服务器；使用内置的网络搜索和天气工具时，它们会另行联系各自的服务（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
           "points": [
             "无账号、无注册、无身份",
-            "请求只发往已配置的服务商端点和 MCP 服务器",
+            "请求只发往已配置的服务商端点和 MCP 服务器；内置工具在调用时会使用各自的服务（网络搜索：Exa、Bing 或 DuckDuckGo；天气：Open-Meteo）",
             "隐私清单声明不收集数据、无跟踪域名",
             "无需经过任何人即可导出和备份你的数据"
           ]
         },
         "zh-Hant": {
           "name": "隱私優先設計",
-          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈，請求只送往你的服務商與 MCP 伺服器。",
+          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈。請求只送往你設定的服務商與 MCP 伺服器；使用內建的網頁搜尋與天氣工具時，它們會另行聯絡各自的服務（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
           "points": [
             "沒有帳號、註冊或身分",
-            "請求只送往設定好的服務商端點與 MCP 伺服器",
+            "請求只送往設定好的服務商端點與 MCP 伺服器；內建工具在呼叫時會使用各自的服務（網頁搜尋：Exa、Bing 或 DuckDuckGo；天氣：Open-Meteo）",
             "隱私權限清單宣告不收集任何資料、沒有追蹤網域",
             "匯出與備份你的資料，無需詢問任何人"
           ]
         },
         "ja": {
           "name": "プライバシー・バイ・デザイン",
-          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存され、リクエストは設定したプロバイダーと MCP サーバーにだけ送られます。",
+          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存されます。リクエストは設定したプロバイダーと MCP サーバーにのみ送られます。内蔵のウェブ検索と天気ツールは、使用時にそれぞれ独自のサービス（Exa、Bing または DuckDuckGo；Open-Meteo）に接続します。",
           "points": [
             "アカウント、サインアップ、ID なし",
-            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信",
+            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信 — 内蔵ツールは使用時に独自のサービスを利用します（ウェブ検索：Exa、Bing または DuckDuckGo；天気：Open-Meteo）",
             "プライバシーマニフェストは収集データなし・追跡ドメインなしを宣言",
             "誰にも頼まずにデータをエクスポート、バックアップ"
           ]
         },
         "ko": {
           "name": "설계부터 개인정보 보호",
-          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다.",
+          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다. 내장 웹 검색과 날씨 도구는 사용할 때 각각의 서비스(Exa, Bing 또는 DuckDuckGo; Open-Meteo)에 별도로 연결합니다.",
           "points": [
             "계정, 가입, 신원 없음",
-            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송",
+            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송 — 내장 도구는 사용 시 각자의 서비스를 사용합니다(웹 검색: Exa, Bing 또는 DuckDuckGo; 날씨: Open-Meteo)",
             "개인정보 매니페스트에 수집 데이터 없음, 추적 도메인 없음 선언",
             "누구에게도 묻지 않고 데이터 내보내기와 백업"
           ]
         },
         "es": {
           "name": "Privacidad por diseño",
-          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local, las claves en el Llavero de Apple y las peticiones solo van a tu proveedor y a los servidores MCP.",
+          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local y las claves en el Llavero de Apple. Las peticiones solo van a tu proveedor y a los servidores MCP que configures; la búsqueda web y el clima integrados contactan además con sus propios servicios (Exa, Bing o DuckDuckGo; Open-Meteo) cuando los usas.",
           "points": [
             "Sin cuenta, registro ni identidad",
-            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP",
+            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP; las herramientas integradas usan sus propios servicios al invocarlas (búsqueda web: Exa, Bing o DuckDuckGo; clima: Open-Meteo)",
             "El manifiesto de privacidad declara datos no recogidos y dominios no rastreados",
             "Exporta y copia tus datos sin pedir permiso a nadie"
           ]
