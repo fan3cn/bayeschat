@@ -299,10 +299,10 @@ Each reply's footer carries Reply Statistics, copy, share and a more menu with r
 <a id="smart-titles"></a>
 ### Smart titles
 
-Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.
+Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.
 
-- Uses first message, a summary and the last few messages within a budget
-- Title model can be pinned independently of the chat's model
+- Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read
+- The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model
 - A name you type is never overwritten
 
 *Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#smart-titles)*

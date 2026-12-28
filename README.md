@@ -148,7 +148,7 @@ Sixteen tools in six families need no extra API key and no server: web search, p
 - **Location**, **Places** and **Travel Time** answer from the phone's own map data, so "how long to the airport" comes back as a duration and a distance
 - Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking
 
-> **Web Search, Weather and — only if you turn it on — Read Page are the tools that leave the device:** web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo, and a page this phone cannot read may be handed to Exa. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere.
+> **Most of these never leave the device.** Web Search asks Exa, Bing or DuckDuckGo, and Weather asks Open-Meteo. Read Page reads on the device; a page this phone cannot read may be handed to Exa, but that switch is **off until you turn it on**. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere.
 
 ### Asks before it writes
 
@@ -218,10 +218,10 @@ Share selected turns or a whole conversation as a long image, Markdown, HTML or 
 
 ## Smart titles: named for the conversation, not the first question
 
-Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.
+Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.
 
-- Uses first message, a summary and the last few messages within a budget
-- Title model can be pinned independently of the chat's model
+- Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read
+- The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model
 - A name you type is never overwritten
 
 ## Privacy: your data stays on your device

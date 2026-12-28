@@ -966,7 +966,7 @@
           "**Location**, **Places** and **Travel Time** answer from the phone's own map data, so \"how long to the airport\" comes back as a duration and a distance",
           "Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking"
         ],
-        "note": "> **Web Search, Weather and — only if you turn it on — Read Page are the tools that leave the device:** web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo, and a page this phone cannot read may be handed to Exa. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere."
+        "note": "> **Most of these never leave the device.** Web Search asks Exa, Bing or DuckDuckGo, and Weather asks Open-Meteo. Read Page reads on the device; a page this phone cannot read may be handed to Exa, but that switch is **off until you turn it on**. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere."
       }
     },
     {
@@ -1787,10 +1787,10 @@
       "id": "smart-titles",
       "category": "chat",
       "name": "Smart titles",
-      "summary": "Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.",
+      "summary": "Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.",
       "points": [
-        "Uses first message, a summary and the last few messages within a budget",
-        "Title model can be pinned independently of the chat's model",
+        "Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read",
+        "The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model",
         "A name you type is never overwritten"
       ],
       "tier": "free",
@@ -1801,56 +1801,56 @@
       "translations": {
         "zh": {
           "name": "智能标题",
-          "summary": "对话安静下来后，用你选择的模型根据整个话题命名；长按可以自己命名。",
+          "summary": "对话安静下来后才命名——根据整个话题，而不是第一句；命名不打扰对话，预算内的输入和可固定的标题模型让 token 开销很低；长按可以自己命名。",
           "points": [
-            "在预算内使用首条消息、摘要和最近几条消息",
-            "标题模型可以独立于对话模型固定",
+            "在预算内使用首条消息、摘要和最近几条消息——起标题只花全文重读的一小部分",
+            "标题模型可以独立固定——指向一个便宜的模型，它不碰对话自己的模型",
             "你输入的名字永远不会被覆盖"
           ]
         },
         "zh-Hant": {
           "name": "智慧標題",
-          "summary": "對話安靜下來後，會依整個主題由你選擇的模型命名；長按可自行命名。",
+          "summary": "對話安靜下來後才命名——依整個主題，而非第一則訊息；命名不打擾對話，預算內的輸入與可固定的標題模型讓 token 開銷很低；長按可自行命名。",
           "points": [
-            "在預算內使用第一則訊息、摘要與最近幾則訊息",
-            "標題模型可獨立於對話的模型固定設定",
+            "在預算內使用第一則訊息、摘要與最近幾則訊息——下標題只花全文重讀的一小部分",
+            "標題模型可獨立固定——指向便宜的模型，它不碰對話自己的模型",
             "你輸入的名稱不會被覆蓋"
           ]
         },
         "ja": {
           "name": "スマートタイトル",
-          "summary": "会話が落ち着くと、選んだモデルで会話全体の話題からタイトルを付けます。長押しで自分で名前を付けられます。",
+          "summary": "会話が落ち着いてからタイトルを付けます — 最初の質問ではなく会話全体に基づいて。命名は会話を中断せず、予算内の入力と固定可能なタイトル用モデルでトークン消費も抑えます。長押しで自分で名前を付けられます。",
           "points": [
-            "最初のメッセージ、要約、直近数件のメッセージを予算内で使用",
-            "タイトル用モデルはチャットのモデルと別に固定可能",
+            "最初のメッセージ、要約、直近数件を予算内で使用 — タイトル化は全文読み直しの一部のコスト",
+            "タイトル用モデルは別に固定可能 — 安いモデルを向けられますが、チャットのモデルには触れません",
             "入力した名前は上書きされない"
           ]
         },
         "ko": {
           "name": "스마트 제목",
-          "summary": "대화가 잠잠해지면 선택한 모델로 전체 주제를 바탕으로 제목을 붙입니다. 길게 눌러 직접 이름을 붙일 수 있습니다.",
+          "summary": "대화가 잠잠해지면 제목을 붙입니다 — 첫 질문이 아니라 전체 주제에서. 이름 붙이기는 대화를 방해하지 않으며, 예산 안의 입력과 고정 가능한 제목 모델로 토큰 소비도 낮춥니다. 길게 눌러 직접 이름을 붙일 수 있습니다.",
           "points": [
-            "예산 안에서 첫 메시지, 요약, 마지막 몇 메시지 사용",
-            "제목 모델을 대화 모델과 별도로 고정 가능",
+            "예산 안에서 첫 메시지, 요약, 마지막 몇 메시지 사용 — 제목 달기는 전문 재독의 일부 비용",
+            "제목 모델을 별도로 고정 가능 — 싼 모델을 향해도 대화 모델은 건드리지 않습니다",
             "직접 입력한 이름은 덮어쓰지 않음"
           ]
         },
         "es": {
           "name": "Títulos inteligentes",
-          "summary": "Las conversaciones se nombran cuando se calman, a partir de todo el tema, con un modelo que elijas; mantén pulsado para nombrarla tú.",
+          "summary": "Las conversaciones se nombran cuando se calman — a partir de todo el tema, no de la primera pregunta. Nombrar nunca interrumpe el chat, y la entrada presupuestada más un modelo de títulos fijable mantienen el coste de tokens bajo; mantén pulsado para nombrarla tú.",
           "points": [
-            "Usa el primer mensaje, un resumen y los últimos mensajes dentro de un presupuesto",
-            "El modelo de títulos puede fijarse aparte del modelo del chat",
+            "Usa el primer mensaje, un resumen y los últimos mensajes dentro de un presupuesto — titular cuesta una fracción de releer todo",
+            "El modelo de títulos puede fijarse aparte — apunta uno barato y nunca toca el modelo del chat",
             "Un nombre que escribas nunca se sobrescribe"
           ]
         }
       },
       "core": true,
       "readme": {
-        "intro": "Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.",
+        "intro": "Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.",
         "points": [
-          "Uses first message, a summary and the last few messages within a budget",
-          "Title model can be pinned independently of the chat's model",
+          "Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read",
+          "The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model",
           "A name you type is never overwritten"
         ]
       }
