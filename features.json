@@ -3566,10 +3566,10 @@
       "id": "free-plan",
       "category": "plans",
       "name": "Free plan",
-      "summary": "Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and prompt templates; 30 starter messages then 50 per month, 1 provider.",
+      "summary": "Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and your own system prompt; 30 starter messages then 50 per month and up to 10 per day, 1 provider.",
       "points": [
         "BYOK with one provider",
-        "30 starter messages, then 50 per month",
+        "30 starter messages, then 50 per month and up to 10 per day",
         "On-device chats and Keychain",
         "Streaming Markdown/LaTeX, themes and basic parameters",
         "Restore a backup and export a single chat"
@@ -3582,10 +3582,10 @@
       "translations": {
         "zh": {
           "name": "免费版",
-          "summary": "免费下载：BYOK、设备本地存储、流式 Markdown/LaTeX、主题、基础参数和提示词模板；30 条起始消息，之后每月 50 条，1 个服务商。",
+          "summary": "免费下载：BYOK、设备本地存储、流式 Markdown/LaTeX、主题、基础参数和你自己的系统提示词；30 条起始消息，之后每月 50 条、每天最多 10 条，1 个服务商。",
           "points": [
             "BYOK，1 个服务商",
-            "30 条起始消息，之后每月 50 条",
+            "30 条起始消息，之后每月 50 条、每天最多 10 条",
             "对话存本地，密钥进钥匙串",
             "流式 Markdown/LaTeX、主题与基础参数",
             "恢复备份，单条对话导出"
@@ -3593,10 +3593,10 @@
         },
         "zh-Hant": {
           "name": "免費方案",
-          "summary": "免費下載：BYOK、裝置上儲存、串流 Markdown/LaTeX、主題、基本參數與提示詞模板；30 則起始訊息，之後每月 50 則，1 個服務商。",
+          "summary": "免費下載：BYOK、裝置上儲存、串流 Markdown/LaTeX、主題、基本參數與你自己的系統提示詞；30 則起始訊息，之後每月 50 則、每天最多 10 則，1 個服務商。",
           "points": [
             "BYOK，1 個服務商",
-            "30 則起始訊息，之後每月 50 則",
+            "30 則起始訊息，之後每月 50 則、每天最多 10 則",
             "裝置上的對話與鑰匙圈",
             "串流 Markdown/LaTeX、主題與基本參數",
             "還原備份與匯出單一對話"
@@ -3604,10 +3604,10 @@
         },
         "ja": {
           "name": "無料プラン",
-          "summary": "無料ダウンロード：BYOK、端末内保存、ストリーミング Markdown/LaTeX、テーマ、基本パラメータ、プロンプトテンプレート。お試し 30 メッセージのあと月 50 メッセージ、プロバイダー 1 つ。",
+          "summary": "無料ダウンロード：BYOK、端末内保存、ストリーミング Markdown/LaTeX、テーマ、基本パラメータ、あなたのシステムプロンプト。お試し 30 メッセージのあと月 50 メッセージ・1 日最大 10 メッセージ、プロバイダー 1 つ。",
           "points": [
             "BYOK、プロバイダー 1 つ",
-            "お試し 30 メッセージ、その後は月 50 メッセージ",
+            "お試し 30 メッセージ、その後は月 50 メッセージ・1 日最大 10 メッセージ",
             "端末内のチャットとキーチェーン",
             "ストリーミング Markdown/LaTeX、テーマ、基本パラメータ",
             "バックアップの復元と 1 会話のエクスポート"
@@ -3615,10 +3615,10 @@
         },
         "ko": {
           "name": "무료 플랜",
-          "summary": "무료 다운로드: BYOK, 기기 내 저장, 스트리밍 Markdown/LaTeX, 테마, 기본 매개변수, 프롬프트 템플릿. 시작 메시지 30개 후 월 50개, 공급자 1개.",
+          "summary": "무료 다운로드: BYOK, 기기 내 저장, 스트리밍 Markdown/LaTeX, 테마, 기본 매개변수, 직접 입력한 시스템 프롬프트. 시작 메시지 30개 후 월 50개·일 최대 10개, 공급자 1개.",
           "points": [
             "공급자 1개로 BYOK",
-            "시작 메시지 30개, 이후 월 50개",
+            "시작 메시지 30개, 이후 월 50개·일 최대 10개",
             "기기 내 대화와 키체인",
             "스트리밍 Markdown/LaTeX, 테마, 기본 매개변수",
             "백업 복원과 단일 대화 내보내기"
@@ -3626,10 +3626,10 @@
         },
         "es": {
           "name": "Plan gratuito",
-          "summary": "Gratis de descargar: BYOK, almacenamiento en el dispositivo, streaming Markdown/LaTeX, temas, parámetros básicos y plantillas de prompt; 30 mensajes de inicio y luego 50 al mes, 1 proveedor.",
+          "summary": "Gratis de descargar: BYOK, almacenamiento en el dispositivo, streaming Markdown/LaTeX, temas, parámetros básicos y tu propio prompt de sistema; 30 mensajes de inicio y luego 50 al mes y hasta 10 al día, 1 proveedor.",
           "points": [
             "BYOK con un proveedor",
-            "30 mensajes de inicio y luego 50 al mes",
+            "30 mensajes de inicio y luego 50 al mes y hasta 10 al día",
             "Chats en el dispositivo y Llavero",
             "Streaming Markdown/LaTeX, temas y parámetros básicos",
             "Restaurar una copia y exportar un solo chat"
@@ -3641,7 +3641,7 @@
       "id": "pro-plan",
       "category": "plans",
       "name": "Pro — one-time $14.99 purchase",
-      "summary": "A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.",
+      "summary": "A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, prompt templates, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.",
       "points": [
         "One-time purchase, no subscription",
         "Lifetime access",
@@ -3655,7 +3655,7 @@
       "translations": {
         "zh": {
           "name": "Pro —— 一次性 $14.99 购买",
-          "summary": "一次 $14.99 的 App 内购买，解锁无限消息与服务商、聊天预设、内置工具、MCP、记忆、Compact、Key Sync、iCloud 备份、高级参数和批量导出。",
+          "summary": "一次 $14.99 的 App 内购买，解锁无限消息与服务商、聊天预设、提示词模板、内置工具、MCP、记忆、Compact、Key Sync、iCloud 备份、高级参数和批量导出。",
           "points": [
             "一次性购买，无订阅",
             "终身使用",
@@ -3664,7 +3664,7 @@
         },
         "zh-Hant": {
           "name": "Pro —— 一次性 $14.99 購買",
-          "summary": "一次 $14.99 的 App 內購買即可解鎖無限訊息與服務商、聊天預設、內建工具、MCP、記憶、Compact、Key Sync、iCloud 備份、進階參數與批次匯出。",
+          "summary": "一次 $14.99 的 App 內購買即可解鎖無限訊息與服務商、聊天預設、提示詞範本、內建工具、MCP、記憶、Compact、Key Sync、iCloud 備份、進階參數與批次匯出。",
           "points": [
             "一次性購買，無訂閱",
             "終身使用",
@@ -3673,7 +3673,7 @@
         },
         "ja": {
           "name": "Pro — $14.99 の買い切り",
-          "summary": "$14.99 のアプリ内課金 1 回で、無制限のメッセージとプロバイダー、チャットプリセット、内蔵ツール、MCP、メモリ、Compact、Key Sync、iCloud バックアップ、詳細パラメータ、一括エクスポートが解放されます。",
+          "summary": "$14.99 のアプリ内課金 1 回で、無制限のメッセージとプロバイダー、チャットプリセット、プロンプトテンプレート、内蔵ツール、MCP、メモリ、Compact、Key Sync、iCloud バックアップ、詳細パラメータ、一括エクスポートが解放されます。",
           "points": [
             "買い切り、サブスクなし",
             "永久に利用可能",
@@ -3682,7 +3682,7 @@
         },
         "ko": {
           "name": "Pro — $14.99 일회성 구매",
-          "summary": "$14.99 앱 내 구매 한 번으로 무제한 메시지와 공급자, 채팅 프리셋, 기본 도구, MCP, 메모리, Compact, Key Sync, iCloud 백업, 고급 매개변수, 일괄 내보내기가 열립니다.",
+          "summary": "$14.99 앱 내 구매 한 번으로 무제한 메시지와 공급자, 채팅 프리셋, 프롬프트 템플릿, 기본 도구, MCP, 메모리, Compact, Key Sync, iCloud 백업, 고급 매개변수, 일괄 내보내기가 열립니다.",
           "points": [
             "일회성 구매, 구독 없음",
             "평생 이용",
@@ -3691,7 +3691,7 @@
         },
         "es": {
           "name": "Pro — compra única de 14,99 $",
-          "summary": "Una sola compra integrada de 14,99 $ desbloquea mensajes y proveedores ilimitados, Chat Presets, herramientas integradas, MCP, memoria, Compact, Key Sync, copia en iCloud, parámetros avanzados y exportación en bloque.",
+          "summary": "Una sola compra integrada de 14,99 $ desbloquea mensajes y proveedores ilimitados, Chat Presets, plantillas de prompt, herramientas integradas, MCP, memoria, Compact, Key Sync, copia en iCloud, parámetros avanzados y exportación en bloque.",
           "points": [
             "Compra única, sin suscripción",
             "Acceso de por vida",

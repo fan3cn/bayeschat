@@ -604,10 +604,10 @@ Export many conversations at once as a shareable archive, including one long PNG
 <a id="free-plan"></a>
 ### Free plan
 
-Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and prompt templates; 30 starter messages then 50 per month, 1 provider.
+Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, basic parameters and your own system prompt; 30 starter messages then 50 per month and up to 10 per day, 1 provider.
 
 - BYOK with one provider
-- 30 starter messages, then 50 per month
+- 30 starter messages, then 50 per month and up to 10 per day
 - On-device chats and Keychain
 - Streaming Markdown/LaTeX, themes and basic parameters
 - Restore a backup and export a single chat
@@ -617,7 +617,7 @@ Free to download: BYOK, on-device storage, streaming Markdown/LaTeX, themes, bas
 <a id="pro-plan"></a>
 ### Pro — one-time $14.99 purchase
 
-A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.
+A single $14.99 in-app purchase unlocks unlimited messages and providers, Chat Presets, prompt templates, built-in tools, MCP, Memory, Compact, Key Sync, iCloud backup, advanced parameters and bulk export.
 
 - One-time purchase, no subscription
 - Lifetime access
