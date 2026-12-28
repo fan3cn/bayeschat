@@ -69,32 +69,49 @@ if (!existsSync(readmePath)) {
   for (const needle of ['FEATURES.md', 'WHATS_NEW.md']) {
     if (!readme.includes(needle)) fail(`README.md does not link to ${needle}`);
   }
-  const CORE = {
-    byok: '## BYOK: any provider, local or cloud',
-    mcp: '## MCP: Plug in your AI into the real world',
-    'chat-presets': '## Chat Presets: saved configuration, one tap to switch',
-    memory: '## Memory: AI remembers you across chats',
-    'background-tasks': '## Background tasks: leave the app, nothing stops',
-    'built-in-tools': '## Built-in tools: sixteen that need no key and no server',
-    citations: '## Citations: an answer that names the page it used',
-    compact: '## Compact: fold a long conversation without losing it',
-    'smart-titles': '## Smart titles: named for the conversation, not the first question',
-    privacy: '## Privacy: your data stays on your device',
-  };
+  // The core layout is derived from features.json, not hardcoded here:
+  // `coreOrder` lists the core items in README order and `coreGroups` bundles
+  // several features under one section (e.g. model-settings = reasoning +
+  // context-window). Every core feature's summary must appear verbatim — the
+  // README intro IS the summary — and every section heading must exist.
   const byId = new Map((data.features || []).map((f) => [f.id, f]));
-  for (const [id, heading] of Object.entries(CORE)) {
-    const feature = byId.get(id);
-    if (!feature) {
-      fail(`features.json is missing README core feature ${id}`);
+  const coreOrder = data.coreOrder || [];
+  if (!coreOrder.length) fail('features.json has no coreOrder');
+  const groups = data.coreGroups || {};
+  const sectionCount = new Map();
+  for (const id of coreOrder) {
+    const group = groups[id];
+    const members = group ? group.members : [id];
+    const first = byId.get(members[0]);
+    if (!first) {
+      fail(`coreOrder lists unknown feature "${members[0]}"`);
       continue;
     }
-    if (!readme.includes(heading)) fail(`README.md is missing core heading: ${heading}`);
-    if (!readme.includes(feature.summary)) fail(`README.md core section ${id} does not match features.json summary`);
-  }
-  for (const id of ['icloud-key-sync', 'icloud-backup']) {
-    const feature = byId.get(id);
-    if (feature && !readme.includes(feature.summary)) {
-      fail(`README.md iCloud section does not match features.json summary for ${id}`);
+    const sectionTitle = first.readmeSection;
+    const seen = sectionCount.get(sectionTitle) || 0;
+    sectionCount.set(sectionTitle, seen + 1);
+    if (seen === 0 && !readme.includes(`## ${sectionTitle}`)) {
+      fail(`README.md is missing core heading: ## ${sectionTitle}`);
+    }
+    if (group) {
+      if (group.readme && !readme.includes(group.readme.intro)) {
+        fail(`README.md core group "${id}" does not match its readme intro`);
+      }
+      continue;
+    }
+    for (const mid of members) {
+      const f = byId.get(mid);
+      if (!f) {
+        fail(`features.json is missing README core feature ${mid}`);
+        continue;
+      }
+      if (!readme.includes(f.summary)) {
+        fail(`README.md core section ${mid} does not match features.json summary`);
+      }
+      // A later item sharing the section renders as a ### sub-block.
+      if (seen > 0 && !readme.includes(`### ${f.name}`)) {
+        fail(`README.md is missing sub-heading: ### ${f.name}`);
+      }
     }
   }
   if (readme.includes('CHANGELOG.md')) fail('README.md still mentions CHANGELOG.md (it lives only in the app repo)');

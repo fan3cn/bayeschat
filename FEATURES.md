@@ -273,7 +273,7 @@ Each model carries its own context window as a number, with six presets and auto
 - Six one-tap presets: 8K, 32K, 128K, 200K, 262,144, 1M
 - A value you typed is never overwritten by a refresh
 
-*Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#context-window) · [see it in action](https://bayeschat.xyz/#params)*
+*Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#context-window) · [see it in action](https://bayeschat.xyz/#params)*
 
 <a id="session-statistics"></a>
 ### Session Statistics
@@ -529,7 +529,7 @@ Share selected turns or a whole conversation as a long image, Markdown, HTML or 
 - Long image laid out at phone width and rendered at 3x
 - HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers
 
-*Free & Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#export-share)*
+*Free · since 2.0.1 · [details](https://bayeschat.xyz/features.html#export-share)*
 
 <a id="backup-restore"></a>
 ### Backup and restore
@@ -554,23 +554,24 @@ Provider keys and MCP tokens sync through iCloud Keychain to other devices on th
 *Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#icloud-key-sync)*
 
 <a id="icloud-backup"></a>
-### Automatic iCloud Drive backup
+### Automatic iCloud Drive backup and restore
 
 Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.
 
 - One encrypted file per device in your own iCloud Drive
 - Verifies every item and checksum before trusting a backup
-- Restore merged or replace everything
+- Restore merged or replace everything; the restore screen shows when the backup was taken, on which device and what it holds
+- Restoring is not gated: a backup from a trial or a lapsed plan is still restorable
 
 *Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#icloud-backup)*
 
 <a id="privacy"></a>
 ### Privacy by design
 
-No account, no cloud, no analytics SDK; chats and memories live in local SwiftData, keys in Apple Keychain, and requests go only to your provider and MCP servers.
+No account, no cloud, no analytics SDK; chats and memories live in local SwiftData and keys in Apple Keychain. Requests go only to the provider and MCP servers you configure; the built-in web search and weather tools additionally contact their own services (Exa, Bing or DuckDuckGo; Open-Meteo) when you invoke them.
 
 - No account, sign-up or identity
-- Requests go only to configured provider endpoints and MCP servers
+- Requests go only to configured provider endpoints and MCP servers — built-in tools use their own services when you invoke them (web search: Exa, Bing or DuckDuckGo; weather: Open-Meteo)
 - Privacy manifest declares no collected data and no tracking domains
 - Export and back up your data without asking anyone
 

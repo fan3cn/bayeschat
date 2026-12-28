@@ -84,25 +84,158 @@ and the submission steps (BayesChat 1.1.7 or later).
 
 ---
 
+<!-- core-features:start — generated from features.json by scripts/build-readme-core.mjs; do not edit by hand -->
 ## BYOK: any provider, local or cloud
 
 Connect OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, local or any OpenAI-compatible model with your own API key; keys stay in Apple Keychain and pay the provider directly.
 
-- **OpenAI** (Chat Completions and the Responses API), **Anthropic** (Messages),
-  **Google Gemini**, **OpenRouter**, plus any **OpenAI-compatible** endpoint
+- **OpenAI** (Chat Completions and the Responses API), **Anthropic** (Messages), **Google Gemini**, **OpenRouter**, plus any **OpenAI-compatible** endpoint
 - **Custom base URLs**, with the protocol detected from the URL you paste
-- **Local runtimes** — Ollama, LM Studio, llama.cpp server — including Ollama's
-  own `keep_alive` handling so your model stays warm between turns
-- **Per-provider custom headers**, with `{session_id}` and `{model_id}` placeholders.
-  This is what makes multi-protocol gateways usable: point a provider at OpenCode Go
-  (`https://opencode.ai/zen/go/v1`) or OpenCode Zen (`https://opencode.ai/zen/v1`), add
-  `x-opencode-session: {session_id}` once, and every conversation gets its own stable
-  session id. Each model on that gateway is then routed to the protocol it actually
-  speaks — Chat Completions, Anthropic Messages or OpenAI Responses — instead of one
-  wire format being forced on the whole endpoint.
-- **Live model lists** — the picker shows what your key can actually call, not a
-  hardcoded table
+- **Local runtimes** — Ollama, LM Studio, llama.cpp server — including Ollama's own `keep_alive` handling so your model stays warm between turns
+- **Per-provider custom headers**, with `{session_id}` and `{model_id}` placeholders. This is what makes multi-protocol gateways usable: point a provider at OpenCode Go (`https://opencode.ai/zen/go/v1`) or OpenCode Zen (`https://opencode.ai/zen/v1`), add `x-opencode-session: {session_id}` once, and every conversation gets its own stable session id. Each model on that gateway is then routed to the protocol it actually speaks — Chat Completions, Anthropic Messages or OpenAI Responses — instead of one wire format being forced on the whole endpoint.
+- **Live model lists** — the picker shows what your key can actually call, not a hardcoded table
 - Keys live in the **Keychain**, never in plain files
+
+## MCP: Plug in your AI into the real world
+
+Connect remote MCP servers over Streamable HTTP, with bearer tokens or custom headers, per-tool toggles and per-chat enablement.
+
+- Add a server, choose **bearer token** or **custom headers**, then **Validate & Fetch Tools** — you see the connection succeed and the tool list arrive
+- **Toggle tools individually**, so a server can expose twenty and the model only gets the three you want
+- Every call renders **inline** with its arguments, latency, token delta and result — expandable, copyable, cancellable
+- **Concurrent calls** within a round instead of a queue, **retry in place** when one fails, and a **Continue** prompt when a model stops after calling tools without writing its final answer
+- Long tool output is truncated intelligently instead of blowing out the context
+
+> iOS cannot spawn child processes, so **stdio servers don't apply**. Remote HTTP servers do — and that's the whole design.
+
+## Chat Presets: saved configuration, one tap to switch
+
+Save model, prompt, parameters, tools and memory as one reusable Chat Preset, with starter questions, and switch with one tap.
+
+- **Save the prompt, model, parameters, memory and tools as one reusable preset, then switch presets in a single tap** — Translator to Research changes everything above at once, not just the words of the prompt.
+- Prompt variables such as `{{model_id}}` are resolved at send time; local time rides each user turn instead of baking a moving clock into the system prompt.
+- A preset can inherit your global parameters or override them individually.
+- Each preset has its own icon and description; one can be marked as the default.
+- The composer only shows the parameters that differ from the defaults, so a tuned preset looks different at a glance.
+
+## Memory: AI remembers you across chats
+
+The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.
+
+- Learned from your conversations, then **merged under explicit capacity and protection rules** instead of blindly appended
+- Every entry is **visible, editable and deletable** — you can fix what it got wrong, or delete a single fact without wiping everything
+- Shown as a **pill in the composer** so you always know whether memory is active for this conversation
+- Settles **inside the same run as the answer**, so a finished reply means the memory is finished too
+
+## Background tasks: leave the app, nothing stops
+
+On iOS 26 long answers and tool runs keep going after you leave the app, with progress on the Lock Screen and in the Dynamic Island.
+
+- Built on iOS 26's continued-processing API, so the network stays alive instead of being suspended
+- **Live Activity** shows what's running and how far along it is
+- **Opt-in notification** when it finishes; tapping it opens the conversation that finished
+- Conversation title and memory updates are finished **inside the same background run**, so nothing is half-written when you come back
+- On older iOS versions the app falls back to the normal background grace period
+
+## Built-in tools: sixteen that need no key and no server
+
+Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.
+
+- **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show
+- **Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen
+- **Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose
+- **Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored
+- **Location**, **Places** and **Travel Time** answer from the phone's own map data, so "how long to the airport" comes back as a duration and a distance
+- Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking
+
+> **Web Search, Weather and — only if you turn it on — Read Page are the tools that leave the device:** web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo, and a page this phone cannot read may be handed to Exa. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere.
+
+### Asks before it writes
+
+Any tool that changes a calendar event or reminder stops on a confirmation card; nothing is written until you press Proceed.
+
+- Confirmation card shows the old value struck through and the new value beside it
+- Ask frequency is a setting under Settings · Tools
+- Ambiguous requests stop on an ask-you form instead of guessing
+
+## Citations: an answer that names the page it used
+
+Every sentence grounded in a web page carries a numbered citation, and the Sources row lists every page the answer read.
+
+- A small number sits after each sentence that rests on a page, and the row under the answer lists every page it read — the site's initial, its title and a line of what it said
+- **Tapping a number opens that page**, and tapping the row lists them all in the same order the answer cites them, so a number in a sentence and a number in the list are the same page
+- It works for **any tool that returns pages**, not only one declared to be a search engine: Exa, Tavily, Brave, AnySearch and a server you added later all report their pages the same way
+- **An address the model wrote from memory is never marked** — a sentence can be left without a number, but never given one that points somewhere the answer never read
+- One switch under Settings › Chat turns the marks on or off, and storage is the same either way: the sources are recorded whether or not they are drawn
+
+## Compact: fold a long conversation without losing it
+
+Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.
+
+- **Compact in the + menu** folds the conversation into one summary and leaves a rule where it happened, stating what the fold was worth — 123K into 22K, say
+- The summary is sent as **its own block in front of your prompt**, and everything after the cut goes as it was written
+- It **runs only when you ask**, never automatically, and never mid-reply
+- Long-running threads keep their opening, their decisions and the shape of the work, instead of the model forgetting the middle of a months-long chat
+
+## Customizable model settings: reasoning levels and a context window per model
+
+Tune how each chat thinks and how much of the conversation it keeps — per model, and visible before anything is sent.
+
+- **Reasoning levels come from the model's real capabilities**, with smart detection; the panel offers only the levels it really takes
+- Thinking tags and reasoning fields fold into their own block, and the panel **shows the final request before sending**
+- **Context window per model**: six one-tap presets (8K to 1M), with automatic lookup from the provider, models.dev or 128K; a value you typed is never overwritten by a refresh
+
+## iCloud sync and backup: your keys and your chats, on your devices
+
+Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on.
+
+- **Key Sync** carries the provider keys and MCP tokens you typed to your other devices signed in with the same Apple ID, through iCloud Keychain.
+- Turning it off **takes the shared copy back out** of iCloud instead of leaving it there
+
+### Automatic iCloud Drive backup and restore
+
+Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.
+
+- A backup is **one encrypted file in your own iCloud Drive**, one per device, holding the chats, their photos at full resolution and the settings
+- It is locked to your iCloud Keychain by default, so it opens on your own devices **without a password**; a manual export can be protected by a password instead, so it opens anywhere
+- The file is **checked item by item before it is trusted**, and the restore screen says when it was taken, on which device and what it holds, before anything is replaced — merged or replacing everything, your choice
+- Restoring is **not** gated: a backup written during a trial, or after a plan lapsed, is still restorable, because the file is your data
+
+## Import chats from other apps
+
+Bring conversations in from Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind or a Custom JSON file, processed on device only.
+
+- Imported chats keep text, reasoning, model notes, timestamps, pictures and documents where the export contains them
+- A documented Custom JSON format covers other sources
+
+## Export and share conversations
+
+Share selected turns or a whole conversation as a long image, Markdown, HTML or PDF.
+
+- Turn picker chooses exactly which replies to share
+- **Long image** laid out at phone width and rendered at 3x
+- HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers
+
+## Smart titles: named for the conversation, not the first question
+
+Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.
+
+- Uses first message, a summary and the last few messages within a budget
+- Title model can be pinned independently of the chat's model
+- A name you type is never overwritten
+
+## Privacy: your data stays on your device
+
+No account, no cloud, no analytics SDK; chats and memories live in local SwiftData and keys in Apple Keychain. Requests go only to the provider and MCP servers you configure; the built-in web search and weather tools additionally contact their own services (Exa, Bing or DuckDuckGo; Open-Meteo) when you invoke them.
+
+- **No account, no sign-up, no identity** — nothing to log in to
+- Requests go to the provider endpoint you configured and the MCP servers you added — plus the services a built-in tool uses when you invoke it: web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo
+- Conversations, presets and memory are stored **locally on the device**
+- API keys and MCP credentials in the **Keychain**
+- **No tracking, no analytics SDK, no third-party telemetry** — the app's privacy manifest declares no collected data types and no tracking domains
+- Export and back up your data and take it with you, without asking anyone
+
+<!-- core-features:end -->
 
 ## Add your provider
 
@@ -118,156 +251,6 @@ already have the app — no App Store release.
   list and never download it, so a newly added provider will not appear there.
 
 [Open a pull request →](https://github.com/fan3cn/bayeschat/compare)
-
-## MCP: Plug in your AI into the real world
-
-Connect remote MCP servers over Streamable HTTP, with bearer tokens or custom headers, per-tool toggles and per-chat enablement.
-
-- Add a server, choose **bearer token** or **custom headers**, then **Validate &
-  Fetch Tools** — you see the connection succeed and the tool list arrive
-- **Toggle tools individually**, so a server can expose twenty and the model only
-  gets the three you want
-- Every call renders **inline** with its arguments, latency, token delta and
-  result — expandable, copyable, cancellable
-- **Concurrent calls** within a round instead of a queue, **retry in place** when
-  one fails, and a **Continue** prompt when a model stops after calling tools
-  without writing its final answer
-- Long tool output is truncated intelligently instead of blowing out the context
-
-> iOS cannot spawn child processes, so **stdio servers don't apply**. Remote HTTP
-> servers do — and that's the whole design.
-
-## Chat Presets: saved configuration, one tap to switch
-
-Save model, prompt, parameters, tools and memory as one reusable Chat Preset, with starter questions, and switch with one tap.
-
-- **Save the prompt, model, parameters, memory and tools as one reusable preset, then
-  switch presets in a single tap** — Translator to Research changes everything above
-  at once, not just the words of the prompt.
-- Prompt variables such as `{{model_id}}` are resolved at send time; local time rides each
-  user turn instead of baking a moving clock into the system prompt.
-- A preset can inherit your global parameters or override them individually.
-- Each preset has its own icon and description; one can be marked as the default.
-- The composer only shows the parameters that differ from the defaults, so a tuned
-  preset looks different at a glance.
-
-## Memory: AI remembers you across chats
-
-The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.
-
-- Learned from your conversations, then **merged under explicit capacity and
-  protection rules** instead of blindly appended
-- Every entry is **visible, editable and deletable** — you can fix what it got
-  wrong, or delete a single fact without wiping everything
-- Shown as a **pill in the composer** so you always know whether memory is active
-  for this conversation
-- Settles **inside the same run as the answer**, so a finished reply means the
-  memory is finished too
-
-## Background tasks: leave the app, nothing stops
-
-On iOS 26 long answers and tool runs keep going after you leave the app, with progress on the Lock Screen and in the Dynamic Island.
-
-- Built on iOS 26's continued-processing API, so the network stays alive instead
-  of being suspended
-- **Live Activity** shows what's running and how far along it is
-- **Opt-in notification** when it finishes; tapping it opens the conversation
-  that finished
-- Conversation title and memory updates are finished **inside the same background
-  run**, so nothing is half-written when you come back
-- On older iOS versions the app falls back to the normal background grace period
-
-## Built-in tools: sixteen that need no key and no server
-
-Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.
-
-- **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's
-  endpoint needs no key and answers with whole passages from the page, not the one
-  snippet a result list chose to show
-- **Read Page** opens the pages a search named or you linked, reads the text a
-  person would see, and reads PDFs on the device. A long page is read in windows,
-  so the answer is not stuck to its first screen
-- **Ask You** lets the model stop mid-answer and put up to four questions on a
-  card — options to pick or a field to type in — then carry on in the same turn
-  with what you chose
-- **Calendar** and **Reminders** read this iPhone's own events, lists and what is
-  due, and can write: a card shows the event or task, its hours, its list and its
-  account before anything is stored
-- **Location**, **Places** and **Travel Time** answer from the phone's own map
-  data, so "how long to the airport" comes back as a duration and a distance
-- Settings carries one policy for the writes: ask every time, only before a
-  deletion, or bypass and write without asking
-
-> **Web Search and Read Page are the only two that leave the device.** Calendar,
-> Reminders, Location, Places, Travel Time and Ask You read this iPhone and send
-> nothing anywhere. A page this phone cannot read may be handed to Exa, but that
-> switch is **off until you turn it on**.
-
-## Citations: an answer that names the page it used
-
-Every sentence grounded in a web page carries a numbered citation, and the Sources row lists every page the answer read.
-
-- A small number sits after each sentence that rests on a page, and the row under
-  the answer lists every page it read — the site's initial, its title and a line
-  of what it said
-- **Tapping a number opens that page**, and tapping the row lists them all in the
-  same order the answer cites them, so a number in a sentence and a number in the
-  list are the same page
-- It works for **any tool that returns pages**, not only one declared to be a
-  search engine: Exa, Tavily, Brave, AnySearch and a server you added later all
-  report their pages the same way
-- **An address the model wrote from memory is never marked** — a sentence can be
-  left without a number, but never given one that points somewhere the answer
-  never read
-- One switch under Settings › Chat turns the marks on or off, and storage is the
-  same either way: the sources are recorded whether or not they are drawn
-
-## Compact: fold a long conversation without losing it
-
-Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.
-
-- **Compact in the + menu** folds the conversation into one summary and leaves a
-  rule where it happened, stating what the fold was worth — 123K into 22K, say
-- The summary is sent as **its own block in front of your prompt**, and everything
-  after the cut goes as it was written
-- It **runs only when you ask**, never automatically, and never mid-reply
-- Long-running threads keep their opening, their decisions and the shape of the
-  work, instead of the model forgetting the middle of a months-long chat
-
-## iCloud sync and backup: your keys and your chats, on your devices
-
-Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on. Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.
-
-- **Key Sync** carries the provider keys and MCP tokens you typed to your other
-  devices signed in with the same Apple ID, through iCloud Keychain. Turning it
-  off **takes the shared copy back out** of iCloud instead of leaving it there
-- A backup is **one encrypted file in your own iCloud Drive**, one per device,
-  holding the chats, their photos at full resolution and the settings
-- It is locked to your iCloud Keychain by default, so it opens on your own devices
-  **without a password**; a manual export can be protected by a password instead,
-  so it opens anywhere
-- The file is **checked item by item before it is trusted**, and the restore screen
-  says when it was taken, on which device and what it holds, before anything is
-  replaced — merged or replacing everything, your choice
-- Restoring is **not** gated: a backup written during a trial, or after a plan
-  lapsed, is still restorable, because the file is your data
-
-## Smart titles: named for the conversation, not the first question
-
-Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.
-
-## Privacy: your data stays on your device
-
-No account, no cloud, no analytics SDK; chats and memories live in local SwiftData, keys in Apple Keychain, and requests go only to your provider and MCP servers.
-
-- **No account, no sign-up, no identity** — nothing to log in to
-- Requests go to exactly two kinds of hosts: the provider endpoint you configured,
-  and the MCP servers you added. Nothing else
-- Conversations, presets and memory are stored **locally on the device**
-- API keys and MCP credentials in the **Keychain**
-- **No tracking, no analytics SDK, no third-party telemetry** — the app's privacy
-  manifest declares no collected data types and no tracking domains
-- Export and back up your data and take it with you, without asking anyone
 
 ---
 

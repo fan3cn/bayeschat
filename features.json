@@ -1,14 +1,134 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-27",
-  "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters). Optional `translations` objects carry localized copies (keys: zh = zh-Hans, zh-Hant, ja, ko, es): per-feature `translations.<lang>` = {name, summary, points}, per-category `translations.<lang>` = {name}, top-level `translations.<lang>.limits` mirrors `limits` one-to-one. Build scripts fall back to English for anything missing; check-features fails on gaps.",
+  "updated": "2026-12-28",
+  "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters). Optional `translations` objects carry localized copies (keys: zh = zh-Hans, zh-Hant, ja, ko, es): per-feature `translations.<lang>` = {name, summary, points}, per-category `translations.<lang>` = {name}, top-level `translations.<lang>.limits` mirrors `limits` one-to-one. Build scripts fall back to English for anything missing; check-features fails on gaps. Core features are marked `core: true`; `coreOrder` lists the sixteen core items (a `coreGroups` entry is a virtual item bundling several features — `model-settings` = reasoning + context-window) in README order. Core entries may carry a `readme` object {intro, points, note} whose copy scripts/build-readme-core.mjs renders into the generated block of README.md; `readmeSection` names the README section an entry belongs to.",
   "categories": [
-    { "id": "providers", "name": "BYOK & Providers", "translations": {"zh": {"name": "BYOK 与服务商"}, "zh-Hant": {"name": "BYOK 與服務商"}, "ja": {"name": "BYOK とプロバイダー"}, "ko": {"name": "BYOK 및 공급자"}, "es": {"name": "BYOK y proveedores"}} },
-    { "id": "mcp-tools", "name": "MCP & Built-in Tools", "translations": {"zh": {"name": "MCP 与内置工具"}, "zh-Hant": {"name": "MCP 與內建工具"}, "ja": {"name": "MCP と内蔵ツール"}, "ko": {"name": "MCP 및 기본 도구"}, "es": {"name": "MCP y herramientas integradas"}} },
-    { "id": "chat", "name": "Chat, Presets & Memory", "translations": {"zh": {"name": "对话、预设与记忆"}, "zh-Hant": {"name": "對話、預設與記憶"}, "ja": {"name": "チャット・プリセット・メモリ"}, "ko": {"name": "채팅·프리셋·메모리"}, "es": {"name": "Chat, presets y memoria"}} },
-    { "id": "rendering", "name": "Input, Rendering & Appearance", "translations": {"zh": {"name": "输入、渲染与外观"}, "zh-Hant": {"name": "輸入、渲染與外觀"}, "ja": {"name": "入力・表示・外観"}, "ko": {"name": "입력·렌더링·외관"}, "es": {"name": "Entrada, renderizado y apariencia"}} },
-    { "id": "data", "name": "Data, Import & Privacy", "translations": {"zh": {"name": "数据、导入与隐私"}, "zh-Hant": {"name": "資料、匯入與隱私"}, "ja": {"name": "データ・インポート・プライバシー"}, "ko": {"name": "데이터·가져오기·개인정보"}, "es": {"name": "Datos, importación y privacidad"}} },
-    { "id": "plans", "name": "Plans & Pricing", "translations": {"zh": {"name": "套餐与价格"}, "zh-Hant": {"name": "方案與價格"}, "ja": {"name": "プランと料金"}, "ko": {"name": "플랜 및 가격"}, "es": {"name": "Planes y precios"}} }
+    {
+      "id": "providers",
+      "name": "BYOK & Providers",
+      "translations": {
+        "zh": {
+          "name": "BYOK 与服务商"
+        },
+        "zh-Hant": {
+          "name": "BYOK 與服務商"
+        },
+        "ja": {
+          "name": "BYOK とプロバイダー"
+        },
+        "ko": {
+          "name": "BYOK 및 공급자"
+        },
+        "es": {
+          "name": "BYOK y proveedores"
+        }
+      }
+    },
+    {
+      "id": "mcp-tools",
+      "name": "MCP & Built-in Tools",
+      "translations": {
+        "zh": {
+          "name": "MCP 与内置工具"
+        },
+        "zh-Hant": {
+          "name": "MCP 與內建工具"
+        },
+        "ja": {
+          "name": "MCP と内蔵ツール"
+        },
+        "ko": {
+          "name": "MCP 및 기본 도구"
+        },
+        "es": {
+          "name": "MCP y herramientas integradas"
+        }
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Chat, Presets & Memory",
+      "translations": {
+        "zh": {
+          "name": "对话、预设与记忆"
+        },
+        "zh-Hant": {
+          "name": "對話、預設與記憶"
+        },
+        "ja": {
+          "name": "チャット・プリセット・メモリ"
+        },
+        "ko": {
+          "name": "채팅·프리셋·메모리"
+        },
+        "es": {
+          "name": "Chat, presets y memoria"
+        }
+      }
+    },
+    {
+      "id": "rendering",
+      "name": "Input, Rendering & Appearance",
+      "translations": {
+        "zh": {
+          "name": "输入、渲染与外观"
+        },
+        "zh-Hant": {
+          "name": "輸入、渲染與外觀"
+        },
+        "ja": {
+          "name": "入力・表示・外観"
+        },
+        "ko": {
+          "name": "입력·렌더링·외관"
+        },
+        "es": {
+          "name": "Entrada, renderizado y apariencia"
+        }
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data, Import & Privacy",
+      "translations": {
+        "zh": {
+          "name": "数据、导入与隐私"
+        },
+        "zh-Hant": {
+          "name": "資料、匯入與隱私"
+        },
+        "ja": {
+          "name": "データ・インポート・プライバシー"
+        },
+        "ko": {
+          "name": "데이터·가져오기·개인정보"
+        },
+        "es": {
+          "name": "Datos, importación y privacidad"
+        }
+      }
+    },
+    {
+      "id": "plans",
+      "name": "Plans & Pricing",
+      "translations": {
+        "zh": {
+          "name": "套餐与价格"
+        },
+        "zh-Hant": {
+          "name": "方案與價格"
+        },
+        "ja": {
+          "name": "プランと料金"
+        },
+        "ko": {
+          "name": "플랜 및 가격"
+        },
+        "es": {
+          "name": "Planes y precios"
+        }
+      }
+    }
   ],
   "features": [
     {
@@ -72,6 +192,18 @@
             "Claves de API y tokens MCP guardados en el Llavero de Apple"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Connect OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, local or any OpenAI-compatible model with your own API key; keys stay in Apple Keychain and pay the provider directly.",
+        "points": [
+          "**OpenAI** (Chat Completions and the Responses API), **Anthropic** (Messages), **Google Gemini**, **OpenRouter**, plus any **OpenAI-compatible** endpoint",
+          "**Custom base URLs**, with the protocol detected from the URL you paste",
+          "**Local runtimes** — Ollama, LM Studio, llama.cpp server — including Ollama's own `keep_alive` handling so your model stays warm between turns",
+          "**Per-provider custom headers**, with `{session_id}` and `{model_id}` placeholders. This is what makes multi-protocol gateways usable: point a provider at OpenCode Go (`https://opencode.ai/zen/go/v1`) or OpenCode Zen (`https://opencode.ai/zen/v1`), add `x-opencode-session: {session_id}` once, and every conversation gets its own stable session id. Each model on that gateway is then routed to the protocol it actually speaks — Chat Completions, Anthropic Messages or OpenAI Responses — instead of one wire format being forced on the whole endpoint.",
+          "**Live model lists** — the picker shows what your key can actually call, not a hardcoded table",
+          "Keys live in the **Keychain**, never in plain files"
+        ]
       }
     },
     {
@@ -79,7 +211,10 @@
       "category": "providers",
       "name": "OpenAI — Chat Completions and Responses API",
       "summary": "Use OpenAI models through both the Chat Completions and the Responses API.",
-      "points": ["Chat Completions", "Responses API"],
+      "points": [
+        "Chat Completions",
+        "Responses API"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -133,7 +268,9 @@
       "category": "providers",
       "name": "Anthropic — Messages API",
       "summary": "Use Claude models through the Anthropic Messages API with your own Anthropic key.",
-      "points": ["Anthropic Messages protocol"],
+      "points": [
+        "Anthropic Messages protocol"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -182,7 +319,9 @@
       "category": "providers",
       "name": "Google Gemini",
       "summary": "Use Gemini models through Google's OpenAI-compatible endpoint with your own key.",
-      "points": ["Google Gemini as a built-in provider"],
+      "points": [
+        "Google Gemini as a built-in provider"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -420,7 +559,9 @@
       "category": "providers",
       "name": "Live model list",
       "summary": "The model picker shows the models your key can actually call, not a fixed table.",
-      "points": ["Fetches available models from the provider"],
+      "points": [
+        "Fetches available models from the provider"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -532,7 +673,10 @@
       "category": "providers",
       "name": "Add your provider to the public catalogue",
       "summary": "Providers that speak OpenAI Chat Completions or Anthropic Messages can be added to the app's provider list by pull request, with no release.",
-      "points": ["Requires BayesChat 1.1.7 or later", "Logo and metadata rules documented in PROVIDERS.md"],
+      "points": [
+        "Requires BayesChat 1.1.7 or later",
+        "Logo and metadata rules documented in PROVIDERS.md"
+      ],
       "tier": "free",
       "since": "1.1.7",
       "status": "live",
@@ -654,6 +798,18 @@
             "Llamadas concurrentes, reintento en el sitio y truncado de cabeza y cola en resultados grandes"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Connect remote MCP servers over Streamable HTTP, with bearer tokens or custom headers, per-tool toggles and per-chat enablement.",
+        "points": [
+          "Add a server, choose **bearer token** or **custom headers**, then **Validate & Fetch Tools** — you see the connection succeed and the tool list arrive",
+          "**Toggle tools individually**, so a server can expose twenty and the model only gets the three you want",
+          "Every call renders **inline** with its arguments, latency, token delta and result — expandable, copyable, cancellable",
+          "**Concurrent calls** within a round instead of a queue, **retry in place** when one fails, and a **Continue** prompt when a model stops after calling tools without writing its final answer",
+          "Long tool output is truncated intelligently instead of blowing out the context"
+        ],
+        "note": "> iOS cannot spawn child processes, so **stdio servers don't apply**. Remote HTTP servers do — and that's the whole design."
       }
     },
     {
@@ -798,6 +954,19 @@
             "Conviven en el mismo selector que los servidores MCP"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Sixteen tools in six families need no extra API key and no server: web search, page reading, calendar, reminders, location, places, travel time and ask-you.",
+        "points": [
+          "**Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show",
+          "**Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen",
+          "**Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose",
+          "**Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored",
+          "**Location**, **Places** and **Travel Time** answer from the phone's own map data, so \"how long to the airport\" comes back as a duration and a distance",
+          "Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking"
+        ],
+        "note": "> **Web Search, Weather and — only if you turn it on — Read Page are the tools that leave the device:** web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo, and a page this phone cannot read may be handed to Exa. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere."
       }
     },
     {
@@ -861,6 +1030,15 @@
             "Las peticiones ambiguas se detienen en un formulario de preguntas en vez de adivinar"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Any tool that changes a calendar event or reminder stops on a confirmation card; nothing is written until you press Proceed.",
+        "points": [
+          "Confirmation card shows the old value struck through and the new value beside it",
+          "Ask frequency is a setting under Settings · Tools",
+          "Ambiguous requests stop on an ask-you form instead of guessing"
+        ]
       }
     },
     {
@@ -924,6 +1102,17 @@
             "Una dirección que el modelo escribió de memoria nunca se marca"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Every sentence grounded in a web page carries a numbered citation, and the Sources row lists every page the answer read.",
+        "points": [
+          "A small number sits after each sentence that rests on a page, and the row under the answer lists every page it read — the site's initial, its title and a line of what it said",
+          "**Tapping a number opens that page**, and tapping the row lists them all in the same order the answer cites them, so a number in a sentence and a number in the list are the same page",
+          "It works for **any tool that returns pages**, not only one declared to be a search engine: Exa, Tavily, Brave, AnySearch and a server you added later all report their pages the same way",
+          "**An address the model wrote from memory is never marked** — a sentence can be left without a number, but never given one that points somewhere the answer never read",
+          "One switch under Settings › Chat turns the marks on or off, and storage is the same either way: the sources are recorded whether or not they are drawn"
+        ]
       }
     },
     {
@@ -994,7 +1183,11 @@
       "category": "mcp-tools",
       "name": "Weather tool and weather cards",
       "summary": "A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account; replies can show a weather card with hourly details.",
-      "points": ["Current conditions, feels-like, humidity and wind", "Daily forecast and hourly strip", "No API key required"],
+      "points": [
+        "Current conditions, feels-like, humidity and wind",
+        "Daily forecast and hourly strip",
+        "No API key required"
+      ],
       "tier": "pro",
       "since": "2.0.1",
       "status": "live",
@@ -1053,7 +1246,10 @@
       "category": "mcp-tools",
       "name": "Map link cards",
       "summary": "A map link in a reply becomes a tappable card with the place, a map preview and a button that opens Amap, Apple Maps, Google Maps or Baidu Maps.",
-      "points": ["Map preview when the link carries coordinates", "Opens the installed map app, with web fallback"],
+      "points": [
+        "Map preview when the link carries coordinates",
+        "Opens the installed map app, with web fallback"
+      ],
       "tier": "pro",
       "since": "2.0.1",
       "status": "live",
@@ -1169,6 +1365,17 @@
             "Editar un preset no mueve los chats antiguos"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Save model, prompt, parameters, tools and memory as one reusable Chat Preset, with starter questions, and switch with one tap.",
+        "points": [
+          "**Save the prompt, model, parameters, memory and tools as one reusable preset, then switch presets in a single tap** — Translator to Research changes everything above at once, not just the words of the prompt.",
+          "Prompt variables such as `{{model_id}}` are resolved at send time; local time rides each user turn instead of baking a moving clock into the system prompt.",
+          "A preset can inherit your global parameters or override them individually.",
+          "Each preset has its own icon and description; one can be marked as the default.",
+          "The composer only shows the parameters that differ from the defaults, so a tuned preset looks different at a glance."
+        ]
       }
     },
     {
@@ -1301,6 +1508,16 @@
             "Una cápsula muestra lo que acaba de aprender"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.",
+        "points": [
+          "Learned from your conversations, then **merged under explicit capacity and protection rules** instead of blindly appended",
+          "Every entry is **visible, editable and deletable** — you can fix what it got wrong, or delete a single fact without wiping everything",
+          "Shown as a **pill in the composer** so you always know whether memory is active for this conversation",
+          "Settles **inside the same run as the answer**, so a finished reply means the memory is finished too"
+        ]
       }
     },
     {
@@ -1370,6 +1587,16 @@
             "Pro, se ejecuta solo cuando se pide"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.",
+        "points": [
+          "**Compact in the + menu** folds the conversation into one summary and leaves a rule where it happened, stating what the fold was worth — 123K into 22K, say",
+          "The summary is sent as **its own block in front of your prompt**, and everything after the cut goes as it was written",
+          "It **runs only when you ask**, never automatically, and never mid-reply",
+          "Long-running threads keep their opening, their decisions and the shape of the work, instead of the model forgetting the middle of a months-long chat"
+        ]
       }
     },
     {
@@ -1382,11 +1609,11 @@
         "Six one-tap presets: 8K, 32K, 128K, 200K, 262,144, 1M",
         "A value you typed is never overwritten by a refresh"
       ],
-      "tier": "pro",
+      "tier": "free",
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else",
+      "readmeSection": "Customizable model settings: reasoning levels and a context window per model",
       "translations": {
         "zh": {
           "name": "按模型的上下文窗口",
@@ -1433,7 +1660,8 @@
             "Un valor que escribiste nunca se sobrescribe al actualizar"
           ]
         }
-      }
+      },
+      "core": true
     },
     {
       "id": "session-statistics",
@@ -1503,7 +1731,10 @@
       "category": "chat",
       "name": "Reply footer and Reply Statistics",
       "summary": "Each reply's footer carries Reply Statistics, copy, share and a more menu with retry and delete; figures open in their own panel.",
-      "points": ["Reply Statistics panel from the pie-chart button", "Delete confirms in a system alert"],
+      "points": [
+        "Reply Statistics panel from the pie-chart button",
+        "Delete confirms in a system alert"
+      ],
       "tier": "free",
       "since": "2.0.1",
       "status": "live",
@@ -1613,6 +1844,15 @@
             "Un nombre que escribas nunca se sobrescribe"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Conversations are named once they fall quiet, from the whole topic, on a model of your choosing; long-press to name one yourself.",
+        "points": [
+          "Uses first message, a summary and the last few messages within a budget",
+          "Title model can be pinned independently of the chat's model",
+          "A name you type is never overwritten"
+        ]
       }
     },
     {
@@ -1629,7 +1869,7 @@
       "since": "1.1.7",
       "status": "live",
       "homeAnchor": "#params",
-      "readmeSection": "Everything else",
+      "readmeSection": "Customizable model settings: reasoning levels and a context window per model",
       "translations": {
         "zh": {
           "name": "推理档位与推理面板",
@@ -1676,7 +1916,8 @@
             "Muestra la petición final antes de enviar"
           ]
         }
-      }
+      },
+      "core": true
     },
     {
       "id": "parameters",
@@ -1746,7 +1987,10 @@
       "category": "chat",
       "name": "Error card and automatic retries",
       "summary": "When a turn fails, one card gives the reason and one fix action; dropped connections fail fast, while throttling and 5xx retry on their own.",
-      "points": ["Retry, unlock or switch model from the card", "Long-press the newest prompt to retry manually"],
+      "points": [
+        "Retry, unlock or switch model from the card",
+        "Long-press the newest prompt to retry manually"
+      ],
       "tier": "free",
       "since": "2.0.0",
       "status": "live",
@@ -1800,7 +2044,10 @@
       "category": "chat",
       "name": "Message actions",
       "summary": "Edit, regenerate, copy, delete and pin messages; long-press any message for its menu.",
-      "points": ["Pin a message so it holds still while cards expand", "Delete asks for confirmation in a system alert"],
+      "points": [
+        "Pin a message so it holds still while cards expand",
+        "Delete asks for confirmation in a system alert"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -1854,7 +2101,10 @@
       "category": "chat",
       "name": "Clear context",
       "summary": "Start a fresh context inside the same conversation, keeping earlier messages in the transcript without sending them to the model.",
-      "points": ["Earlier messages stay visible", "Only what follows is sent to the model"],
+      "points": [
+        "Earlier messages stay visible",
+        "Only what follows is sent to the model"
+      ],
       "tier": "free",
       "since": "2.0.0",
       "status": "live",
@@ -1908,7 +2158,10 @@
       "category": "chat",
       "name": "Time-aware messages and dated conversations",
       "summary": "Every message carries its local time so questions about today use the clock, and chats that cross midnight are split by day.",
-      "points": ["Local time frozen onto each user turn", "Today, Yesterday and older dates in the history list"],
+      "points": [
+        "Local time frozen onto each user turn",
+        "Today, Yesterday and older dates in the history list"
+      ],
       "tier": "free",
       "since": "1.1.8",
       "status": "live",
@@ -1962,7 +2215,10 @@
       "category": "chat",
       "name": "Search, favourites and history list",
       "summary": "Search conversations by title, subtitle or first message; star favourites; filter by Chat Preset or imported source.",
-      "points": ["Favourites group at the top of the drawer", "Filter the list by preset or import source"],
+      "points": [
+        "Favourites group at the top of the drawer",
+        "Filter the list by preset or import source"
+      ],
       "tier": "free",
       "since": "1.1.9",
       "status": "live",
@@ -2079,7 +2335,10 @@
       "category": "chat",
       "name": "Chat preferences and notifications",
       "summary": "Auto-expand work trace, Mark Sources, auto-summarize titles, haptic feedback and a notification when a response finishes while you are away.",
-      "points": ["Title model picker", "Completion notification opens the finished conversation"],
+      "points": [
+        "Title model picker",
+        "Completion notification opens the finished conversation"
+      ],
       "tier": "free",
       "since": "2.0.0",
       "status": "live",
@@ -2202,7 +2461,11 @@
       "category": "rendering",
       "name": "Rich rendering and streaming",
       "summary": "Markdown, KaTeX math, syntax-highlighted code and tables render in one transcript that streams smoothly without re-laying out the whole answer.",
-      "points": ["Markdown, LaTeX, code highlighting and tables", "Coalesced streaming with typewriter reveal", "Long answers stay smooth"],
+      "points": [
+        "Markdown, LaTeX, code highlighting and tables",
+        "Coalesced streaming with typewriter reveal",
+        "Long answers stay smooth"
+      ],
       "tier": "free",
       "since": "1.0.0",
       "status": "live",
@@ -2261,7 +2524,11 @@
       "category": "rendering",
       "name": "Typography settings",
       "summary": "A 12–21pt type slider, regular-weight replies, softer ink and one spacing rhythm across headings, paragraphs, lists and code.",
-      "points": ["Type size slider 12–21pt", "Body weight and line height scale with text size", "Shared spacing between blocks"],
+      "points": [
+        "Type size slider 12–21pt",
+        "Body weight and line height scale with text size",
+        "Shared spacing between blocks"
+      ],
       "tier": "free",
       "since": "2.0.0",
       "status": "live",
@@ -2320,7 +2587,11 @@
       "category": "rendering",
       "name": "Themes and accent colours",
       "summary": "Light and dark appearance, six transcript themes including Sepia, Solarized, Nord and Gruvbox, and ten accent colours.",
-      "points": ["Light and dark appearance", "Six transcript themes", "Ten accent colours and chat theme"],
+      "points": [
+        "Light and dark appearance",
+        "Six transcript themes",
+        "Ten accent colours and chat theme"
+      ],
       "tier": "free",
       "since": "1.0.8",
       "status": "live",
@@ -2435,6 +2706,17 @@
             "Notificación al terminar la ejecución"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "On iOS 26 long answers and tool runs keep going after you leave the app, with progress on the Lock Screen and in the Dynamic Island.",
+        "points": [
+          "Built on iOS 26's continued-processing API, so the network stays alive instead of being suspended",
+          "**Live Activity** shows what's running and how far along it is",
+          "**Opt-in notification** when it finishes; tapping it opens the conversation that finished",
+          "Conversation title and memory updates are finished **inside the same background run**, so nothing is half-written when you come back",
+          "On older iOS versions the app falls back to the normal background grace period"
+        ]
       }
     },
     {
@@ -2442,7 +2724,11 @@
       "category": "rendering",
       "name": "iPad and iPhone Duo layouts",
       "summary": "On iPad the conversation list stays beside the chat in both orientations; iPhone Duo cover and unfolded layouts keep the same conversation loaded; hardware keyboard and menu bar shortcuts work.",
-      "points": ["iPad split layout and centred settings sheet", "iPhone Duo cover and column layouts", "Keyboard shortcuts for New Chat, history and Settings"],
+      "points": [
+        "iPad split layout and centred settings sheet",
+        "iPhone Duo cover and column layouts",
+        "Keyboard shortcuts for New Chat, history and Settings"
+      ],
       "tier": "free",
       "since": "1.1.9",
       "status": "live",
@@ -2501,7 +2787,10 @@
       "category": "rendering",
       "name": "22 languages",
       "summary": "The app is localised into 22 languages, including Simplified and Traditional Chinese.",
-      "points": ["22 languages in Localizable.xcstrings", "Language picker in Settings"],
+      "points": [
+        "22 languages in Localizable.xcstrings",
+        "Language picker in Settings"
+      ],
       "tier": "free",
       "since": "1.1.4",
       "status": "live",
@@ -2555,7 +2844,10 @@
       "category": "rendering",
       "name": "Onboarding and in-app What's New",
       "summary": "A setup guide takes you from install to first answer, and a What's New card appears once after each update.",
-      "points": ["Setup guide with a first-message card", "What's New card keyed to the marketing version"],
+      "points": [
+        "Setup guide with a first-message card",
+        "What's New card keyed to the marketing version"
+      ],
       "tier": "free",
       "since": "1.1.2",
       "status": "live",
@@ -2609,7 +2901,9 @@
       "category": "rendering",
       "name": "Haptic feedback",
       "summary": "A tap when you send, a softer one when the answer starts, and one when it finishes; the history panel gives a soft tap as it opens and closes.",
-      "points": ["Switch under Chat preferences"],
+      "points": [
+        "Switch under Chat preferences"
+      ],
       "tier": "free",
       "since": "1.1.7",
       "status": "live",
@@ -2658,7 +2952,9 @@
       "category": "rendering",
       "name": "Bayes' Theorem page",
       "summary": "About sets the formula as a fraction and tells the story behind the app's name.",
-      "points": ["Formula and story in About"],
+      "points": [
+        "Formula and story in About"
+      ],
       "tier": "free",
       "since": "1.1.8",
       "status": "live",
@@ -2716,7 +3012,7 @@
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else",
+      "readmeSection": "Import chats from other apps",
       "translations": {
         "zh": {
           "name": "从其他 App 导入聊天记录",
@@ -2763,6 +3059,14 @@
             "Formato JSON personalizado documentado para otras fuentes"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Bring conversations in from Claude, ChatGPT, Grok, DeepSeek, Chatbox, Kelivo, Open WebUI, LobeChat, NextChat, TypingMind or a Custom JSON file, processed on device only.",
+        "points": [
+          "Imported chats keep text, reasoning, model notes, timestamps, pictures and documents where the export contains them",
+          "A documented Custom JSON format covers other sources"
+        ]
       }
     },
     {
@@ -2775,11 +3079,11 @@
         "Long image laid out at phone width and rendered at 3x",
         "HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers"
       ],
-      "tier": "both",
+      "tier": "free",
       "since": "2.0.1",
       "status": "live",
       "homeAnchor": null,
-      "readmeSection": "Everything else",
+      "readmeSection": "Export and share conversations",
       "translations": {
         "zh": {
           "name": "导出与分享对话",
@@ -2826,6 +3130,15 @@
             "HTML es un archivo sin conexión con fuentes incrustadas; PDF es A4 paginado con números de página"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Share selected turns or a whole conversation as a long image, Markdown, HTML or PDF.",
+        "points": [
+          "Turn picker chooses exactly which replies to share",
+          "**Long image** laid out at phone width and rendered at 3x",
+          "HTML is one offline file with inlined fonts; PDF is paginated A4 with page numbers"
+        ]
       }
     },
     {
@@ -2902,7 +3215,10 @@
       "category": "data",
       "name": "iCloud Key Sync",
       "summary": "Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on.",
-      "points": ["Off by default", "Turning it off removes the iCloud copy and keeps keys on this iPhone"],
+      "points": [
+        "Off by default",
+        "Turning it off removes the iCloud copy and keeps keys on this iPhone"
+      ],
       "tier": "pro",
       "since": "2.0.0",
       "status": "live",
@@ -2949,17 +3265,26 @@
             "Al desactivarlo se borra la copia en iCloud y las claves se quedan en este iPhone"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Provider keys and MCP tokens sync through iCloud Keychain to other devices on the same Apple ID, off until you turn it on.",
+        "points": [
+          "**Key Sync** carries the provider keys and MCP tokens you typed to your other devices signed in with the same Apple ID, through iCloud Keychain.",
+          "Turning it off **takes the shared copy back out** of iCloud instead of leaving it there"
+        ]
       }
     },
     {
       "id": "icloud-backup",
       "category": "data",
-      "name": "Automatic iCloud Drive backup",
+      "name": "Automatic iCloud Drive backup and restore",
       "summary": "Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.",
       "points": [
         "One encrypted file per device in your own iCloud Drive",
         "Verifies every item and checksum before trusting a backup",
-        "Restore merged or replace everything"
+        "Restore merged or replace everything; the restore screen shows when the backup was taken, on which device and what it holds",
+        "Restoring is not gated: a backup from a trial or a lapsed plan is still restorable"
       ],
       "tier": "pro",
       "since": "2.0.0",
@@ -2968,50 +3293,65 @@
       "readmeSection": "iCloud sync and backup: your keys and your chats, on your devices",
       "translations": {
         "zh": {
-          "name": "自动 iCloud Drive 备份",
+          "name": "自动 iCloud Drive 备份与恢复",
           "summary": "Pro 自动把每台设备的一份加密备份写入你自己的 iCloud Drive，恢复时可选择合并或全部替换。",
           "points": [
             "你自己的 iCloud Drive 中每台设备一个加密文件",
             "信任备份前会校验每一项和校验和",
-            "合并恢复或全部替换"
+            "合并恢复或全部替换；恢复界面会显示备份的生成时间、来源设备和内容",
+            "恢复不受套餐限制：试用期间或套餐过期后生成的备份仍可恢复"
           ]
         },
         "zh-Hant": {
-          "name": "自動 iCloud Drive 備份",
+          "name": "自動 iCloud Drive 備份與還原",
           "summary": "Pro 會自動為每台裝置在你自己的 iCloud Drive 寫入一份加密備份，還原時可合併或全部取代。",
           "points": [
             "每台裝置在 iCloud Drive 中有一個加密檔",
             "信任備份前會驗證每個項目與校驗和",
-            "還原時合併或全部取代"
+            "還原時合併或全部取代；還原畫面會顯示備份的建立時間、來源裝置與內容",
+            "還原不受方案限制：試用期間或方案過期後建立的備份仍可還原"
           ]
         },
         "ja": {
-          "name": "iCloud Drive への自動バックアップ",
+          "name": "iCloud Drive への自動バックアップと復元",
           "summary": "Pro は自分の iCloud Drive に端末ごとの暗号化バックアップを自動で 1 つ書き込み、復元時はマージか全置換を選べます。",
           "points": [
             "自分の iCloud Drive に端末ごと 1 つの暗号化ファイル",
             "バックアップを信頼する前に全項目とチェックサムを検証",
-            "復元はマージまたは全置換"
+            "復元はマージまたは全置換。復元画面に取得日時・来源端末・内容を表示",
+            "復元はプランを限定しない：トライアル中やプラン満了後に取得したバックアップも復元可能"
           ]
         },
         "ko": {
-          "name": "iCloud Drive 자동 백업",
+          "name": "iCloud Drive 자동 백업 및 복원",
           "summary": "Pro는 자신의 iCloud Drive에 기기별 암호화 백업을 자동으로 하나씩 쓰고, 복원 시 병합 또는 전체 교체를 선택할 수 있습니다.",
           "points": [
             "자신의 iCloud Drive에 기기별 암호화 파일 하나",
             "백업을 신뢰하기 전에 모든 항목과 체크섬 검증",
-            "복원은 병합 또는 전체 교체"
+            "복원은 병합 또는 전체 교체; 복원 화면에 백업 생성 시각, 기기, 내용 표시",
+            "복원은 플랜 제한 없음: 체험 중이나 플랜 만료 후 생성된 백업도 복원 가능"
           ]
         },
         "es": {
-          "name": "Copia automática en iCloud Drive",
+          "name": "Copia automática en iCloud Drive y restauración",
           "summary": "Pro escribe automáticamente una copia cifrada por dispositivo en tu propio iCloud Drive y puede restaurarla combinada o reemplazando todo.",
           "points": [
             "Un archivo cifrado por dispositivo en tu propio iCloud Drive",
             "Verifica cada elemento y suma de comprobación antes de confiar en una copia",
-            "Restaurar combinado o reemplazar todo"
+            "Restaura combinado o reemplazando todo; la pantalla de restauración muestra cuándo se tomó, en qué dispositivo y qué contiene",
+            "Restaurar no depende del plan: una copia de una prueba o de un plan caducado sigue siendo restaurable"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "Pro writes one encrypted backup per device into your own iCloud Drive automatically and can restore merged or replacing everything.",
+        "points": [
+          "A backup is **one encrypted file in your own iCloud Drive**, one per device, holding the chats, their photos at full resolution and the settings",
+          "It is locked to your iCloud Keychain by default, so it opens on your own devices **without a password**; a manual export can be protected by a password instead, so it opens anywhere",
+          "The file is **checked item by item before it is trusted**, and the restore screen says when it was taken, on which device and what it holds, before anything is replaced — merged or replacing everything, your choice",
+          "Restoring is **not** gated: a backup written during a trial, or after a plan lapsed, is still restorable, because the file is your data"
+        ]
       }
     },
     {
@@ -3033,54 +3373,66 @@
       "translations": {
         "zh": {
           "name": "为隐私而设计",
-          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串。请求只发给你配置的服务商和 MCP 服务器；使用内置的网络搜索和天气工具时，它们会另行联系各自的服务（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
+          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串，请求只发给你配置的服务商和 MCP 服务器。",
           "points": [
             "无账号、无注册、无身份",
-            "请求只发往已配置的服务商端点和 MCP 服务器；内置工具在调用时会使用各自的服务（网络搜索：Exa、Bing 或 DuckDuckGo；天气：Open-Meteo）",
+            "请求只发往已配置的服务商端点和 MCP 服务器",
             "隐私清单声明不收集数据、无跟踪域名",
             "无需经过任何人即可导出和备份你的数据"
           ]
         },
         "zh-Hant": {
           "name": "隱私優先設計",
-          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈。請求只送往你設定的服務商與 MCP 伺服器；使用內建的網頁搜尋與天氣工具時，它們會另行聯絡各自的服務（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
+          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈，請求只送往你的服務商與 MCP 伺服器。",
           "points": [
             "沒有帳號、註冊或身分",
-            "請求只送往設定好的服務商端點與 MCP 伺服器；內建工具在呼叫時會使用各自的服務（網頁搜尋：Exa、Bing 或 DuckDuckGo；天氣：Open-Meteo）",
+            "請求只送往設定好的服務商端點與 MCP 伺服器",
             "隱私權限清單宣告不收集任何資料、沒有追蹤網域",
             "匯出與備份你的資料，無需詢問任何人"
           ]
         },
         "ja": {
           "name": "プライバシー・バイ・デザイン",
-          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存されます。リクエストは設定したプロバイダーと MCP サーバーにのみ送られます。内蔵のウェブ検索と天気ツールは、使用時にそれぞれ独自のサービス（Exa、Bing または DuckDuckGo；Open-Meteo）に接続します。",
+          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存され、リクエストは設定したプロバイダーと MCP サーバーにだけ送られます。",
           "points": [
             "アカウント、サインアップ、ID なし",
-            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信 — 内蔵ツールは使用時に独自のサービスを利用します（ウェブ検索：Exa、Bing または DuckDuckGo；天気：Open-Meteo）",
+            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信",
             "プライバシーマニフェストは収集データなし・追跡ドメインなしを宣言",
             "誰にも頼まずにデータをエクスポート、バックアップ"
           ]
         },
         "ko": {
           "name": "설계부터 개인정보 보호",
-          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다. 내장 웹 검색과 날씨 도구는 사용할 때 각각의 서비스(Exa, Bing 또는 DuckDuckGo; Open-Meteo)에 별도로 연결합니다.",
+          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다.",
           "points": [
             "계정, 가입, 신원 없음",
-            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송 — 내장 도구는 사용 시 각자의 서비스를 사용합니다(웹 검색: Exa, Bing 또는 DuckDuckGo; 날씨: Open-Meteo)",
+            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송",
             "개인정보 매니페스트에 수집 데이터 없음, 추적 도메인 없음 선언",
             "누구에게도 묻지 않고 데이터 내보내기와 백업"
           ]
         },
         "es": {
           "name": "Privacidad por diseño",
-          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local y las claves en el Llavero de Apple. Las peticiones solo van a tu proveedor y a los servidores MCP que configures; la búsqueda web y el clima integrados contactan además con sus propios servicios (Exa, Bing o DuckDuckGo; Open-Meteo) cuando los usas.",
+          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local, las claves en el Llavero de Apple y las peticiones solo van a tu proveedor y a los servidores MCP.",
           "points": [
             "Sin cuenta, registro ni identidad",
-            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP; las herramientas integradas usan sus propios servicios al invocarlas (búsqueda web: Exa, Bing o DuckDuckGo; clima: Open-Meteo)",
+            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP",
             "El manifiesto de privacidad declara datos no recogidos y dominios no rastreados",
             "Exporta y copia tus datos sin pedir permiso a nadie"
           ]
         }
+      },
+      "core": true,
+      "readme": {
+        "intro": "No account, no cloud, no analytics SDK; chats and memories live in local SwiftData and keys in Apple Keychain. Requests go only to the provider and MCP servers you configure; the built-in web search and weather tools additionally contact their own services (Exa, Bing or DuckDuckGo; Open-Meteo) when you invoke them.",
+        "points": [
+          "**No account, no sign-up, no identity** — nothing to log in to",
+          "Requests go to the provider endpoint you configured and the MCP servers you added — plus the services a built-in tool uses when you invoke it: web search asks Exa, Bing or DuckDuckGo, weather asks Open-Meteo",
+          "Conversations, presets and memory are stored **locally on the device**",
+          "API keys and MCP credentials in the **Keychain**",
+          "**No tracking, no analytics SDK, no third-party telemetry** — the app's privacy manifest declares no collected data types and no tracking domains",
+          "Export and back up your data and take it with you, without asking anyone"
+        ]
       }
     },
     {
@@ -3088,7 +3440,10 @@
       "category": "data",
       "name": "Temporary file cleanup",
       "summary": "Temporary copies left by interrupted backups, imports and unfinished shares are removed at launch and when each job ends.",
-      "points": ["Storage does not creep up", "Includes unencrypted halves of interrupted encrypted backups"],
+      "points": [
+        "Storage does not creep up",
+        "Includes unencrypted halves of interrupted encrypted backups"
+      ],
       "tier": "free",
       "since": "2.0.1",
       "status": "live",
@@ -3142,7 +3497,11 @@
       "category": "data",
       "name": "Bulk export history",
       "summary": "Export many conversations at once as a shareable archive, including one long PNG per conversation bundled in a zip; single-conversation export is available on the Free plan.",
-      "points": ["Batch archive on Pro", "Multiple conversations export as one zip of long PNGs", "Single-chat export on Free"],
+      "points": [
+        "Batch archive on Pro",
+        "Multiple conversations export as one zip of long PNGs",
+        "Single-chat export on Free"
+      ],
       "tier": "pro",
       "since": "1.0.0",
       "status": "live",
@@ -3339,7 +3698,10 @@
       "category": "plans",
       "name": "3-day Pro trial",
       "summary": "Three days of Pro, taken only when you ask for it: every Pro feature is on for 72 hours, once per Apple Account.",
-      "points": ["Clock starts at the tap", "One trial per Apple Account"],
+      "points": [
+        "Clock starts at the tap",
+        "One trial per Apple Account"
+      ],
       "tier": "free",
       "since": "2.0.0",
       "status": "live",
@@ -3441,6 +3803,41 @@
         "Mac llegará pronto; todavía no hay versión para Android ni Windows.",
         "BayesChat no actúa de proxy, no revende ni enruta peticiones a través de sus propios servidores."
       ]
+    }
+  },
+  "coreOrder": [
+    "byok",
+    "mcp",
+    "chat-presets",
+    "memory",
+    "background-tasks",
+    "built-in-tools",
+    "asks-before-writes",
+    "citations",
+    "compact",
+    "model-settings",
+    "icloud-key-sync",
+    "icloud-backup",
+    "import-chats",
+    "export-share",
+    "smart-titles",
+    "privacy"
+  ],
+  "coreGroups": {
+    "model-settings": {
+      "name": "Customizable model settings",
+      "members": [
+        "reasoning",
+        "context-window"
+      ],
+      "readme": {
+        "intro": "Tune how each chat thinks and how much of the conversation it keeps — per model, and visible before anything is sent.",
+        "points": [
+          "**Reasoning levels come from the model's real capabilities**, with smart detection; the panel offers only the levels it really takes",
+          "Thinking tags and reasoning fields fold into their own block, and the panel **shows the final request before sending**",
+          "**Context window per model**: six one-tap presets (8K to 1M), with automatic lookup from the provider, models.dev or 128K; a value you typed is never overwritten by a refresh"
+        ]
+      }
     }
   }
 }
