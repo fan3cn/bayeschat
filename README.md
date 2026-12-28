@@ -137,9 +137,9 @@ On iOS 26 long answers and tool runs keep going after you leave the app, with pr
 - Conversation title and memory updates are finished **inside the same background run**, so nothing is half-written when you come back
 - On older iOS versions the app falls back to the normal background grace period
 
-## Built-in tools: sixteen that need no key and no server
+## Built-in tools: seventeen that need no key and no server
 
-Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
+Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
 
 - **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show
 - **Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen
@@ -151,7 +151,7 @@ Sixteen tools in six families need no extra API key and no server: web search, p
 
 > **Most of these never leave the device.** Web Search asks Exa, Bing or DuckDuckGo, and Weather asks Open-Meteo. Read Page reads on the device; a page this phone cannot read may be handed to Exa, but that switch is **off until you turn it on**. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere.
 
-### Asks before it writes
+## Built-in tools: sixteen that need no key and no server
 
 Any tool that changes a calendar event or reminder stops on a confirmation card; nothing is written until you press Proceed.
 

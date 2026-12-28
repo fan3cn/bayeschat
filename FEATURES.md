@@ -148,12 +148,13 @@ The MCP screen recommends common servers, with a guided connect that shows where
 *Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#mcp-directory) · [see it in action](https://bayeschat.xyz/#mcp)*
 
 <a id="built-in-tools"></a>
-### Sixteen built-in tools
+### Seventeen built-in tools
 
-Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
+Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
 
 - Web Search — Exa first, Bing and DuckDuckGo behind it
 - Read Page / Fetch URL
+- Weather — current conditions and a short forecast from Open-Meteo, no key
 - Calendar and Reminders with write confirmation
 - Location, Places and Travel Time
 - Ask You — up to four questions mid-answer

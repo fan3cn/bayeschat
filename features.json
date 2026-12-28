@@ -878,11 +878,12 @@
     {
       "id": "built-in-tools",
       "category": "mcp-tools",
-      "name": "Sixteen built-in tools",
-      "summary": "Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
+      "name": "Seventeen built-in tools",
+      "summary": "Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
       "points": [
         "Web Search — Exa first, Bing and DuckDuckGo behind it",
         "Read Page / Fetch URL",
+        "Weather — current conditions and a short forecast from Open-Meteo, no key",
         "Calendar and Reminders with write confirmation",
         "Location, Places and Travel Time",
         "Ask You — up to four questions mid-answer",
@@ -892,14 +893,15 @@
       "since": "2.0.0",
       "status": "live",
       "homeAnchor": "#mcp",
-      "readmeSection": "Built-in tools: sixteen that need no key and no server",
+      "readmeSection": "Built-in tools: seventeen that need no key and no server",
       "translations": {
         "zh": {
-          "name": "十六个内置工具",
-          "summary": "十六个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、天气、日历、提醒、位置、地点、行程时间和向你提问。",
+          "name": "十七个内置工具",
+          "summary": "十七个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、天气、日历、提醒、位置、地点、行程时间和向你提问。",
           "points": [
             "网页搜索 —— Exa 优先，背后是 Bing 和 DuckDuckGo",
             "读页面 / 抓取 URL",
+            "天气 —— Open-Meteo 的实时天气与简短预报，无需 Key",
             "日历与提醒，写入前确认",
             "位置、地点与行程时间",
             "向你提问 —— 回答中途最多问四个问题",
@@ -907,11 +909,12 @@
           ]
         },
         "zh-Hant": {
-          "name": "十六個內建工具",
-          "summary": "六個家族共十六個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、天氣、日曆、提醒事項、位置、地點、行程時間與向你提問。",
+          "name": "十七個內建工具",
+          "summary": "六個家族共十七個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、天氣、日曆、提醒事項、位置、地點、行程時間與向你提問。",
           "points": [
             "網頁搜尋 —— 優先 Exa，其次 Bing 與 DuckDuckGo",
             "讀取頁面 / 取得 URL",
+            "天氣 —— Open-Meteo 的即時天氣與簡短預報，不需要 Key",
             "日曆與提醒事項，寫入前先確認",
             "位置、地點與行程時間",
             "向你提問 —— 回答中途最多問四個問題",
@@ -919,11 +922,12 @@
           ]
         },
         "ja": {
-          "name": "16 個の内蔵ツール",
-          "summary": "6 ファミリー・16 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、天気、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
+          "name": "17 個の内蔵ツール",
+          "summary": "6 ファミリー・17 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、天気、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
           "points": [
             "Web 検索 — Exa を優先し、Bing と DuckDuckGo をフォールバック",
             "Read Page / Fetch URL",
+            "天気 — Open-Meteo の現況と短期予報、キー不要",
             "カレンダーとリマインダー（書き込み前に確認）",
             "位置情報、場所、移動時間",
             "Ask You — 回答の途中で最大 4 つの質問",
@@ -931,11 +935,12 @@
           ]
         },
         "ko": {
-          "name": "16개 기본 도구",
-          "summary": "6개 계열 16개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 날씨, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
+          "name": "17개 기본 도구",
+          "summary": "6개 계열 17개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 날씨, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
           "points": [
             "웹 검색 — Exa 우선, Bing과 DuckDuckGo 대체",
             "페이지 읽기 / URL 가져오기",
+            "날씨 — Open-Meteo의 현재 날씨와 짧은 일기 예보, 키 불필요",
             "캘린더와 미리 알림, 쓰기 전 확인",
             "위치, 장소, 이동 시간",
             "Ask You — 답변 중 최대 4개 질문",
@@ -943,11 +948,12 @@
           ]
         },
         "es": {
-          "name": "Dieciséis herramientas integradas",
-          "summary": "Dieciséis herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, clima, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
+          "name": "Diecisiete herramientas integradas",
+          "summary": "Diecisiete herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, clima, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
           "points": [
             "Búsqueda web — Exa primero, Bing y DuckDuckGo detrás",
             "Leer página / obtener URL",
+            "Clima — condiciones actuales y pronóstico corto de Open-Meteo, sin clave",
             "Calendario y recordatorios con confirmación antes de escribir",
             "Ubicación, lugares y tiempo de trayecto",
             "Preguntarte — hasta cuatro preguntas durante la respuesta",
@@ -957,7 +963,7 @@
       },
       "core": true,
       "readme": {
-        "intro": "Sixteen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
+        "intro": "Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
         "points": [
           "**Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show",
           "**Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen",
@@ -3374,50 +3380,50 @@
       "translations": {
         "zh": {
           "name": "为隐私而设计",
-          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串，请求只发给你配置的服务商和 MCP 服务器。",
+          "summary": "没有账号、没有云端、没有分析 SDK；对话和记忆存在本地 SwiftData，Key 存在 Apple 钥匙串。请求只发给你配置的服务商和 MCP 服务器；使用内置的网络搜索和天气工具时，它们会另行联系各自的服务（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
           "points": [
             "无账号、无注册、无身份",
-            "请求只发往已配置的服务商端点和 MCP 服务器",
+            "请求只发往已配置的服务商端点和 MCP 服务器；内置工具在调用时会使用各自的服务（网络搜索：Exa、Bing 或 DuckDuckGo；天气：Open-Meteo）",
             "隐私清单声明不收集数据、无跟踪域名",
             "无需经过任何人即可导出和备份你的数据"
           ]
         },
         "zh-Hant": {
           "name": "隱私優先設計",
-          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈，請求只送往你的服務商與 MCP 伺服器。",
+          "summary": "沒有帳號、沒有雲端、沒有分析 SDK；對話與記憶存在本地 SwiftData，Key 在 Apple 鑰匙圈。請求只發給你配置的服務商與 MCP 伺服器；使用內建的網頁搜尋與天氣工具時，它們會另行聯絡各自的服務（Exa、Bing 或 DuckDuckGo；Open-Meteo）。",
           "points": [
             "沒有帳號、註冊或身分",
-            "請求只送往設定好的服務商端點與 MCP 伺服器",
+            "請求只發往已配置的服務商端點與 MCP 伺服器；內建工具在呼叫時會使用各自的服務（網頁搜尋：Exa、Bing 或 DuckDuckGo；天氣：Open-Meteo）",
             "隱私權限清單宣告不收集任何資料、沒有追蹤網域",
             "匯出與備份你的資料，無需詢問任何人"
           ]
         },
         "ja": {
           "name": "プライバシー・バイ・デザイン",
-          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存され、リクエストは設定したプロバイダーと MCP サーバーにだけ送られます。",
+          "summary": "アカウントなし、クラウドなし、分析 SDK なし。チャットとメモリはローカルの SwiftData、キーは Apple キーチェーンに保存されます。リクエストは設定したプロバイダーと MCP サーバーにのみ送られます。内蔵の Web 検索と天気ツールは、呼び出す際にそれぞれのサービス（Exa、Bing または DuckDuckGo；Open-Meteo）に連絡します。",
           "points": [
             "アカウント、サインアップ、ID なし",
-            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信",
+            "リクエストは設定済みのプロバイダーエンドポイントと MCP サーバーにのみ送信。内蔵ツールは呼び出し時にそれぞれのサービスを使用（Web 検索：Exa、Bing または DuckDuckGo；天気：Open-Meteo）",
             "プライバシーマニフェストは収集データなし・追跡ドメインなしを宣言",
             "誰にも頼まずにデータをエクスポート、バックアップ"
           ]
         },
         "ko": {
           "name": "설계부터 개인정보 보호",
-          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData, 키는 Apple 키체인에 있으며 요청은 설정한 공급자와 MCP 서버에만 전달됩니다.",
+          "summary": "계정 없음, 클라우드 없음, 분석 SDK 없음. 대화와 메모리는 로컬 SwiftData에, 키는 Apple 키체인에 저장됩니다. 요청은 설정한 공급자와 MCP 서버에만 전달됩니다. 내장 웹 검색과 날씨 도구는 호출할 때 각자의 서비스(Exa, Bing 또는 DuckDuckGo; Open-Meteo)에 별도로 연락합니다.",
           "points": [
             "계정, 가입, 신원 없음",
-            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송",
+            "요청은 설정된 공급자 엔드포인트와 MCP 서버에만 전송. 내장 도구는 호출 시 각자의 서비스 사용(웹 검색: Exa, Bing 또는 DuckDuckGo; 날씨: Open-Meteo)",
             "개인정보 매니페스트에 수집 데이터 없음, 추적 도메인 없음 선언",
             "누구에게도 묻지 않고 데이터 내보내기와 백업"
           ]
         },
         "es": {
           "name": "Privacidad por diseño",
-          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local, las claves en el Llavero de Apple y las peticiones solo van a tu proveedor y a los servidores MCP.",
+          "summary": "Sin cuenta, sin nube y sin SDK de analítica; los chats y recuerdos viven en SwiftData local y las claves en el Llavero de Apple. Las peticiones solo van a tu proveedor y a los servidores MCP; las herramientas integradas de búsqueda web y clima contactan además con sus propios servicios (Exa, Bing o DuckDuckGo; Open-Meteo) cuando las usas.",
           "points": [
             "Sin cuenta, registro ni identidad",
-            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP",
+            "Las peticiones solo van a los endpoints del proveedor configurado y a los servidores MCP; las herramientas integradas usan sus propios servicios cuando las invocas (búsqueda web: Exa, Bing o DuckDuckGo; clima: Open-Meteo)",
             "El manifiesto de privacidad declara datos no recogidos y dominios no rastreados",
             "Exporta y copia tus datos sin pedir permiso a nadie"
           ]

@@ -10,6 +10,9 @@
 // 2. Re-runs the generator checks: the README core block and FEATURES.md.
 // 3. Scans the public docs for claims the privacy correction retired, so the
 //    old wording cannot come back through a hand-edit.
+// 4. Scans features.json itself (every language) for the same retired claims.
+// 5. Requires the privacy copy — every language — to name the built-in tools'
+//    third-party services (Exa, Open-Meteo).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -58,6 +61,41 @@ for (const file of ['README.md', 'README.zh-CN.md', 'FEATURES.md']) {
   const text = readFileSync(p, 'utf8');
   for (const phrase of RETIRED) {
     if (text.includes(phrase)) fail(`${file} still says "${phrase}"`);
+  }
+}
+
+// 4. The same scan against features.json itself, every language included —
+// the English copy was corrected but the translations drifted, and the
+// generated features pages rendered the retired claim in five languages.
+const strings = [];
+const collect = (v) => {
+  if (typeof v === 'string') strings.push(v);
+  else if (Array.isArray(v)) v.forEach(collect);
+  else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+};
+collect(data);
+for (const s of strings) {
+  for (const phrase of RETIRED) {
+    if (s.includes(phrase)) fail(`features.json still says "${phrase}"`);
+  }
+}
+
+// 5. Privacy rail: the corrected claim names the built-in tools' third-party
+// services. Every language must carry them too — a translation that only says
+// "requests go to your provider and MCP servers" is the retired claim again.
+const privacy = data.features.find((f) => f.id === 'privacy');
+const enSlots = [['summary', privacy.summary], ['points[1]', privacy.points[1] || '']];
+for (const [label, text] of enSlots) {
+  for (const svc of ['Exa', 'Open-Meteo']) {
+    if (!text.includes(svc)) fail(`privacy ${label} is missing "${svc}"`);
+  }
+}
+for (const [lang, t] of Object.entries(privacy.translations || {})) {
+  const tSlots = [['summary', t.summary || ''], ['points[1]', (t.points || [])[1] || '']];
+  for (const [label, text] of tSlots) {
+    for (const svc of ['Exa', 'Open-Meteo']) {
+      if (!text.includes(svc)) fail(`privacy ${lang} ${label} is missing "${svc}"`);
+    }
   }
 }
 
