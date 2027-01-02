@@ -878,14 +878,15 @@
     {
       "id": "built-in-tools",
       "category": "mcp-tools",
-      "name": "Seventeen built-in tools",
-      "summary": "Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
+      "name": "Eighteen built-in tools",
+      "summary": "Eighteen tools across seven families need no extra API key or server: web search, page reading, weather, calendar, reminders, location, places, travel time, interactive charts, and ask-you.",
       "points": [
         "Web Search — Exa first, Bing and DuckDuckGo behind it",
         "Read Page / Fetch URL",
         "Weather — current conditions and a short forecast from Open-Meteo, no key",
         "Calendar and Reminders with write confirmation",
         "Location, Places and Travel Time",
+        "Charts — render_chart produces interactive SVG charts with Chart/Table toggle",
         "Ask You — up to four questions mid-answer",
         "Sits in the same picker as MCP servers"
       ],
@@ -896,82 +897,88 @@
       "readmeSection": "Built-in tools: seventeen that need no key and no server",
       "translations": {
         "zh": {
-          "name": "十七个内置工具",
-          "summary": "十七个工具、六个家族，无需额外 API Key 也无需服务器：网页搜索、读页面、天气、日历、提醒、位置、地点、行程时间和向你提问。",
+          "name": "十八个内置工具",
+          "summary": "七大类共十八个内置工具，无需额外 API Key 或服务器：网页搜索、读取网页、天气、日历、提醒、位置、地点、出行耗时、交互式图表与向你提问。",
           "points": [
-            "网页搜索 —— Exa 优先，背后是 Bing 和 DuckDuckGo",
-            "读页面 / 抓取 URL",
-            "天气 —— Open-Meteo 的实时天气与简短预报，无需 Key",
-            "日历与提醒，写入前确认",
-            "位置、地点与行程时间",
-            "向你提问 —— 回答中途最多问四个问题",
-            "和 MCP 服务器在同一个选择器里"
+            "网页搜索 —— Exa 优先，Bing 与 DuckDuckGo 兜底",
+            "读取网页 / 获取 URL",
+            "天气 —— 基于 Open-Meteo 获取实时天气与短期预报，无需 Key",
+            "日历与提醒事项，写入前确认",
+            "位置、地点与出行耗时",
+            "图表 —— render_chart 生成带图表/表格切换的交互式 SVG 图表",
+            "向你提问 —— 回答中途最多提出四个问题",
+            "与 MCP 服务器共用同一选择器"
           ]
         },
         "zh-Hant": {
-          "name": "十七個內建工具",
-          "summary": "六個家族共十七個工具，不需要額外的 API Key 或伺服器：網頁搜尋、讀取頁面、天氣、日曆、提醒事項、位置、地點、行程時間與向你提問。",
+          "name": "十八個內建工具",
+          "summary": "七大類共十八個內建工具，無需額外 API Key 或伺服器：網頁搜尋、讀取網頁、天氣、行事曆、提醒、位置、地點、出行時間、互動式圖表與向你提問。",
           "points": [
-            "網頁搜尋 —— 優先 Exa，其次 Bing 與 DuckDuckGo",
-            "讀取頁面 / 取得 URL",
-            "天氣 —— Open-Meteo 的即時天氣與簡短預報，不需要 Key",
-            "日曆與提醒事項，寫入前先確認",
-            "位置、地點與行程時間",
-            "向你提問 —— 回答中途最多問四個問題",
-            "與 MCP 伺服器在同一個選擇器裡"
+            "網頁搜尋 —— Exa 優先，Bing 與 DuckDuckGo 備援",
+            "讀取網頁 / 取得 URL",
+            "天氣 —— 透過 Open-Meteo 取得即時天氣與短期預報，免 Key",
+            "行事曆與提醒事項，寫入前確認",
+            "位置、地點與出行時間",
+            "圖表 —— render_chart 產生可切換圖表/表格的互動式 SVG 圖表",
+            "向你提問 —— 回覆途中最多提出四個問題",
+            "與 MCP 伺服器共用同一選擇器"
           ]
         },
         "ja": {
-          "name": "17 個の内蔵ツール",
-          "summary": "6 ファミリー・17 個のツールは追加の API キーもサーバーも不要です。Web 検索、ページ読み取り、天気、カレンダー、リマインダー、位置情報、場所、移動時間、ユーザーへの質問に対応します。",
+          "name": "18 個の組み込みツール",
+          "summary": "追加の API キーやサーバー不要の 7 分類・18 ツール：Web 検索、ページ読み取り、天気、カレンダー、リマインダー、位置情報、場所、移動時間、インタラクティブグラフ、質問カード。",
           "points": [
-            "Web 検索 — Exa を優先し、Bing と DuckDuckGo をフォールバック",
-            "Read Page / Fetch URL",
-            "天気 — Open-Meteo の現況と短期予報、キー不要",
+            "Web 検索 — Exa 優先、Bing / DuckDuckGo が控え",
+            "ページ読み取り / URL 取得",
+            "天気 — Open-Meteo で現在と短期予報を取得、キー不要",
             "カレンダーとリマインダー（書き込み前に確認）",
-            "位置情報、場所、移動時間",
-            "Ask You — 回答の途中で最大 4 つの質問",
-            "MCP サーバーと同じピッカーに並ぶ"
+            "位置情報・場所・移動時間",
+            "グラフ — render_chart で表切替付きの SVG グラフを描画",
+            "質問カード — 回答途中で最大 4 問まで確認",
+            "MCP サーバーと同じピッカーに統合"
           ]
         },
         "ko": {
-          "name": "17개 기본 도구",
-          "summary": "6개 계열 17개 도구는 추가 API 키나 서버가 필요 없습니다. 웹 검색, 페이지 읽기, 날씨, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 사용자에게 묻기를 제공합니다.",
+          "name": "18개 내장 도구",
+          "summary": "추가 API 키나 서버 없이 쓰는 7개 계열 18개 도구: 웹 검색, 페이지 읽기, 날씨, 캘린더, 미리 알림, 위치, 장소, 이동 시간, 대화형 차트, 질문하기.",
           "points": [
-            "웹 검색 — Exa 우선, Bing과 DuckDuckGo 대체",
+            "웹 검색 — Exa 우선, Bing 및 DuckDuckGo 백업",
             "페이지 읽기 / URL 가져오기",
-            "날씨 — Open-Meteo의 현재 날씨와 짧은 일기 예보, 키 불필요",
-            "캘린더와 미리 알림, 쓰기 전 확인",
-            "위치, 장소, 이동 시간",
-            "Ask You — 답변 중 최대 4개 질문",
-            "MCP 서버와 같은 선택기"
+            "날씨 — Open-Meteo 실시간·단기 예보, 키 불필요",
+            "캘린더 및 미리 알림(쓰기 전 확인)",
+            "위치, 장소 및 이동 시간",
+            "차트 — render_chart로 표 전환 지원 SVG 차트 생성",
+            "질문하기 — 답변 도중 최대 4개 질문",
+            "MCP 서버와 동일한 선택기에서 관리"
           ]
         },
         "es": {
-          "name": "Diecisiete herramientas integradas",
-          "summary": "Diecisiete herramientas en seis familias no necesitan clave de API ni servidor adicional: búsqueda web, lectura de páginas, clima, calendario, recordatorios, ubicación, lugares, tiempo de trayecto y preguntarte.",
+          "name": "Dieciocho herramientas integradas",
+          "summary": "Dieciocho herramientas en siete familias sin clave API ni servidor extra: búsqueda web, lectura de páginas, tiempo, calendario, recordatorios, ubicación, lugares, tiempo de viaje, gráficos interactivos y preguntas.",
           "points": [
             "Búsqueda web — Exa primero, Bing y DuckDuckGo detrás",
-            "Leer página / obtener URL",
-            "Clima — condiciones actuales y pronóstico corto de Open-Meteo, sin clave",
-            "Calendario y recordatorios con confirmación antes de escribir",
-            "Ubicación, lugares y tiempo de trayecto",
-            "Preguntarte — hasta cuatro preguntas durante la respuesta",
-            "Conviven en el mismo selector que los servidores MCP"
+            "Leer página / Obtener URL",
+            "Tiempo — estado actual y pronóstico corto con Open-Meteo, sin clave",
+            "Calendario y recordatorios con confirmación de escritura",
+            "Ubicación, lugares y tiempo de viaje",
+            "Gráficos — render_chart crea gráficos SVG con cambio a tabla",
+            "Preguntarte — hasta cuatro preguntas en medio de la respuesta",
+            "En el mismo selector que los servidores MCP"
           ]
         }
       },
       "core": true,
       "readme": {
-        "intro": "Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.",
+        "intro": "Eighteen tools across seven families need no extra API key or server: web search, page reading, weather, calendar, reminders, location, places, travel time, interactive charts, and ask-you.",
         "points": [
-          "**Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show",
-          "**Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen",
-          "**Weather** reads current conditions and a short forecast from Open-Meteo with no key or account — temperature, feels-like, humidity and wind — and a reply can carry a weather card with an hourly strip and the next days",
-          "**Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose",
-          "**Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored",
-          "**Location**, **Places** and **Travel Time** answer from the phone's own map data, so \"how long to the airport\" comes back as a duration and a distance",
-          "Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking"
+          "Web Search — Exa first, Bing and DuckDuckGo behind it",
+          "Read Page / Fetch URL",
+          "Weather — current conditions and a short forecast from Open-Meteo, no key",
+          "Calendar and Reminders with write confirmation",
+          "Location, Places and Travel Time",
+          "Charts — render_chart produces interactive SVG charts with Chart/Table toggle",
+          "Ask You — up to four questions mid-answer",
+          "Sits in the same picker as MCP servers"
         ],
         "note": "> **Most of these never leave the device.** Web Search asks Exa, Bing or DuckDuckGo, and Weather asks Open-Meteo. Read Page reads on the device; a page this phone cannot read may be handed to Exa, but that switch is **off until you turn it on**. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere."
       }
@@ -1126,10 +1133,11 @@
       "id": "work-trace",
       "category": "mcp-tools",
       "name": "Work trace",
-      "summary": "A turn's thinking and tool calls fold into one line saying how long it thought and how many tools it called; open it for every call and its result.",
+      "summary": "A turn's thinking and tool calls fold into one clean line showing elapsed time and tool count, with active step shimmer, a progress spine, and smooth step expansion.",
       "points": [
         "Stays after the turn ends",
-        "Shows arguments, latency, token delta and result per call",
+        "Active step shimmer and spine progress indicator while running",
+        "Smoothly expands new steps with arguments, latency, token delta and result",
         "Auto-expand setting in Chat preferences"
       ],
       "tier": "free",
@@ -1140,47 +1148,52 @@
       "translations": {
         "zh": {
           "name": "工作轨迹",
-          "summary": "一轮里的思考和工具调用折成一行，写着想了多久、调了几次工具；展开是每个调用和它的结果。",
+          "summary": "一轮回复的思考过程与工具调用折叠为一行，展示耗时与调用次数；运行中带有活跃微光、进度脊线与平滑展开动画。",
           "points": [
-            "回答结束后仍然留着",
-            "显示每次调用的参数、耗时、token 增减和结果",
-            "聊天偏好设置里有自动展开开关"
+            "回复结束后保留可回看",
+            "运行中显示活跃步骤微光与进度脊线",
+            "新步骤平滑展开，展示参数、耗时、token 增量与结果",
+            "可在对话偏好中设置自动展开"
           ]
         },
         "zh-Hant": {
           "name": "工作軌跡",
-          "summary": "一輪對話的思考與工具呼叫會收成一行，說明思考了多久、呼叫了幾個工具；展開後可看到每次呼叫與其結果。",
+          "summary": "一輪回覆的思考過程與工具呼叫折疊為一行，顯示耗時與次數；執行中附帶活躍微光、進度脊線與平滑展開動畫。",
           "points": [
-            "對話結束後仍然保留",
-            "每次呼叫顯示參數、延遲、Token 變化與結果",
-            "自動展開可在聊天偏好設定中開啟"
+            "回覆結束後保留可回看",
+            "執行中顯示活躍步驟微光與進度脊線",
+            "新步驟平滑展開，顯示參數、耗時、token 增量與結果",
+            "可在對話偏好中設定自動展開"
           ]
         },
         "ja": {
-          "name": "作業トレース",
-          "summary": "1 ターンの思考とツール呼び出しが 1 行にまとまり、思考時間とツール呼び出し回数を表示。開くと各呼び出しと結果を確認できます。",
+          "name": "ワークトレース",
+          "summary": "思考とツール呼び出しを 1 行にまとめ、経過時間と呼び出し回数を表示。実行中はアクティブ光彩、進行ライン、滑らかな展開アニメーションで状態を示します。",
           "points": [
-            "ターンの終了後も残る",
-            "呼び出しごとの引数、遅延、トークン増減、結果を表示",
-            "チャット設定で自動展開を指定可能"
+            "回答終了後も履歴として残る",
+            "実行中のステップにシマーと進行ラインを表示",
+            "引数・所要時間・トークン差分・結果を滑らかに展開",
+            "チャット設定で自動展開を切り替え可能"
           ]
         },
         "ko": {
           "name": "작업 추적",
-          "summary": "한 턴의 사고와 도구 호출이 한 줄로 접혀, 얼마나 생각했고 도구를 몇 번 불렀는지 표시합니다. 펼치면 각 호출과 결과를 봅니다.",
+          "summary": "한 턴의 사고 과정과 도구 호출을 한 줄로 접어 소요 시간과 횟수를 보여주며, 실행 중에는 활성 시머, 진행 라인, 부드러운 확장 애니메이션을 제공합니다.",
           "points": [
-            "턴이 끝난 뒤에도 유지",
-            "호출별 인수, 지연, 토큰 증감, 결과 표시",
-            "채팅 설정에서 자동 펼치기 설정"
+            "턴 종료 후에도 기록 유지",
+            "실행 중 활성 단계 시머 및 진행 라인 표시",
+            "인자, 지연 시간, 토큰 증감, 결과를 부드럽게 확장",
+            "채팅 환경설정에서 자동 확장 설정 가능"
           ]
         },
         "es": {
           "name": "Traza de trabajo",
-          "summary": "El razonamiento y las llamadas a herramientas de un turno se pliegan en una línea que dice cuánto pensó y cuántas herramientas llamó; ábrela para ver cada llamada y su resultado.",
+          "summary": "El razonamiento y las llamadas a herramientas se pliegan en una línea con tiempo y conteo, con brillo en el paso activo, línea de progreso y expansión fluida.",
           "points": [
-            "Permanece cuando termina el turno",
-            "Muestra argumentos, latencia, diferencia de tokens y resultado de cada llamada",
-            "Ajuste de autoexpandir en preferencias de chat"
+            "Permanece al terminar la respuesta",
+            "Brillo de paso activo e indicador de progreso en la línea",
+            "Expansión fluida con argumentos, latencia, tokens y resultado",
+            "Ajuste de autoexpansión en Preferencias de chat"
           ]
         }
       }
@@ -1188,11 +1201,12 @@
     {
       "id": "weather",
       "category": "mcp-tools",
-      "name": "Weather tool and weather cards",
-      "summary": "A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account; replies can show a weather card with hourly details.",
+      "name": "Weather tool and redesigned weather cards",
+      "summary": "A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account, rendered as a redesigned card with gradient SVG icons and temperature range bars.",
       "points": [
         "Current conditions, feels-like, humidity and wind",
-        "Daily forecast and hourly strip",
+        "Dimensional gradient SVG weather icons and daily range bars",
+        "City-name geocoding via Open-Meteo before MapKit fallback",
         "No API key required"
       ],
       "tier": "pro",
@@ -1202,48 +1216,53 @@
       "readmeSection": "Built-in tools: sixteen that need no key and no server",
       "translations": {
         "zh": {
-          "name": "天气工具与天气卡片",
-          "summary": "内置天气工具无需 Key 或账号，即可从 Open-Meteo 读取实时天气和简短预报；回复里可以显示带逐时细节的天气卡片。",
+          "name": "天气工具与新版天气卡片",
+          "summary": "内置天气工具通过 Open-Meteo 免 Key 获取实时天气与短期预报，并渲染为全新设计的渐变 SVG 图标与温差条天气卡片。",
           "points": [
-            "实时天气、体感温度、湿度和风力",
-            "逐日预报和逐时条",
-            "无需 API Key"
+            "显示实时温度、体感温度、湿度与风速",
+            "立体渐变 SVG 天气图标与每日温差范围条",
+            "优先使用 Open-Meteo 城市解析，再回退 MapKit",
+            "无需任何 API Key"
           ]
         },
         "zh-Hant": {
-          "name": "天氣工具與天氣卡片",
-          "summary": "內建天氣工具無需 Key 或帳號，即可從 Open-Meteo 讀取任何地點或你目前位置的天氣現況與簡短預報；回覆可顯示含逐時細節的天氣卡片。",
+          "name": "天氣工具與新版天氣卡片",
+          "summary": "內建天氣工具透過 Open-Meteo 免 Key 取得即時天氣與短期預報，並繪製為全新設計的漸層 SVG 圖示與溫差條天氣卡片。",
           "points": [
-            "天氣現況、體感溫度、濕度與風速",
-            "每日預報與逐時帶狀列",
-            "無需 API Key"
+            "顯示即時溫度、體感溫度、濕度與風速",
+            "立體漸層 SVG 天氣圖示與每日溫差範圍條",
+            "優先使用 Open-Meteo 城市解析，再回退 MapKit",
+            "無需任何 API Key"
           ]
         },
         "ja": {
-          "name": "天気ツールと天気カード",
-          "summary": "内蔵の天気ツールはキーやアカウントなしで Open-Meteo から現在の天気と短い予報を取得し、回答に時間別の詳細を含む天気カードを表示できます。",
+          "name": "天気ツールと刷新された天気カード",
+          "summary": "組み込みの天気ツールが Open-Meteo からキー不要で現在と短期予報を取得し、グラデーション SVG アイコンと気温レンジバー付きの新デザインカードで表示します。",
           "points": [
-            "現在の天気、体感温度、湿度、風",
-            "日別予報と時間別ストリップ",
+            "現在の気温・体感温度・湿度・風速を表示",
+            "立体グラデーション SVG アイコンと日別気温レンジバー",
+            "MapKit より先に Open-Meteo で都市名を解決",
             "API キー不要"
           ]
         },
         "ko": {
-          "name": "날씨 도구와 날씨 카드",
-          "summary": "기본 날씨 도구는 키나 계정 없이 Open-Meteo에서 현재 날씨와 짧은 예보를 읽고, 답변에 시간별 세부 정보가 담긴 날씨 카드를 표시할 수 있습니다.",
+          "name": "날씨 도구 및 새 날씨 카드",
+          "summary": "내장 날씨 도구가 Open-Meteo에서 키 없이 실시간 날씨와 단기 예보를 가져와 그라데이션 SVG 아이콘과 일교차 막대가 있는 새 카드로 보여줍니다.",
           "points": [
-            "현재 날씨, 체감 온도, 습도, 바람",
-            "일별 예보와 시간별 스트립",
+            "현재 기온, 체감 온도, 습도 및 풍속 표시",
+            "입체 그라데이션 SVG 아이콘과 일별 기온 범위 막대",
+            "MapKit 전에 Open-Meteo로 도시명 지오코딩",
             "API 키 불필요"
           ]
         },
         "es": {
-          "name": "Herramienta de clima y tarjetas de clima",
-          "summary": "Una herramienta de clima integrada lee condiciones actuales y un pronóstico breve de Open-Meteo sin clave ni cuenta; las respuestas pueden mostrar una tarjeta del clima con detalles por hora.",
+          "name": "Herramienta del tiempo y tarjetas rediseñadas",
+          "summary": "La herramienta integrada lee el tiempo actual y pronóstico en Open-Meteo sin clave, con un diseño renovado de iconos SVG degradados y barras de rango térmico.",
           "points": [
             "Condiciones actuales, sensación térmica, humedad y viento",
-            "Pronóstico diario y tira por horas",
-            "No hace falta clave de API"
+            "Iconos SVG con degradado y barras diarias de temperatura",
+            "Geocodificación de ciudades vía Open-Meteo antes de MapKit",
+            "Sin clave API"
           ]
         }
       }
@@ -1451,13 +1470,13 @@
     {
       "id": "memory",
       "category": "chat",
-      "name": "Memory — on-device long-term memory",
-      "summary": "The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.",
+      "name": "Two-tier Memory — on-device long-term memory",
+      "summary": "Two-tier long-term memory learns durable facts and preferences on your device, retrieves them with hybrid matching and free-form convergent tags, and runs decoupled from title naming.",
       "points": [
-        "Review, edit or delete any memory",
-        "Switch memory on or off per chat",
-        "Memories are kept in SwiftData; each note holds up to 1,000 characters",
-        "A capsule shows what was just learned"
+        "Two-tier architecture with hybrid retrieval and free-form tags",
+        "Decoupled from manual and automatic title naming",
+        "Review, edit or delete any memory; switch on/off per chat",
+        "Stored locally in SwiftData with a reveal capsule"
       ],
       "tier": "pro",
       "since": "1.1.4",
@@ -1466,77 +1485,77 @@
       "readmeSection": "Memory: AI remembers you across chats",
       "translations": {
         "zh": {
-          "name": "记忆 —— 存在设备上的长期记忆",
-          "summary": "助手从你的对话里学习持久的事实和偏好，存在你的设备上，并在之后的对话中应用。",
+          "name": "双层记忆 —— 本地长期记忆",
+          "summary": "双层长期记忆在本地记录持久事实与偏好，采用混合检索与自由收敛标签，并与标题生成流程完全解耦。",
           "points": [
-            "查看、修改或删除任意记忆",
-            "按对话开关记忆",
-            "记忆保存在 SwiftData；每条笔记最多 1000 字",
-            "胶囊显示刚学到的内容"
+            "双层架构，支持混合检索与自由收敛标签",
+            "与手动及自动标题生成解耦",
+            "支持查看、编辑、删除及单聊开关",
+            "保存在本地 SwiftData，更新时胶囊提示"
           ]
         },
         "zh-Hant": {
-          "name": "記憶 —— 裝置上的長期記憶",
-          "summary": "助理會從對話中學習長期有效的事實與偏好，存在你的裝置上，並在之後的對話中套用。",
+          "name": "雙層記憶 —— 本機長期記憶",
+          "summary": "雙層長期記憶在本機記錄持久事實與偏好，採用混合檢索與自由收斂標籤，並與標題產生流程完全解耦。",
           "points": [
-            "檢視、編輯或刪除任何記憶",
-            "按對話開啟或關閉記憶",
-            "記憶保存在 SwiftData；每則筆記最多 1,000 字元",
-            "膠囊會顯示剛剛學到的內容"
+            "雙層架構，支援混合檢索與自由收斂標籤",
+            "與手動及自動標題產生解耦",
+            "支援檢視、編輯、刪除及單聊開關",
+            "儲存在本機 SwiftData，更新時膠囊提示"
           ]
         },
         "ja": {
-          "name": "メモリ — 端末内の長期記憶",
-          "summary": "アシスタントはチャットから長く使える事実や好みを学び、端末内に保存して以降の会話で活かします。",
+          "name": "2 層メモリ — オンデバイス長期記憶",
+          "summary": "2 層構成の長期メモリが事実や好みを端末内に保存し、自由形式タグによるハイブリッド検索で活用。タイトル生成とも完全に分離されています。",
           "points": [
-            "メモリを確認、編集、削除",
-            "チャットごとにメモリをオン／オフ",
-            "メモリは SwiftData に保存され、1 件最大 1,000 文字",
-            "新しく学習した内容をカプセルで表示"
+            "自由形式タグによるハイブリッド検索を備えた 2 層構成",
+            "手動・自動のタイトル生成から分離",
+            "確認・編集・削除とチャットごとのオン/オフに対応",
+            "SwiftData にローカル保存し、更新時はカプセルで通知"
           ]
         },
         "ko": {
-          "name": "메모리 — 기기 내 장기 기억",
-          "summary": "어시스턴트가 대화에서 오래 유효한 사실과 선호를 배우고, 기기에 저장해 이후 대화에 적용합니다.",
+          "name": "2계층 메모리 — 기기 내 장기 기억",
+          "summary": "2계층 장기 메모리가 기기 내에 지속적인 사실과 선호도를 저장하고 자유 형식 태그 기반 하이브리드 검색으로 활용하며, 제목 생성과 분리되어 동작합니다.",
           "points": [
-            "메모리 검토, 편집 또는 삭제",
-            "대화별 메모리 켜기/끄기",
-            "메모리는 SwiftData에 저장, 항목당 최대 1,000자",
-            "방금 배운 내용을 캡슐로 표시"
+            "자유 형식 태그 기반 하이브리드 검색 2계층 구조",
+            "수동 및 자동 제목 생성 파이프라인과 분리",
+            "조회·편집·삭제 및 채팅별 켜기/끄기 지원",
+            "SwiftData 로컬 저장 및 업데이트 캡슐 표시"
           ]
         },
         "es": {
-          "name": "Memoria — memoria a largo plazo en el dispositivo",
-          "summary": "El asistente aprende hechos y preferencias duraderos de tus chats, los guarda en tu dispositivo y los aplica en conversaciones posteriores.",
+          "name": "Memoria de dos niveles en el dispositivo",
+          "summary": "La memoria a largo plazo de dos niveles guarda hechos y preferencias localmente, los recupera de forma híbrida con etiquetas libres y funciona separada de los títulos.",
           "points": [
-            "Revisa, edita o borra cualquier recuerdo",
-            "Activa o desactiva la memoria por chat",
-            "Los recuerdos se guardan en SwiftData; cada nota admite hasta 1.000 caracteres",
-            "Una cápsula muestra lo que acaba de aprender"
+            "Arquitectura de dos niveles con recuperación híbrida y etiquetas libres",
+            "Desacoplada del nombrado manual y automático de títulos",
+            "Revisa, edita o borra cualquier recuerdo y actívala por chat",
+            "Guardada en SwiftData con cápsula de aviso"
           ]
         }
       },
       "core": true,
       "readme": {
-        "intro": "The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.",
+        "intro": "Two-tier long-term memory learns durable facts and preferences on your device, retrieves them with hybrid matching and free-form convergent tags, and runs decoupled from title naming.",
         "points": [
-          "Learned from your conversations, then **merged under explicit capacity and protection rules** instead of blindly appended",
-          "Every entry is **visible, editable and deletable** — you can fix what it got wrong, or delete a single fact without wiping everything",
-          "Shown as a **pill in the composer** so you always know whether memory is active for this conversation",
-          "Settles **inside the same run as the answer**, so a finished reply means the memory is finished too"
+          "Two-tier architecture with hybrid retrieval and free-form tags",
+          "Decoupled from manual and automatic title naming",
+          "Review, edit or delete any memory; switch on/off per chat",
+          "Stored locally in SwiftData with a reveal capsule"
         ]
       }
     },
     {
       "id": "compact",
       "category": "chat",
-      "name": "Compact — context compaction",
-      "summary": "Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.",
+      "name": "Compact — context compaction and prompt caching",
+      "summary": "Fold all completed turns into a concise summary with stepped tool clearing and stabilized prompt caching, so long chats keep going reliably.",
       "points": [
-        "Marks the fold and what it was worth (for example 123K into 22K)",
-        "Summary is sent as its own block ahead of the prompt",
-        "Every original turn stays in the transcript",
-        "Pro, runs only when asked"
+        "Folds all completed turns cleanly instead of retaining the last turn",
+        "Stepped tool clearing and stabilized prompt cache hits",
+        "Every original turn stays visible in the transcript",
+        "Pro, runs manually or automatically at your threshold"
       ],
       "tier": "pro",
       "since": "2.0.0",
@@ -1545,64 +1564,64 @@
       "readmeSection": "Compact: fold a long conversation without losing it",
       "translations": {
         "zh": {
-          "name": "Compact —— 上下文压缩",
-          "summary": "把长对话最早的几轮折成一份摘要，在原处留一条标记，让对话继续而不是失败。",
+          "name": "Compact —— 上下文压缩与提示词缓存",
+          "summary": "将已完成轮次完整折叠为精炼摘要，配合分步工具清理与更稳定的提示词缓存，让长对话持续顺畅。",
           "points": [
-            "标记折叠位置和省了多少（例如 123K 折成 22K）",
-            "摘要作为独立一块放在提示前面发送",
-            "每一轮原始对话都留在记录里",
-            "Pro 功能，只在你要求时运行"
+            "完整折叠所有已完成轮次",
+            "分步清理工具输出，提升提示词缓存稳定性",
+            "所有原始对话仍完整保留在聊天记录中",
+            "Pro 功能，支持手动与按阈值自动触发"
           ]
         },
         "zh-Hant": {
-          "name": "Compact —— 上下文壓縮",
-          "summary": "把長對話最早的幾輪收成一段摘要，並標記發生位置，讓對話可以繼續而不是失敗。",
+          "name": "Compact —— 上下文壓縮與提示詞快取",
+          "summary": "將已完成輪次完整折疊為精煉摘要，搭配分步工具清理與更穩定的提示詞快取，讓長對話持續順暢。",
           "points": [
-            "標記壓縮位置與效果（例如 123K 變 22K）",
-            "摘要作為獨立區塊放在提示詞之前送出",
-            "每一輪原始對話仍保留在紀錄中",
-            "Pro 功能，僅在你要求時執行"
+            "完整折疊所有已完成輪次",
+            "分步清理工具輸出，提升提示詞快取穩定性",
+            "所有原始對話仍完整保留在聊天記錄中",
+            "Pro 功能，支援手動與依門檻自動觸發"
           ]
         },
         "ja": {
-          "name": "Compact — コンテキスト圧縮",
-          "summary": "長い会話の最初のターンを 1 つの要約にまとめ、その位置を示すので、会話が失敗せず続けられます。",
+          "name": "Compact — コンテキスト圧縮とプロンプトキャッシュ",
+          "summary": "完了したすべてのターンを簡潔な要約へ折りたたみ、ツール出力の段階的クリアと安定したプロンプトキャッシュで長い会話を支えます。",
           "points": [
-            "圧縮した位置と効果を表示（例：123K を 22K に）",
-            "要約はプロンプトの前に独立したブロックとして送信",
-            "元のターンはすべて履歴に残る",
-            "Pro 機能、求められたときだけ実行"
+            "完了済みの全ターンをきれいに折りたたみ",
+            "段階的なツール出力クリアとキャッシュ命中率の安定化",
+            "元の会話ターンはすべて履歴に残る",
+            "Pro 機能：手動・自動しきい値実行に対応"
           ]
         },
         "ko": {
-          "name": "Compact — 컨텍스트 압축",
-          "summary": "긴 대화의 처음 몇 턴을 하나의 요약으로 접고 위치를 표시해, 대화가 실패하지 않고 계속됩니다.",
+          "name": "Compact — 컨텍스트 압축 및 프롬프트 캐싱",
+          "summary": "완료된 모든 턴을 간결한 요약으로 접고 단계별 도구 정리와 안정적인 프롬프트 캐싱으로 긴 대화를 매끄럽게 이어갑니다.",
           "points": [
-            "접은 위치와 효과 표시(예: 123K → 22K)",
-            "요약은 프롬프트 앞에 별도 블록으로 전송",
-            "모든 원본 턴은 기록에 남음",
-            "Pro 기능, 요청할 때만 실행"
+            "완료된 모든 턴을 깔끔하게 압축",
+            "단계별 도구 정리 및 프롬프트 캐시 적중 안정화",
+            "모든 원본 턴은 대화 기록에 그대로 유지",
+            "Pro 기능: 수동 및 임계값 자동 실행 지원"
           ]
         },
         "es": {
-          "name": "Compact — compactación de contexto",
-          "summary": "Pliega los primeros turnos de una conversación larga en un resumen, marcado donde ocurrió, para que el chat siga en vez de fallar.",
+          "name": "Compact — compactación y caché de prompts",
+          "summary": "Pliega todos los turnos completados en un resumen conciso con limpieza escalonada de herramientas y caché de prompts más estable.",
           "points": [
-            "Marca el pliegue y lo que valió (por ejemplo 123K a 22K)",
-            "El resumen se envía como bloque propio delante del prompt",
-            "Todos los turnos originales permanecen en la transcripción",
-            "Pro, se ejecuta solo cuando se pide"
+            "Pliega todos los turnos completados de forma limpia",
+            "Limpieza escalonada y aciertos de caché más estables",
+            "Todos los turnos originales permanecen en la conversación",
+            "Función Pro: manual o automática según umbral"
           ]
         }
       },
       "core": true,
       "readme": {
-        "intro": "Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.",
+        "intro": "Fold all completed turns into a concise summary with stepped tool clearing and stabilized prompt caching, so long chats keep going reliably.",
         "points": [
-          "**Compact in the + menu** folds the conversation into one summary and leaves a rule where it happened, stating what the fold was worth — 123K into 22K, say",
-          "The summary is sent as **its own block in front of your prompt**, and everything after the cut goes as it was written",
-          "It **runs only when you ask**, never automatically, and never mid-reply",
-          "Long-running threads keep their opening, their decisions and the shape of the work, instead of the model forgetting the middle of a months-long chat"
+          "Folds all completed turns cleanly instead of retaining the last turn",
+          "Stepped tool clearing and stabilized prompt cache hits",
+          "Every original turn stays visible in the transcript",
+          "Pro, runs manually or automatically at your threshold"
         ]
       }
     },
@@ -1674,11 +1693,11 @@
       "id": "session-statistics",
       "category": "chat",
       "name": "Session Statistics",
-      "summary": "The ring above the input opens the conversation's account: context split, cache hit share, first-token wait and reply speed.",
+      "summary": "Redesigned usage overview with a context treemap, token trend chart, step waterfall, and clearer prompt cache hit tracking across providers.",
       "points": [
-        "Context split between system prompt, tool definitions and messages",
-        "Cache hit share and token totals",
-        "Timing: LLM time, tool time, total time, TTFT and tokens per second"
+        "Context treemap split across system prompt, tools and messages",
+        "Token trend chart and step waterfall view",
+        "Hardened cache hit/write accounting across API wires"
       ],
       "tier": "free",
       "since": "2.0.0",
@@ -1688,47 +1707,47 @@
       "translations": {
         "zh": {
           "name": "会话统计",
-          "summary": "输入框上方的圆环打开这一窗口的账目：上下文怎么分、缓存命中率、首字等待和回复速度。",
+          "summary": "全新设计的会话用量面板，包含上下文树状图、趋势图、步骤瀑布图以及更清晰的多厂商缓存命中统计。",
           "points": [
-            "上下文在系统提示、工具定义和消息之间怎么分",
-            "缓存命中率与 token 总量",
-            "耗时：LLM 耗时、工具耗时、总耗时、TTFT 和每秒 token 数"
+            "上下文树状图直观展示系统提示词、工具与消息占比",
+            "新增趋势图与步骤瀑布图",
+            "加固不同接口协议下的缓存读取/写入统计"
           ]
         },
         "zh-Hant": {
           "name": "工作階段統計",
-          "summary": "輸入框上方的圓環會打開這個對話的帳單：上下文分配、快取命中比例、首字等待與回覆速度。",
+          "summary": "全新設計的用量面板，包含上下文樹狀圖、趨勢圖、步驟瀑布圖與更清晰的多供應商快取命中統計。",
           "points": [
-            "系統提示詞、工具定義與訊息之間的上下文分配",
-            "快取命中比例與 Token 總數",
-            "計時：LLM 時間、工具時間、總時間、TTFT 與每秒 Token 數"
+            "上下文樹狀圖直觀呈現系統提示詞、工具與訊息占比",
+            "新增趨勢圖與步驟瀑布圖",
+            "強化不同 API 協定的快取讀取/寫入統計"
           ]
         },
         "ja": {
           "name": "セッション統計",
-          "summary": "入力欄上のリングから、この会話の内訳を開けます。コンテキストの配分、キャッシュヒット率、初回トークン待ち、回答速度を表示します。",
+          "summary": "ツリーマップ、推移グラフ、ステップウォーターフォールで使い方を可視化し、各プロバイダーのキャッシュ命中率も正確に追跡できるよう刷新しました。",
           "points": [
-            "システムプロンプト、ツール定義、メッセージ間のコンテキスト配分",
-            "キャッシュヒット率とトークン合計",
-            "時間：LLM 時間、ツール時間、合計時間、TTFT、毎秒トークン数"
+            "システムプロンプト・ツール・メッセージの内訳ツリーマップ",
+            "トークン推移グラフとステップウォーターフォール",
+            "API 形式ごとのキャッシュ読取/書込集計を強化"
           ]
         },
         "ko": {
           "name": "세션 통계",
-          "summary": "입력창 위 링을 누르면 이 대화의 내역이 열립니다. 컨텍스트 배분, 캐시 적중률, 첫 토큰 대기, 답변 속도를 표시합니다.",
+          "summary": "트리맵, 추세 차트, 단계별 워터폴로 사용량을 시각화하고 다양한 제공자의 프롬프트 캐시 적중률을 더 명확히 보여주는 개편된 통계 패널입니다.",
           "points": [
-            "시스템 프롬프트, 도구 정의, 메시지 간 컨텍스트 배분",
-            "캐시 적중률과 토큰 합계",
-            "시간: LLM 시간, 도구 시간, 총 시간, TTFT, 초당 토큰"
+            "시스템 프롬프트·도구·메시지 비중 트리맵",
+            "토큰 추세 차트 및 단계별 워터폴",
+            "API 프로토콜별 캐시 읽기/쓰기 집계 강화"
           ]
         },
         "es": {
           "name": "Estadísticas de sesión",
-          "summary": "El anillo sobre la entrada abre la cuenta de la ventana: reparto del contexto, porcentaje de aciertos de caché, espera del primer token y velocidad de respuesta.",
+          "summary": "Panel rediseñado con mapa de árbol del contexto, gráfico de tendencia, cascada de pasos y seguimiento más claro de la caché de prompts.",
           "points": [
-            "Reparto del contexto entre prompt de sistema, definiciones de herramientas y mensajes",
-            "Porcentaje de aciertos de caché y totales de tokens",
-            "Tiempos: tiempo de LLM, de herramientas, total, TTFT y tokens por segundo"
+            "Mapa de árbol dividido entre sistema, herramientas y mensajes",
+            "Gráfico de tendencia y vista de cascada por paso",
+            "Contabilidad reforzada de lectura/escritura de caché"
           ]
         }
       }
@@ -1737,10 +1756,11 @@
       "id": "reply-statistics",
       "category": "chat",
       "name": "Reply footer and Reply Statistics",
-      "summary": "Each reply's footer carries Reply Statistics, copy, share and a more menu with retry and delete; figures open in their own panel.",
+      "summary": "Each reply footer opens a redesigned Reply Statistics panel with hero KPI tiles, step waterfall breakdown, and overall cache hit emphasis.",
       "points": [
-        "Reply Statistics panel from the pie-chart button",
-        "Delete confirms in a system alert"
+        "Aligned hero KPI tiles and step waterfall",
+        "Highlights overall cache hit share alongside latest step",
+        "Copy, share, retry and delete actions right in the footer"
       ],
       "tier": "free",
       "since": "2.0.1",
@@ -1749,43 +1769,48 @@
       "readmeSection": "Everything else",
       "translations": {
         "zh": {
-          "name": "回复页脚与回复统计",
-          "summary": "每条回复的页脚带着回复统计、复制、分享，以及含重试和删除的更多菜单；数字打开在独立面板里。",
+          "name": "回复底栏与回复统计",
+          "summary": "每条回复底栏可打开新版回复统计面板，提供对齐的核心 KPI 卡片、步骤瀑布图以及全局缓存命中率高亮展示。",
           "points": [
-            "从饼图按钮打开回复统计面板",
-            "删除会在系统弹窗里先确认"
+            "整齐对齐的核心 KPI 指标卡与步骤瀑布图",
+            "高亮总缓存命中率并保留单步参考",
+            "底栏一键复制、分享、重试与删除"
           ]
         },
         "zh-Hant": {
-          "name": "回覆頁尾與回覆統計",
-          "summary": "每則回覆的頁尾有回覆統計、複製、分享，以及含重試和刪除的更多選單；數字在獨立面板中開啟。",
+          "name": "回覆底欄與回覆統計",
+          "summary": "每則回覆底欄可開啟新版回覆統計面板，提供對齊的核心 KPI 卡片、步驟瀑布圖以及整體快取命中率突顯。",
           "points": [
-            "從圓餅圖按鈕開啟回覆統計面板",
-            "刪除時在系統提示中確認"
+            "整齊對齊的核心 KPI 指標卡與步驟瀑布圖",
+            "突顯整體快取命中率並保留單步參考",
+            "底欄一鍵複製、分享、重試與刪除"
           ]
         },
         "ja": {
           "name": "返信フッターと返信統計",
-          "summary": "各返信のフッターに返信統計、コピー、共有、リトライと削除を含むその他メニューがあります。数値は専用パネルで開きます。",
+          "summary": "各返信のフッターから開く統計パネルを刷新し、揃った KPI タイル、ステップウォーターフォール、全体のキャッシュ命中率強調表示に対応しました。",
           "points": [
-            "円グラフボタンから返信統計パネルを開く",
-            "削除はシステムの確認アラートで確認"
+            "整列された KPI タイルとステップウォーターフォール",
+            "最新ステップとあわせて全体のキャッシュ命中率を強調",
+            "コピー・共有・再試行・削除をフッターに配置"
           ]
         },
         "ko": {
-          "name": "답변 푸터와 답변 통계",
-          "summary": "각 답변 푸터에 답변 통계, 복사, 공유, 재시도와 삭제가 있는 더보기 메뉴가 있습니다. 수치는 별도 패널에서 엽니다.",
+          "name": "답변 하단 바 및 답변 통계",
+          "summary": "각 답변의 하단 바에서 여는 통계 패널을 개편해 정렬된 핵심 KPI 타일, 단계별 워터폴, 전체 캐시 적중률 강조를 제공합니다.",
           "points": [
-            "원형 차트 버튼에서 답변 통계 패널 열기",
-            "삭제는 시스템 알림에서 확인"
+            "정렬된 핵심 KPI 타일과 단계별 워터폴",
+            "최신 단계와 함께 전체 캐시 적중률 강조",
+            "하단 바에서 복사·공유·재시도·삭제 지원"
           ]
         },
         "es": {
-          "name": "Pie de respuesta y estadísticas de respuesta",
-          "summary": "El pie de cada respuesta lleva Estadísticas de respuesta, copiar, compartir y un menú más con reintentar y borrar; las cifras se abren en su propio panel.",
+          "name": "Pie de respuesta y estadísticas",
+          "summary": "El pie de cada respuesta abre un panel renovado con tarjetas KPI alineadas, cascada por paso y énfasis en el acierto total de caché.",
           "points": [
-            "Panel de estadísticas de respuesta desde el botón de gráfico circular",
-            "Borrar confirma en una alerta del sistema"
+            "Tarjetas KPI alineadas y cascada de pasos",
+            "Resalta el porcentaje total de caché junto al último paso",
+            "Acciones de copiar, compartir, reintentar y borrar"
           ]
         }
       }
@@ -1794,11 +1819,11 @@
       "id": "smart-titles",
       "category": "chat",
       "name": "Smart titles",
-      "summary": "Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.",
+      "summary": "Auto-generated titles summarize the whole conversation instead of drifting toward the latest turn, run decoupled from memory, and keep book-title marks.",
       "points": [
-        "Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read",
-        "The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model",
-        "A name you type is never overwritten"
+        "Summarizes opening and closing turns within a token budget",
+        "Manual title summarization never modifies long-term memory",
+        "Preserves book-title marks and never overwrites a name you type"
       ],
       "tier": "free",
       "since": "2.0.0",
@@ -1808,57 +1833,57 @@
       "translations": {
         "zh": {
           "name": "智能标题",
-          "summary": "对话安静下来后才命名——根据整个话题，而不是第一句；命名不打扰对话，预算内的输入和可固定的标题模型让 token 开销很低；长按可以自己命名。",
+          "summary": "自动标题改为概括整段对话而不再偏向最后几轮，并与记忆流程解耦，同时保留书名号等标点。",
           "points": [
-            "在预算内使用首条消息、摘要和最近几条消息——起标题只花全文重读的一小部分",
-            "标题模型可以独立固定——指向一个便宜的模型，它不碰对话自己的模型",
-            "你输入的名字永远不会被覆盖"
+            "在预算内兼顾开头与后续轮次进行概括",
+            "手动总结标题不再影响长期记忆",
+            "保留书名号，且绝不覆盖用户手动命名的标题"
           ]
         },
         "zh-Hant": {
           "name": "智慧標題",
-          "summary": "對話安靜下來後才命名——依整個主題，而非第一則訊息；命名不打擾對話，預算內的輸入與可固定的標題模型讓 token 開銷很低；長按可自行命名。",
+          "summary": "自動標題改為概括整段對話而不再偏向最後幾輪，並與記憶流程解耦，同時保留書名號等標點。",
           "points": [
-            "在預算內使用第一則訊息、摘要與最近幾則訊息——下標題只花全文重讀的一小部分",
-            "標題模型可獨立固定——指向便宜的模型，它不碰對話自己的模型",
-            "你輸入的名稱不會被覆蓋"
+            "在預算內兼顧開頭與後續輪次進行概括",
+            "手動總結標題不再影響長期記憶",
+            "保留書名號，且絕不覆蓋使用者手動命名的標題"
           ]
         },
         "ja": {
           "name": "スマートタイトル",
-          "summary": "会話が落ち着いてからタイトルを付けます — 最初の質問ではなく会話全体に基づいて。命名は会話を中断せず、予算内の入力と固定可能なタイトル用モデルでトークン消費も抑えます。長押しで自分で名前を付けられます。",
+          "summary": "自動タイトルは直近の発言に偏らず会話全体を要約し、メモリ処理とも分離。作品名などの括弧記号も保持します。",
           "points": [
-            "最初のメッセージ、要約、直近数件を予算内で使用 — タイトル化は全文読み直しの一部のコスト",
-            "タイトル用モデルは別に固定可能 — 安いモデルを向けられますが、チャットのモデルには触れません",
-            "入力した名前は上書きされない"
+            "トークン予算内で冒頭と後半をバランスよく要約",
+            "手動タイトル生成が長期メモリを変更しない",
+            "括弧記号を保持し、手動命名は上書きしない"
           ]
         },
         "ko": {
           "name": "스마트 제목",
-          "summary": "대화가 잠잠해지면 제목을 붙입니다 — 첫 질문이 아니라 전체 주제에서. 이름 붙이기는 대화를 방해하지 않으며, 예산 안의 입력과 고정 가능한 제목 모델로 토큰 소비도 낮춥니다. 길게 눌러 직접 이름을 붙일 수 있습니다.",
+          "summary": "자동 제목이 마지막 턴에 치우치지 않고 전체 대화를 요약하며, 메모리와 분리되어 동작하고 꺾쇠괄호 등 기호도 유지합니다.",
           "points": [
-            "예산 안에서 첫 메시지, 요약, 마지막 몇 메시지 사용 — 제목 달기는 전문 재독의 일부 비용",
-            "제목 모델을 별도로 고정 가능 — 싼 모델을 향해도 대화 모델은 건드리지 않습니다",
-            "직접 입력한 이름은 덮어쓰지 않음"
+            "토큰 예산 안에서 초반과 후반 대화를 균형 있게 요약",
+            "수동 제목 요약이 장기 메모리에 영향을 주지 않음",
+            "작품명 기호를 보존하며 직접 입력한 제목은 덮어쓰지 않음"
           ]
         },
         "es": {
           "name": "Títulos inteligentes",
-          "summary": "Las conversaciones se nombran cuando se calman — a partir de todo el tema, no de la primera pregunta. Nombrar nunca interrumpe el chat, y la entrada presupuestada más un modelo de títulos fijable mantienen el coste de tokens bajo; mantén pulsado para nombrarla tú.",
+          "summary": "Los títulos automáticos resumen toda la conversación en vez de inclinarse al último turno, se ejecutan separados de la memoria y conservan signos de título.",
           "points": [
-            "Usa el primer mensaje, un resumen y los últimos mensajes dentro de un presupuesto — titular cuesta una fracción de releer todo",
-            "El modelo de títulos puede fijarse aparte — apunta uno barato y nunca toca el modelo del chat",
-            "Un nombre que escribas nunca se sobrescribe"
+            "Resume inicio y cierre dentro de un presupuesto de tokens",
+            "Generar el título manualmente nunca toca la memoria",
+            "Conserva marcas de título y nunca sobrescribe un nombre propio"
           ]
         }
       },
       "core": true,
       "readme": {
-        "intro": "Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.",
+        "intro": "Auto-generated titles summarize the whole conversation instead of drifting toward the latest turn, run decoupled from memory, and keep book-title marks.",
         "points": [
-          "Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read",
-          "The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model",
-          "A name you type is never overwritten"
+          "Summarizes opening and closing turns within a token budget",
+          "Manual title summarization never modifies long-term memory",
+          "Preserves book-title marks and never overwrites a name you type"
         ]
       }
     },
@@ -2278,11 +2303,11 @@
       "id": "composer",
       "category": "chat",
       "name": "Composer",
-      "summary": "The input grows with your text, opens into a full-screen editor and submits with the keyboard Send key; the row above holds the context ring and preset.",
+      "summary": "The input grows with your text, opens into a full-screen editor, supports hardware keyboard shortcuts, and keeps the context ring and preset visible.",
       "points": [
+        "Hardware keyboard: Shift+Return / Option+Return for newline, Command+Return to send",
         "Parameters, reasoning, memory and prompt fold behind one arrow",
-        "Context ring and current Chat Preset stay visible",
-        "Send button is a 36-point disc with clear empty and ready states"
+        "Context ring and current Chat Preset stay visible"
       ],
       "tier": "free",
       "since": "1.1.1",
@@ -2292,47 +2317,47 @@
       "translations": {
         "zh": {
           "name": "输入框",
-          "summary": "输入框跟着你的文字长大，可以展开成全屏编辑器，用键盘的发送键提交；上面一行放着上下文圆环和聊天预设。",
+          "summary": "输入框随内容自动增高，支持全屏编辑与外接键盘快捷键，上方常驻上下文圆环与当前预设。",
           "points": [
-            "参数、推理、记忆和提示折进一个箭头后面",
-            "上下文圆环和当前聊天预设保持可见",
-            "发送按钮是 36 点的圆形，空和就绪状态一目了然"
+            "外接键盘：Shift+Return / Option+Return 换行，Command+Return 发送",
+            "参数、推理、记忆与提示词收折在一个箭头内",
+            "上下文圆环与当前对话预设始终可见"
           ]
         },
         "zh-Hant": {
           "name": "輸入框",
-          "summary": "輸入框隨文字成長，可展開成全螢幕編輯器，並用鍵盤的傳送鍵送出；上方一列保留上下文圓環與預設。",
+          "summary": "輸入框隨內容自動增高，支援全螢幕編輯與外接鍵盤快速鍵，上方常駐上下文圓環與目前預設。",
           "points": [
-            "參數、推理、記憶與提示詞收在一個箭頭後",
-            "上下文圓環與目前的聊天預設保持可見",
-            "傳送按鈕是 36 點的圓形，有清楚的空白與就緒狀態"
+            "外接鍵盤：Shift+Return / Option+Return 換行，Command+Return 傳送",
+            "參數、推理、記憶與提示詞收折在一個箭頭內",
+            "上下文圓環與目前對話預設始終可見"
           ]
         },
         "ja": {
-          "name": "コンポーザー",
-          "summary": "入力欄はテキストに合わせて伸び、全画面エディタにも展開でき、キーボードの送信キーで送信します。上の行にはコンテキストリングとプリセットがあります。",
+          "name": "入力欄",
+          "summary": "文字量に応じて伸びる入力欄は全画面編集やハードウェアキーボードショートカットに対応し、コンテキストリングとプリセットを上部に表示します。",
           "points": [
-            "パラメータ、推論、メモリ、プロンプトを 1 つの矢印に折りたたむ",
-            "コンテキストリングと現在のチャットプリセットは常に表示",
-            "送信ボタンは 36 ポイントの円形で、空・準備完了の状態が明確"
+            "外付けキーボード：Shift/Option+Return で改行、Command+Return で送信",
+            "パラメータ・推論・メモリ・プロンプトを 1 ボタンに収納",
+            "コンテキストリングと現在のプリセットを常時表示"
           ]
         },
         "ko": {
           "name": "입력창",
-          "summary": "입력창은 텍스트에 맞춰 커지고 전체 화면 편집기로 펼쳐지며 키보드 전송 키로 보냅니다. 위 줄에는 컨텍스트 링과 프리셋이 있습니다.",
+          "summary": "텍스트에 따라 자동으로 늘어나는 입력창은 전체 화면 편집과 하드웨어 키보드 단축키를 지원하며 컨텍스트 링과 프리셋을 상단에 유지합니다.",
           "points": [
-            "매개변수, 추론, 메모리, 프롬프트를 화살표 하나로 접음",
-            "컨텍스트 링과 현재 채팅 프리셋 항상 표시",
-            "전송 버튼은 36포인트 원형, 비어 있음·전송 가능 상태가 명확"
+            "하드웨어 키보드: Shift/Option+Return 줄바꿈, Command+Return 전송",
+            "매개변수, 추론, 메모리, 프롬프트를 화살표 하나로 정리",
+            "컨텍스트 링과 현재 프리셋 상시 표시"
           ]
         },
         "es": {
           "name": "Compositor",
-          "summary": "La entrada crece con tu texto, se abre en un editor a pantalla completa y se envía con la tecla Enviar del teclado; la fila superior contiene el anillo de contexto y el preset.",
+          "summary": "El campo crece con tu texto, abre un editor a pantalla completa, admite atajos de teclado físico y mantiene visibles el anillo de contexto y el preset.",
           "points": [
-            "Parámetros, razonamiento, memoria y prompt se pliegan tras una flecha",
-            "El anillo de contexto y el Chat Preset actual permanecen visibles",
-            "El botón de enviar es un disco de 36 puntos con estados vacío y listo claros"
+            "Teclado físico: Shift/Option+Return salta línea, Command+Return envía",
+            "Parámetros, razonamiento, memoria y prompt bajo una flecha",
+            "Anillo de contexto y preset de chat siempre visibles"
           ]
         }
       }
@@ -2466,12 +2491,12 @@
     {
       "id": "rendering",
       "category": "rendering",
-      "name": "Rich rendering and streaming",
-      "summary": "Markdown, KaTeX math, syntax-highlighted code and tables render in one transcript that streams smoothly without re-laying out the whole answer.",
+      "name": "Rich rendering and 120Hz streaming",
+      "summary": "Markdown, KaTeX math, syntax-highlighted code, tables, and inline cards stream with silky 120Hz native spring auto-follow scrolling.",
       "points": [
-        "Markdown, LaTeX, code highlighting and tables",
-        "Coalesced streaming with typewriter reveal",
-        "Long answers stay smooth"
+        "Markdown, LaTeX, code highlighting, tables and inline cards",
+        "Silky 120Hz native spring auto-follow streaming with zero reflow jumps",
+        "Touch-revealed copy buttons on blockquotes and tables"
       ],
       "tier": "free",
       "since": "1.0.0",
@@ -2480,48 +2505,48 @@
       "readmeSection": "Everything else",
       "translations": {
         "zh": {
-          "name": "富渲染与流式输出",
-          "summary": "Markdown、KaTeX 公式、语法高亮代码和表格渲染在同一份记录里，流式输出顺滑，不会整篇重排。",
+          "name": "富文本渲染与 120Hz 流式输出",
+          "summary": "Markdown、KaTeX 公式、代码高亮、表格与内联卡片在同一对话流中渲染，并支持丝滑的 120Hz 原生弹簧自动跟随滚动。",
           "points": [
-            "Markdown、LaTeX、代码高亮和表格",
-            "合并的流式输出，打字机式呈现",
-            "长回答依然顺滑"
+            "支持 Markdown、LaTeX、代码高亮、表格与内联卡片",
+            "120Hz 原生弹簧自动跟随流式输出，避免重排跳动",
+            "引用块与表格支持点按显示复制按钮"
           ]
         },
         "zh-Hant": {
-          "name": "豐富渲染與串流",
-          "summary": "Markdown、KaTeX 數學、語法高亮程式碼與表格在同一個紀錄中渲染，串流順暢而不重新排版整則回答。",
+          "name": "富文字渲染與 120Hz 串流輸出",
+          "summary": "Markdown、KaTeX 公式、程式碼高亮、表格與內嵌卡片在同一對話流中渲染，並支援滑順的 120Hz 原生彈簧自動跟隨捲動。",
           "points": [
-            "Markdown、LaTeX、程式碼高亮與表格",
-            "合併式串流與打字機顯示",
-            "長回答保持順暢"
+            "支援 Markdown、LaTeX、程式碼高亮、表格與內嵌卡片",
+            "120Hz 原生彈簧自動跟隨串流輸出，避免重排跳動",
+            "引用區塊與表格支援點按顯示複製按鈕"
           ]
         },
         "ja": {
-          "name": "リッチ表示とストリーミング",
-          "summary": "Markdown、KaTeX の数式、シンタックスハイライト、表を 1 つのトランスクリプトに表示し、全体を再レイアウトせずスムーズにストリーミングします。",
+          "name": "リッチ描画と 120Hz ストリーミング",
+          "summary": "Markdown、KaTeX 数式、コードハイライト、テーブル、インラインカードを滑らかな 120Hz ネイティブスプリング自動追従スクロールで表示します。",
           "points": [
-            "Markdown、LaTeX、コードハイライト、表",
-            "まとめて更新するストリーミングとタイプライター表示",
-            "長い回答も滑らかなまま"
+            "Markdown・LaTeX・コード・テーブル・インラインカードに対応",
+            "リフロー飛びを抑えた 120Hz 自動追従ストリーミング",
+            "引用ブロックとテーブルにタッチ表示のコピーボタン"
           ]
         },
         "ko": {
-          "name": "리치 렌더링과 스트리밍",
-          "summary": "Markdown, KaTeX 수식, 구문 강조 코드, 표를 하나의 기록에 렌더링하며 전체 답변을 다시 배치하지 않고 부드럽게 스트리밍합니다.",
+          "name": "리치 렌더링 및 120Hz 스트리밍",
+          "summary": "Markdown, KaTeX 수식, 코드 강조, 표, 인라인 카드를 부드러운 120Hz 네이티브 스프링 자동 따라가기 스크롤로 렌더링합니다.",
           "points": [
-            "Markdown, LaTeX, 코드 강조, 표",
-            "합쳐서 갱신하는 스트리밍과 타자기 표시",
-            "긴 답변도 부드럽게 유지"
+            "Markdown, LaTeX, 코드 강조, 표, 인라인 카드 지원",
+            "레이아웃 튐 없는 120Hz 네이티브 자동 따라가기 스트리밍",
+            "인용구와 표에 터치형 복사 버튼 제공"
           ]
         },
         "es": {
-          "name": "Renderizado enriquecido y streaming",
-          "summary": "Markdown, matemáticas KaTeX, código con resaltado de sintaxis y tablas se renderizan en una transcripción que hace streaming con fluidez sin volver a maquetar toda la respuesta.",
+          "name": "Renderizado enriquecido y streaming a 120 Hz",
+          "summary": "Markdown, matemáticas KaTeX, código resaltado, tablas y tarjetas integradas se transmiten con desplazamiento automático nativo a 120 Hz.",
           "points": [
-            "Markdown, LaTeX, resaltado de código y tablas",
-            "Streaming fusionado con revelado de máquina de escribir",
-            "Las respuestas largas siguen fluidas"
+            "Markdown, LaTeX, código, tablas y tarjetas integradas",
+            "Streaming a 120 Hz con seguimiento automático suave",
+            "Botones de copia táctiles en citas y tablas"
           ]
         }
       }
@@ -2593,11 +2618,11 @@
       "id": "themes",
       "category": "rendering",
       "name": "Themes and accent colours",
-      "summary": "Light and dark appearance, six transcript themes including Sepia, Solarized, Nord and Gruvbox, and ten accent colours.",
+      "summary": "Light and dark appearance, seven transcript themes including Sepia, Solarized, Nord, Gruvbox, Rosé Pine and Everforest, with bundled accents and matching code blocks.",
       "points": [
         "Light and dark appearance",
-        "Six transcript themes",
-        "Ten accent colours and chat theme"
+        "Seven transcript themes including new Everforest preset",
+        "Bundled theme accents, bubble colors and theme-aware code blocks"
       ],
       "tier": "free",
       "since": "1.0.8",
@@ -2607,47 +2632,47 @@
       "translations": {
         "zh": {
           "name": "主题与强调色",
-          "summary": "浅色和深色外观，六种对话主题（含 Sepia、Solarized、Nord 和 Gruvbox），十种强调色。",
+          "summary": "支持浅色与深色外观，内置 7 套阅读主题（含 Sepia、Solarized、Nord、Gruvbox、Rosé Pine 与全新 Everforest），自带协调强调色与跟随主题的代码块。",
           "points": [
-            "浅色和深色外观",
-            "六种对话主题",
-            "十种强调色和对话主题"
+            "浅色与深色外观",
+            "7 套阅读主题（新增 Everforest）",
+            "主题内置强调色、气泡色与自适应代码块配色"
           ]
         },
         "zh-Hant": {
           "name": "主題與強調色",
-          "summary": "淺色與深色外觀、六種對話紀錄主題（含 Sepia、Solarized、Nord 與 Gruvbox），以及十種強調色。",
+          "summary": "支援淺色與深色外觀，內建 7 套閱讀主題（含 Sepia、Solarized、Nord、Gruvbox、Rosé Pine 與全新 Everforest），自帶協調強調色與跟隨主題的程式碼區塊。",
           "points": [
             "淺色與深色外觀",
-            "六種對話紀錄主題",
-            "十種強調色與聊天主題"
+            "7 套閱讀主題（新增 Everforest）",
+            "主題內建強調色、氣泡色與自適應程式碼區塊配色"
           ]
         },
         "ja": {
           "name": "テーマとアクセントカラー",
-          "summary": "ライト／ダーク表示、Sepia・Solarized・Nord・Gruvbox を含む 6 つのトランスクリプトテーマ、10 色のアクセントカラー。",
+          "summary": "ライト/ダーク外観と、Sepia・Solarized・Nord・Gruvbox・Rosé Pine・新登場 Everforest の 7 テーマに対応。アクセント色やコードブロックも統一されます。",
           "points": [
-            "ライト／ダーク表示",
-            "6 つのトランスクリプトテーマ",
-            "10 色のアクセントカラーとチャットテーマ"
+            "ライト / ダーク外観",
+            "新テーマ Everforest を含む 7 種類",
+            "テーマに合わせたアクセント・吹き出し・コードブロック配色"
           ]
         },
         "ko": {
-          "name": "테마와 강조색",
-          "summary": "라이트·다크 외관, Sepia·Solarized·Nord·Gruvbox를 포함한 6개 기록 테마, 10개 강조색.",
+          "name": "테마 및 강조색",
+          "summary": "라이트/다크 모드와 Sepia, Solarized, Nord, Gruvbox, Rosé Pine 및 새 Everforest를 포함한 7개 테마를 제공하며 강조색과 코드 블록이 함께 맞춰집니다.",
           "points": [
-            "라이트·다크 외관",
-            "6개 기록 테마",
-            "10개 강조색과 채팅 테마"
+            "라이트 및 다크 모드",
+            "새 Everforest 포함 7개 테마",
+            "테마별 강조색, 말풍선 색 및 코드 블록 자동 연동"
           ]
         },
         "es": {
           "name": "Temas y colores de acento",
-          "summary": "Apariencia clara y oscura, seis temas de transcripción incluidos Sepia, Solarized, Nord y Gruvbox, y diez colores de acento.",
+          "summary": "Apariencia clara y oscura, siete temas incluyendo Sepia, Solarized, Nord, Gruvbox, Rosé Pine y el nuevo Everforest, con acentos y bloques de código coordinados.",
           "points": [
             "Apariencia clara y oscura",
-            "Seis temas de transcripción",
-            "Diez colores de acento y tema del chat"
+            "Siete temas incluido el nuevo Everforest",
+            "Acentos, burbujas y bloques de código integrados por tema"
           ]
         }
       }
@@ -2849,11 +2874,11 @@
     {
       "id": "onboarding-whatsnew",
       "category": "rendering",
-      "name": "Onboarding and in-app What's New",
-      "summary": "A setup guide takes you from install to first answer, and a What's New card appears once after each update.",
+      "name": "Unified setup guide, showcase and What's New",
+      "summary": "A swipeable 6-page onboarding flow with interactive 22-language showcase chats, split Guides/Contact/About sections, and illustrated What's New cards.",
       "points": [
-        "Setup guide with a first-message card",
-        "What's New card keyed to the marketing version"
+        "6-page swipeable setup guide with showcase examples",
+        "What's New sheet with 8 themed SwiftUI artwork cards in 2.1.0"
       ],
       "tier": "free",
       "since": "1.1.2",
@@ -2862,43 +2887,43 @@
       "readmeSection": "Everything else",
       "translations": {
         "zh": {
-          "name": "上手引导与应用内更新说明",
-          "summary": "一份上手引导带你从安装到第一个回答；每次更新后会出现一次更新说明卡片。",
+          "name": "统一引导页、示例对话与新功能卡片",
+          "summary": "可左右滑动的 6 页统一新手引导，内置 22 种语言示例对话、拆分的指南/联系/关于页面，以及带插画的新功能卡片。",
           "points": [
-            "带上手引导和首条消息卡片",
-            "按版本号显示的更新说明卡片"
+            "6 页滑动引导与交互式示例对话",
+            "2.1.0 新功能卡片配 8 张主题插画"
           ]
         },
         "zh-Hant": {
-          "name": "新手引導與 App 內新功能",
-          "summary": "設定指南帶你從安裝走到第一個回答，每次更新後會出現一次新功能卡片。",
+          "name": "統一引導頁、範例對話與新功能卡片",
+          "summary": "可左右滑動的 6 頁統一新手引導，內建 22 種語言範例對話、拆分的指南/聯絡/關於頁面，以及附插畫的新功能卡片。",
           "points": [
-            "附第一則訊息卡片的設定指南",
-            "依行銷版本顯示的新功能卡片"
+            "6 頁滑動引導與互動式範例對話",
+            "2.1.0 新功能卡片附 8 張主題插畫"
           ]
         },
         "ja": {
-          "name": "オンボーディングとアプリ内の新着情報",
-          "summary": "セットアップガイドがインストールから最初の回答まで案内し、更新ごとに新着情報カードが 1 回表示されます。",
+          "name": "統合セットアップガイド・サンプル会話・新機能カード",
+          "summary": "22 言語のサンプル会話を備えた 6 ページのスワイプ式ガイド、整理されたガイド/連絡先/情報ページ、イラスト付きの新機能カードを提供します。",
           "points": [
-            "最初のメッセージカード付きのセットアップガイド",
-            "マーケティングバージョンに紐づく新着情報カード"
+            "6 ページのスワイプガイドと体験用サンプル会話",
+            "2.1.0 の新機能シートに 8 枚のテーマ別イラストカード"
           ]
         },
         "ko": {
-          "name": "온보딩과 앱 내 새 소식",
-          "summary": "설정 가이드가 설치부터 첫 답변까지 안내하고, 업데이트마다 새 소식 카드가 한 번 표시됩니다.",
+          "name": "통합 설정 가이드·예시 대화·새 기능 카드",
+          "summary": "22개 언어 예시 대화를 담은 6페이지 스와이프 가이드, 정리된 가이드/문의/정보 섹션, 일러스트가 포함된 새 기능 카드를 제공합니다.",
           "points": [
-            "첫 메시지 카드가 있는 설정 가이드",
-            "마케팅 버전에 연결된 새 소식 카드"
+            "6페이지 스와이프 가이드 및 예시 대화",
+            "2.1.0 새 기능 시트에 8장의 테마 일러스트 카드"
           ]
         },
         "es": {
-          "name": "Guía inicial y Novedades dentro de la app",
-          "summary": "Una guía de configuración te lleva de la instalación a la primera respuesta, y una tarjeta de Novedades aparece una vez tras cada actualización.",
+          "name": "Guía unificada, ejemplos y Novedades",
+          "summary": "Onboarding deslizable de 6 páginas con chats de ejemplo en 22 idiomas, secciones claras de Guías/Contacto/Acerca de y tarjetas ilustradas de Novedades.",
           "points": [
-            "Guía de configuración con tarjeta de primer mensaje",
-            "Tarjeta de Novedades ligada a la versión de marketing"
+            "Guía deslizable de 6 páginas con ejemplos interactivos",
+            "Hoja de Novedades 2.1.0 con 8 tarjetas ilustradas"
           ]
         }
       }
@@ -2907,8 +2932,9 @@
       "id": "haptics",
       "category": "rendering",
       "name": "Haptic feedback",
-      "summary": "A tap when you send, a softer one when the answer starts, and one when it finishes; the history panel gives a soft tap as it opens and closes.",
+      "summary": "Subtle Taptic cues for send, reply start, finish, drawer toggle, and unified soft feedback when copying code, quotes, tables, or cards.",
       "points": [
+        "Unified soft tap for all copy buttons",
         "Switch under Chat preferences"
       ],
       "tier": "free",
@@ -2919,37 +2945,42 @@
       "translations": {
         "zh": {
           "name": "触感反馈",
-          "summary": "发送时一触，回答开始时更轻的一触，完成时再一触；历史面板打开和收起时也有轻触。",
+          "summary": "发送、开始回复、回复完成、侧栏开关均配有细腻触感反馈，代码块、引用块、表格与卡片复制统一为最轻柔的震动提示。",
           "points": [
-            "开关在聊天偏好设置里"
+            "所有复制按钮统一轻柔震动反馈",
+            "可在对话偏好中开关"
           ]
         },
         "zh-Hant": {
           "name": "觸覺回饋",
-          "summary": "送出時輕點一下，回答開始時更輕一下，完成時再一下；歷史面板開啟與收起時也有輕觸回饋。",
+          "summary": "傳送、開始回覆、回覆完成、側欄開關皆配有細膩觸覺回饋，程式碼、引用、表格與卡片複製統一為最輕柔的震動提示。",
           "points": [
-            "開關位於聊天偏好設定"
+            "所有複製按鈕統一輕柔震動回饋",
+            "可在對話偏好中開關"
           ]
         },
         "ja": {
           "name": "触覚フィードバック",
-          "summary": "送信時に軽く、回答開始時にもっと軽く、完了時にもう一度。履歴パネルの開閉時にも柔らかいフィードバックがあります。",
+          "summary": "送信・回答開始・完了・ドロワー開閉に加え、コード・引用・テーブル・カードのコピーにも統一された優しい触覚フィードバックを備えます。",
           "points": [
-            "チャット設定のスイッチ"
+            "すべてのコピーボタンでソフトな触覚に統一",
+            "チャット設定でオン/オフ可能"
           ]
         },
         "ko": {
           "name": "햅틱 피드백",
-          "summary": "보낼 때 톡, 답변이 시작될 때 더 부드럽게, 끝날 때 한 번. 기록 패널이 열고 닫힐 때도 부드러운 진동.",
+          "summary": "전송, 답변 시작, 완료, 서랍 여닫기와 함께 코드·인용구·표·카드 복사 버튼에도 통일된 부드러운 햅틱을 제공합니다.",
           "points": [
-            "채팅 환경 설정의 스위치"
+            "모든 복사 버튼에 동일한 소프트 햅틱 적용",
+            "채팅 환경설정에서 켜기/끄기 가능"
           ]
         },
         "es": {
           "name": "Respuesta háptica",
-          "summary": "Un toque al enviar, uno más suave cuando empieza la respuesta y otro al terminar; el panel de historial vibra suavemente al abrirse y cerrarse.",
+          "summary": "Toques sutiles al enviar, iniciar y terminar respuestas o abrir el panel, además de háptica suave unificada al copiar código, citas, tablas o tarjetas.",
           "points": [
-            "Interruptor en preferencias de chat"
+            "Háptica suave unificada en todos los botones de copia",
+            "Interruptor en Preferencias de chat"
           ]
         }
       }

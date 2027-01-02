@@ -120,12 +120,12 @@ Save model, prompt, parameters, tools and memory as one reusable Chat Preset, wi
 
 ## Memory: AI remembers you across chats
 
-The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.
+Two-tier long-term memory learns durable facts and preferences on your device, retrieves them with hybrid matching and free-form convergent tags, and runs decoupled from title naming.
 
-- Learned from your conversations, then **merged under explicit capacity and protection rules** instead of blindly appended
-- Every entry is **visible, editable and deletable** — you can fix what it got wrong, or delete a single fact without wiping everything
-- Shown as a **pill in the composer** so you always know whether memory is active for this conversation
-- Settles **inside the same run as the answer**, so a finished reply means the memory is finished too
+- Two-tier architecture with hybrid retrieval and free-form tags
+- Decoupled from manual and automatic title naming
+- Review, edit or delete any memory; switch on/off per chat
+- Stored locally in SwiftData with a reveal capsule
 
 ## Background tasks: leave the app, nothing stops
 
@@ -139,15 +139,16 @@ On iOS 26 long answers and tool runs keep going after you leave the app, with pr
 
 ## Built-in tools: seventeen that need no key and no server
 
-Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
+Eighteen tools across seven families need no extra API key or server: web search, page reading, weather, calendar, reminders, location, places, travel time, interactive charts, and ask-you.
 
-- **Web Search** asks Exa first and keeps Bing and DuckDuckGo behind it. Exa's endpoint needs no key and answers with whole passages from the page, not the one snippet a result list chose to show
-- **Read Page** opens the pages a search named or you linked, reads the text a person would see, and reads PDFs on the device. A long page is read in windows, so the answer is not stuck to its first screen
-- **Weather** reads current conditions and a short forecast from Open-Meteo with no key or account — temperature, feels-like, humidity and wind — and a reply can carry a weather card with an hourly strip and the next days
-- **Ask You** lets the model stop mid-answer and put up to four questions on a card — options to pick or a field to type in — then carry on in the same turn with what you chose
-- **Calendar** and **Reminders** read this iPhone's own events, lists and what is due, and can write: a card shows the event or task, its hours, its list and its account before anything is stored
-- **Location**, **Places** and **Travel Time** answer from the phone's own map data, so "how long to the airport" comes back as a duration and a distance
-- Settings carries one policy for the writes: ask every time, only before a deletion, or bypass and write without asking
+- Web Search — Exa first, Bing and DuckDuckGo behind it
+- Read Page / Fetch URL
+- Weather — current conditions and a short forecast from Open-Meteo, no key
+- Calendar and Reminders with write confirmation
+- Location, Places and Travel Time
+- Charts — render_chart produces interactive SVG charts with Chart/Table toggle
+- Ask You — up to four questions mid-answer
+- Sits in the same picker as MCP servers
 
 > **Most of these never leave the device.** Web Search asks Exa, Bing or DuckDuckGo, and Weather asks Open-Meteo. Read Page reads on the device; a page this phone cannot read may be handed to Exa, but that switch is **off until you turn it on**. Calendar, Reminders, Location, Places, Travel Time and Ask You read this iPhone and send nothing anywhere.
 
@@ -171,12 +172,12 @@ Every sentence grounded in a web page carries a numbered citation, and the Sourc
 
 ## Compact: fold a long conversation without losing it
 
-Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.
+Fold all completed turns into a concise summary with stepped tool clearing and stabilized prompt caching, so long chats keep going reliably.
 
-- **Compact in the + menu** folds the conversation into one summary and leaves a rule where it happened, stating what the fold was worth — 123K into 22K, say
-- The summary is sent as **its own block in front of your prompt**, and everything after the cut goes as it was written
-- It **runs only when you ask**, never automatically, and never mid-reply
-- Long-running threads keep their opening, their decisions and the shape of the work, instead of the model forgetting the middle of a months-long chat
+- Folds all completed turns cleanly instead of retaining the last turn
+- Stepped tool clearing and stabilized prompt cache hits
+- Every original turn stays visible in the transcript
+- Pro, runs manually or automatically at your threshold
 
 ## Customizable model settings: reasoning levels and a context window per model
 
@@ -219,11 +220,11 @@ Share selected turns or a whole conversation as a long image, Markdown, HTML or 
 
 ## Smart titles: named when the conversation falls quiet — no interruption, low token cost
 
-Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.
+Auto-generated titles summarize the whole conversation instead of drifting toward the latest turn, run decoupled from memory, and keep book-title marks.
 
-- Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read
-- The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model
-- A name you type is never overwritten
+- Summarizes opening and closing turns within a token budget
+- Manual title summarization never modifies long-term memory
+- Preserves book-title marks and never overwrites a name you type
 
 ## Privacy: your data stays on your device
 

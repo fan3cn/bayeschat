@@ -158,15 +158,16 @@ The MCP screen recommends common servers, with a guided connect that shows where
 *Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#mcp-directory) · [see it in action](https://bayeschat.xyz/#mcp)*
 
 <a id="built-in-tools"></a>
-### Seventeen built-in tools
+### Eighteen built-in tools
 
-Seventeen tools in six families need no extra API key and no server: web search, page reading, weather, calendar, reminders, location, places, travel time and ask-you.
+Eighteen tools across seven families need no extra API key or server: web search, page reading, weather, calendar, reminders, location, places, travel time, interactive charts, and ask-you.
 
 - Web Search — Exa first, Bing and DuckDuckGo behind it
 - Read Page / Fetch URL
 - Weather — current conditions and a short forecast from Open-Meteo, no key
 - Calendar and Reminders with write confirmation
 - Location, Places and Travel Time
+- Charts — render_chart produces interactive SVG charts with Chart/Table toggle
 - Ask You — up to four questions mid-answer
 - Sits in the same picker as MCP servers
 
@@ -197,21 +198,23 @@ Every sentence grounded in a web page carries a numbered citation, and the Sourc
 <a id="work-trace"></a>
 ### Work trace
 
-A turn's thinking and tool calls fold into one line saying how long it thought and how many tools it called; open it for every call and its result.
+A turn's thinking and tool calls fold into one clean line showing elapsed time and tool count, with active step shimmer, a progress spine, and smooth step expansion.
 
 - Stays after the turn ends
-- Shows arguments, latency, token delta and result per call
+- Active step shimmer and spine progress indicator while running
+- Smoothly expands new steps with arguments, latency, token delta and result
 - Auto-expand setting in Chat preferences
 
 *Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#work-trace) · [see it in action](https://bayeschat.xyz/#trace)*
 
 <a id="weather"></a>
-### Weather tool and weather cards
+### Weather tool and redesigned weather cards
 
-A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account; replies can show a weather card with hourly details.
+A built-in weather tool reads current conditions and a short forecast from Open-Meteo with no key or account, rendered as a redesigned card with gradient SVG icons and temperature range bars.
 
 - Current conditions, feels-like, humidity and wind
-- Daily forecast and hourly strip
+- Dimensional gradient SVG weather icons and daily range bars
+- City-name geocoding via Open-Meteo before MapKit fallback
 - No API key required
 
 *Pro · since 2.0.1 · [details](https://bayeschat.xyz/features.html#weather) · [see it in action](https://bayeschat.xyz/#mcp)*
@@ -252,26 +255,26 @@ Reusable system prompts live in a template library; prompts resolve variables su
 *Pro · since 1.0.0 · [details](https://bayeschat.xyz/features.html#prompt-templates) · [see it in action](https://bayeschat.xyz/#params)*
 
 <a id="memory"></a>
-### Memory — on-device long-term memory
+### Two-tier Memory — on-device long-term memory
 
-The assistant learns durable facts and preferences from your chats, stores them on your device and applies them in later conversations.
+Two-tier long-term memory learns durable facts and preferences on your device, retrieves them with hybrid matching and free-form convergent tags, and runs decoupled from title naming.
 
-- Review, edit or delete any memory
-- Switch memory on or off per chat
-- Memories are kept in SwiftData; each note holds up to 1,000 characters
-- A capsule shows what was just learned
+- Two-tier architecture with hybrid retrieval and free-form tags
+- Decoupled from manual and automatic title naming
+- Review, edit or delete any memory; switch on/off per chat
+- Stored locally in SwiftData with a reveal capsule
 
 *Pro · since 1.1.4 · [details](https://bayeschat.xyz/features.html#memory) · [see it in action](https://bayeschat.xyz/#memory)*
 
 <a id="compact"></a>
-### Compact — context compaction
+### Compact — context compaction and prompt caching
 
-Fold a long conversation's earliest turns into one summary, marked where it happened, so the chat keeps going instead of failing.
+Fold all completed turns into a concise summary with stepped tool clearing and stabilized prompt caching, so long chats keep going reliably.
 
-- Marks the fold and what it was worth (for example 123K into 22K)
-- Summary is sent as its own block ahead of the prompt
-- Every original turn stays in the transcript
-- Pro, runs only when asked
+- Folds all completed turns cleanly instead of retaining the last turn
+- Stepped tool clearing and stabilized prompt cache hits
+- Every original turn stays visible in the transcript
+- Pro, runs manually or automatically at your threshold
 
 *Pro · since 2.0.0 · [details](https://bayeschat.xyz/features.html#compact) · [see it in action](https://bayeschat.xyz/#trace)*
 
@@ -289,32 +292,33 @@ Each model carries its own context window as a number, with six presets and auto
 <a id="session-statistics"></a>
 ### Session Statistics
 
-The ring above the input opens the conversation's account: context split, cache hit share, first-token wait and reply speed.
+Redesigned usage overview with a context treemap, token trend chart, step waterfall, and clearer prompt cache hit tracking across providers.
 
-- Context split between system prompt, tool definitions and messages
-- Cache hit share and token totals
-- Timing: LLM time, tool time, total time, TTFT and tokens per second
+- Context treemap split across system prompt, tools and messages
+- Token trend chart and step waterfall view
+- Hardened cache hit/write accounting across API wires
 
 *Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#session-statistics) · [see it in action](https://bayeschat.xyz/#trace)*
 
 <a id="reply-statistics"></a>
 ### Reply footer and Reply Statistics
 
-Each reply's footer carries Reply Statistics, copy, share and a more menu with retry and delete; figures open in their own panel.
+Each reply footer opens a redesigned Reply Statistics panel with hero KPI tiles, step waterfall breakdown, and overall cache hit emphasis.
 
-- Reply Statistics panel from the pie-chart button
-- Delete confirms in a system alert
+- Aligned hero KPI tiles and step waterfall
+- Highlights overall cache hit share alongside latest step
+- Copy, share, retry and delete actions right in the footer
 
 *Free · since 2.0.1 · [details](https://bayeschat.xyz/features.html#reply-statistics) · [see it in action](https://bayeschat.xyz/#trace)*
 
 <a id="smart-titles"></a>
 ### Smart titles
 
-Conversations get a title once they fall quiet — from the whole topic, not the first question. Naming never interrupts the chat, and the budgeted input plus a pinnable title model keep the token cost low; long-press to name one yourself.
+Auto-generated titles summarize the whole conversation instead of drifting toward the latest turn, run decoupled from memory, and keep book-title marks.
 
-- Uses the first message, a summary and the last few messages within a budget — a title costs a fraction of a full re-read
-- The title model can be pinned independently — point it at a cheap model and it never touches the chat's own model
-- A name you type is never overwritten
+- Summarizes opening and closing turns within a token budget
+- Manual title summarization never modifies long-term memory
+- Preserves book-title marks and never overwrites a name you type
 
 *Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#smart-titles)*
 
@@ -393,11 +397,11 @@ Search conversations by title, subtitle or first message; star favourites; filte
 <a id="composer"></a>
 ### Composer
 
-The input grows with your text, opens into a full-screen editor and submits with the keyboard Send key; the row above holds the context ring and preset.
+The input grows with your text, opens into a full-screen editor, supports hardware keyboard shortcuts, and keeps the context ring and preset visible.
 
+- Hardware keyboard: Shift+Return / Option+Return for newline, Command+Return to send
 - Parameters, reasoning, memory and prompt fold behind one arrow
 - Context ring and current Chat Preset stay visible
-- Send button is a 36-point disc with clear empty and ready states
 
 *Free · since 1.1.1 · [details](https://bayeschat.xyz/features.html#composer)*
 
@@ -446,13 +450,13 @@ Send photos, PDFs and text files in the prompt; PDFs are read as text, photos op
 *Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#attachments)*
 
 <a id="rendering"></a>
-### Rich rendering and streaming
+### Rich rendering and 120Hz streaming
 
-Markdown, KaTeX math, syntax-highlighted code and tables render in one transcript that streams smoothly without re-laying out the whole answer.
+Markdown, KaTeX math, syntax-highlighted code, tables, and inline cards stream with silky 120Hz native spring auto-follow scrolling.
 
-- Markdown, LaTeX, code highlighting and tables
-- Coalesced streaming with typewriter reveal
-- Long answers stay smooth
+- Markdown, LaTeX, code highlighting, tables and inline cards
+- Silky 120Hz native spring auto-follow streaming with zero reflow jumps
+- Touch-revealed copy buttons on blockquotes and tables
 
 *Free · since 1.0.0 · [details](https://bayeschat.xyz/features.html#rendering)*
 
@@ -470,11 +474,11 @@ A 12–21pt type slider, regular-weight replies, softer ink and one spacing rhyt
 <a id="themes"></a>
 ### Themes and accent colours
 
-Light and dark appearance, six transcript themes including Sepia, Solarized, Nord and Gruvbox, and ten accent colours.
+Light and dark appearance, seven transcript themes including Sepia, Solarized, Nord, Gruvbox, Rosé Pine and Everforest, with bundled accents and matching code blocks.
 
 - Light and dark appearance
-- Six transcript themes
-- Ten accent colours and chat theme
+- Seven transcript themes including new Everforest preset
+- Bundled theme accents, bubble colors and theme-aware code blocks
 
 *Free · since 1.0.8 · [details](https://bayeschat.xyz/features.html#themes) · [see it in action](https://bayeschat.xyz/#appearance)*
 
@@ -511,20 +515,21 @@ The app is localised into 22 languages, including Simplified and Traditional Chi
 *Free · since 1.1.4 · [details](https://bayeschat.xyz/features.html#localisation)*
 
 <a id="onboarding-whatsnew"></a>
-### Onboarding and in-app What's New
+### Unified setup guide, showcase and What's New
 
-A setup guide takes you from install to first answer, and a What's New card appears once after each update.
+A swipeable 6-page onboarding flow with interactive 22-language showcase chats, split Guides/Contact/About sections, and illustrated What's New cards.
 
-- Setup guide with a first-message card
-- What's New card keyed to the marketing version
+- 6-page swipeable setup guide with showcase examples
+- What's New sheet with 8 themed SwiftUI artwork cards in 2.1.0
 
 *Free · since 1.1.2 · [details](https://bayeschat.xyz/features.html#onboarding-whatsnew)*
 
 <a id="haptics"></a>
 ### Haptic feedback
 
-A tap when you send, a softer one when the answer starts, and one when it finishes; the history panel gives a soft tap as it opens and closes.
+Subtle Taptic cues for send, reply start, finish, drawer toggle, and unified soft feedback when copying code, quotes, tables, or cards.
 
+- Unified soft tap for all copy buttons
 - Switch under Chat preferences
 
 *Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#haptics)*
