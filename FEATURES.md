@@ -121,6 +121,16 @@ Providers that speak OpenAI Chat Completions or Anthropic Messages can be added 
 
 *Free · since 1.1.7 · [details](https://bayeschat.xyz/features.html#add-provider-pr)*
 
+<a id="reasoning-setup-panel"></a>
+### Model reasoning setup panel
+
+Configure per-model reasoning levels in a dedicated setup panel localized across 21 languages.
+
+- Dedicated setup flow per model
+- Localized across 21 languages
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#reasoning-setup-panel)*
+
 ## MCP & Built-in Tools
 
 <a id="mcp"></a>
@@ -401,6 +411,26 @@ Auto-expand work trace, Mark Sources, auto-summarize titles, haptic feedback and
 
 *Free · since 2.0.0 · [details](https://bayeschat.xyz/features.html#chat-preferences)*
 
+<a id="share-extension"></a>
+### iOS Share Extension
+
+Share text, links, and content from other apps directly into the BayesChat composer.
+
+- Works from the system share sheet
+- Hands content straight to the composer
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#share-extension)*
+
+<a id="showcase-conversations"></a>
+### Interactive showcase conversations
+
+Explore sample conversations localized across all 22 languages with smooth paging before connecting your own API key.
+
+- Localized in all 22 shipped languages
+- Includes interactive cards and memory previews
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#showcase-conversations)*
+
 ## Input, Rendering & Appearance
 
 <a id="attachments"></a>
@@ -507,6 +537,36 @@ About sets the formula as a fraction and tells the story behind the app's name.
 - Formula and story in About
 
 *Free · since 1.1.8 · [details](https://bayeschat.xyz/features.html#bayes-theorem)*
+
+<a id="inline-chart-cards"></a>
+### Interactive SVG chart cards
+
+The built-in render_chart tool turns validated data into interactive SVG charts right inside replies, with a built-in Chart/Table toggle.
+
+- Bar, stacked bar, horizontal bar, line, area, pie, donut, and scatter charts
+- Single-series charts follow the active theme accent
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#inline-chart-cards)*
+
+<a id="rich-action-cards"></a>
+### Place, route, calendar, and reminder cards
+
+Built-in tool results draw as clean, theme-blended cards for places, travel routes, calendar events, and reminders with quick actions.
+
+- Surface-blended card styling across every theme
+- Map previews snapshot into exports
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#rich-action-cards)*
+
+<a id="blockquote-copy-button"></a>
+### Touch-revealed quote and table copy buttons
+
+Blockquotes and tables keep their copy buttons hidden at rest, reveal them on touch with opaque checkmarks, and trigger unified soft haptic feedback.
+
+- Copies plain quote text without Markdown markers
+- Unified soft haptic feedback across code, quotes, tables, and cards
+
+*Free · since 2.1.0 · [details](https://bayeschat.xyz/features.html#blockquote-copy-button)*
 
 ## Data, Import & Privacy
 

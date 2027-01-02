@@ -5,6 +5,7 @@ Release notes for every BayesChat version, newest first — new features, improv
 
 ## Versions
 
+- [2.1.0](#210) — 2027-01-02
 - [2.0.2](#202) — December 27, 2026
 - [2.0.1](#201) — December 25, 2026
 - [2.0.0](#200) — December 12, 2026
@@ -22,6 +23,35 @@ Release notes for every BayesChat version, newest first — new features, improv
 - [1.0.7](#107)
 - [1.0.6](#106)
 
+
+---
+
+<a id="210"></a>
+## 2.1.0 — 2027-01-02
+
+### Highlights
+
+- iOS Share Extension: share text, links, and content from other apps straight into the BayesChat composer.
+- Rich inline cards: interactive SVG charts, maps, places, routes, calendar events, and reminders now appear right inside replies, alongside a redesigned Weather card with gradient icons and temperature range bars.
+- Interactive showcase conversations: explore sample chats in all 22 languages with smooth paging before connecting your own API key.
+- Redesigned session and reply statistics: inspect usage with a treemap, trend chart, and step waterfall, plus clearer prompt cache hit tracking across providers.
+- Two-tier memory: hybrid memory retrieval with free-form convergent tags and decoupled pipelines keeps long-term context accurate across conversations.
+- Smarter conversation titles: auto-generated titles run independently from memory and summarize the full conversation instead of drifting toward the latest turn.
+- Upgraded context compaction and prompt caching: more stable prompt cache hits, stepped tool clearing, and compaction that folds all completed turns cleanly.
+- Model reasoning setup panel: configure per-model reasoning levels with a new dedicated setup panel, fully localized across 21 languages.
+- Unified setup guide and refreshed Pro paywall: a swipeable 6-page onboarding flow with split Guides, Contact, and About sections, plus a streamlined paywall leading with unlimited messages and providers.
+- Everforest theme and cohesive colors: a new Everforest preset joins the lineup, presets bundle their own accent and bubble colors, and assistant code blocks now follow your active theme.
+- Smoother 120Hz streaming with auto-follow and polished work trace: native spring auto-follow scrolling, active step shimmer with a progress spine, smooth step expansion, and touch-revealed copy buttons on blockquotes and tables with unified soft haptic feedback.
+
+### Also in this update
+
+- Hardware keyboard shortcuts: Shift+Return and Option+Return insert a line break, and Command+Return sends.
+- Reliable iCloud backup and restore: prevents overlapping automatic backups and preserves import and title metadata across restore.
+- Better export and import: snapshots all map previews, supports adaptive dark HTML export, preserves attachment indices, image MIME types, and SVG documents, and fixes card PDF and Markdown export.
+- Accessibility and controls: added an optional Accessibility toggle to unify panel close buttons, expanded hit areas on dismiss and guide controls, and improved Reduce Motion support.
+- Everyday polish and fixes: fixed background-resume scroll shifts, waiting dots and partial card markers during streaming, cold-launch scroll positioning, web source favicon layout shifts, weather city geocoding, attachment preservation when editing messages, history drawer left-edge gestures, theme and composer contrast details, iPhone Duo cover screen layouts, and updated 21-language localizations.
+
+Features in this release: [iOS Share Extension](FEATURES.md#share-extension), [Interactive SVG chart cards](FEATURES.md#inline-chart-cards), [Place, route, calendar, and reminder cards](FEATURES.md#rich-action-cards), [Interactive showcase conversations](FEATURES.md#showcase-conversations), [Model reasoning setup panel](FEATURES.md#reasoning-setup-panel), [Touch-revealed quote and table copy buttons](FEATURES.md#blockquote-copy-button).
 
 ---
 

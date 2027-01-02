@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "notes": "Single source of truth for BayesChat's user-facing capabilities. Canonical copy lives in the main repo (MyChatGPT/features.json) and is synced verbatim to bayeschat-facade and bayeschat-landing. `since` is the first marketing version where the capability was documented; 1.0.0 marks features that predate the public changelog (verify against App Store history if it matters). Optional `translations` objects carry localized copies (keys: zh = zh-Hans, zh-Hant, ja, ko, es): per-feature `translations.<lang>` = {name, summary, points}, per-category `translations.<lang>` = {name}, top-level `translations.<lang>.limits` mirrors `limits` one-to-one. Build scripts fall back to English for anything missing; check-features fails on gaps. Core features are marked `core: true`; `coreOrder` lists the sixteen core items (a `coreGroups` entry is a virtual item bundling several features — `model-settings` = reasoning + context-window) in README order. Core entries may carry a `readme` object {intro, points, note} whose copy scripts/build-readme-core.mjs renders into the generated block of README.md; `readmeSection` names the README section an entry belongs to.",
   "categories": [
     {
@@ -3753,6 +3753,348 @@
           "points": [
             "El reloj empieza al pulsar",
             "Una prueba por cuenta de Apple"
+          ]
+        }
+      }
+    },
+    {
+      "id": "share-extension",
+      "category": "chat",
+      "name": "iOS Share Extension",
+      "summary": "Share text, links, and content from other apps directly into the BayesChat composer.",
+      "points": [
+        "Works from the system share sheet",
+        "Hands content straight to the composer"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "iOS 分享扩展",
+          "summary": "可将其他应用中的文本、链接与内容直接分享到 BayesChat 输入框。",
+          "points": [
+            "支持系统分享菜单",
+            "直达聊天输入框"
+          ]
+        },
+        "zh-Hant": {
+          "name": "iOS 分享擴充功能",
+          "summary": "可將其他 App 中的文字、連結與內容直接分享到 BayesChat 輸入框。",
+          "points": [
+            "支援系統分享選單",
+            "直達聊天輸入框"
+          ]
+        },
+        "ja": {
+          "name": "iOS 共有拡張機能",
+          "summary": "他のアプリからテキストやリンク、コンテンツを BayesChat の入力欄へ直接共有できます。",
+          "points": [
+            "システム共有シートに対応",
+            "入力欄へそのまま引き継ぎ"
+          ]
+        },
+        "ko": {
+          "name": "iOS 공유 확장 기능",
+          "summary": "다른 앱의 텍스트, 링크 및 콘텐츠를 BayesChat 입력창으로 바로 공유할 수 있습니다.",
+          "points": [
+            "시스템 공유 시트 지원",
+            "입력창으로 바로 전달"
+          ]
+        },
+        "es": {
+          "name": "Extensión de compartir de iOS",
+          "summary": "Comparte texto, enlaces y contenido desde otras apps directamente al cuadro de redacción de BayesChat.",
+          "points": [
+            "Funciona desde la hoja de compartir",
+            "Envía el contenido al compositor"
+          ]
+        }
+      }
+    },
+    {
+      "id": "inline-chart-cards",
+      "category": "rendering",
+      "name": "Interactive SVG chart cards",
+      "summary": "The built-in render_chart tool turns validated data into interactive SVG charts right inside replies, with a built-in Chart/Table toggle.",
+      "points": [
+        "Bar, stacked bar, horizontal bar, line, area, pie, donut, and scatter charts",
+        "Single-series charts follow the active theme accent"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "交互式 SVG 图表卡片",
+          "summary": "内置 render_chart 工具将校验后的数据在回复中渲染为交互式 SVG 图表，并自带图表/表格切换。",
+          "points": [
+            "支持柱状、堆叠柱状、横柱、折线、面积、饼图、圆环与散点图",
+            "单序列图表自动跟随当前主题强调色"
+          ]
+        },
+        "zh-Hant": {
+          "name": "互動式 SVG 圖表卡片",
+          "summary": "內建 render_chart 工具將驗證後的資料在回覆中繪製為互動式 SVG 圖表，並內建圖表/表格切換。",
+          "points": [
+            "支援長條、堆疊、橫條、折線、面積、圓餅、環圈與散佈圖",
+            "單序列圖表自動跟隨目前主題強調色"
+          ]
+        },
+        "ja": {
+          "name": "インタラクティブ SVG チャートカード",
+          "summary": "組み込みの render_chart ツールで検証済みデータを返信内にインタラクティブな SVG チャートとして描画し、表表示とも切り替えられます。",
+          "points": [
+            "棒・積み上げ・横棒・折れ線・面・円・ドーナツ・散布図に対応",
+            "単一系列チャートはテーマのアクセント色に追従"
+          ]
+        },
+        "ko": {
+          "name": "대화형 SVG 차트 카드",
+          "summary": "내장 render_chart 도구가 검증된 데이터를 답변 안의 대화형 SVG 차트로 렌더링하며 차트/표 전환을 지원합니다.",
+          "points": [
+            "막대, 누적, 가로 막대, 선, 영역, 원형, 도넛, 산점도 지원",
+            "단일 계열 차트는 현재 테마 강조색을 따름"
+          ]
+        },
+        "es": {
+          "name": "Tarjetas de gráficos SVG interactivos",
+          "summary": "La herramienta integrada render_chart convierte datos validados en gráficos SVG interactivos dentro de las respuestas, con cambio entre gráfico y tabla.",
+          "points": [
+            "Barras, apiladas, horizontales, líneas, áreas, pastel, anillo y dispersión",
+            "Los gráficos de una serie siguen el color de acento del tema"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rich-action-cards",
+      "category": "rendering",
+      "name": "Place, route, calendar, and reminder cards",
+      "summary": "Built-in tool results draw as clean, theme-blended cards for places, travel routes, calendar events, and reminders with quick actions.",
+      "points": [
+        "Surface-blended card styling across every theme",
+        "Map previews snapshot into exports"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "地点、路线、日历与提醒卡片",
+          "summary": "内置工具返回结果会渲染为与主题融合的地点、路线、日历日程和提醒事项卡片，并附带快捷操作。",
+          "points": [
+            "卡片底色自动融入各主题画布",
+            "导出时自动保存地图预览"
+          ]
+        },
+        "zh-Hant": {
+          "name": "地點、路線、行事曆與提醒卡片",
+          "summary": "內建工具回傳結果會繪製為與主題融合的地點、路線、行事曆活動與提醒事項卡片，並附帶快捷操作。",
+          "points": [
+            "卡片底色自動融入各主題畫布",
+            "匯出時自動儲存地圖預覽"
+          ]
+        },
+        "ja": {
+          "name": "場所・ルート・カレンダー・リマインダーカード",
+          "summary": "組み込みツールの結果を、場所・移動ルート・カレンダー予定・リマインダーの見やすいカードとして表示し、クイック操作も備えます。",
+          "points": [
+            "すべてのテーマ背景に溶け込む配色",
+            "エクスポート時に地図プレビューを保持"
+          ]
+        },
+        "ko": {
+          "name": "장소·경로·캘린더·미리 알림 카드",
+          "summary": "내장 도구 결과를 테마와 자연스럽게 어우러지는 장소, 경로, 캘린더 일정 및 미리 알림 카드로 표시합니다.",
+          "points": [
+            "모든 테마 캔버스에 자연스럽게 녹아드는 배경",
+            "내보내기 시 지도 미리보기 자동 캡처"
+          ]
+        },
+        "es": {
+          "name": "Tarjetas de lugares, rutas, calendario y recordatorios",
+          "summary": "Los resultados de herramientas integradas se muestran como tarjetas limpias integradas con el tema para lugares, rutas, eventos y recordatorios.",
+          "points": [
+            "Estilo integrado con el lienzo de cada tema",
+            "Las vistas previas de mapa se guardan al exportar"
+          ]
+        }
+      }
+    },
+    {
+      "id": "showcase-conversations",
+      "category": "chat",
+      "name": "Interactive showcase conversations",
+      "summary": "Explore sample conversations localized across all 22 languages with smooth paging before connecting your own API key.",
+      "points": [
+        "Localized in all 22 shipped languages",
+        "Includes interactive cards and memory previews"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "交互式示例对话",
+          "summary": "在配置自己的 API Key 之前，即可通过流畅翻页浏览全部 22 种语言的示例对话。",
+          "points": [
+            "覆盖全部 22 种内置语言",
+            "内置交互式卡片与记忆预览"
+          ]
+        },
+        "zh-Hant": {
+          "name": "互動式範例對話",
+          "summary": "在設定自己的 API Key 之前，即可透過流暢翻頁瀏覽全部 22 種語言的範例對話。",
+          "points": [
+            "涵蓋全部 22 種內建語言",
+            "內建互動式卡片與記憶預覽"
+          ]
+        },
+        "ja": {
+          "name": "インタラクティブなサンプル会話",
+          "summary": "自分の API キーを接続する前に、全 22 言語のサンプル会話を滑らかなページ切り替えで体験できます。",
+          "points": [
+            "全 22 言語に翻訳済み",
+            "インタラクティブカードやメモリ表示を体験可能"
+          ]
+        },
+        "ko": {
+          "name": "대화형 예시 대화",
+          "summary": "API 키를 연결하기 전에 22개 언어의 예시 대화를 부드러운 페이지 전환으로 둘러볼 수 있습니다.",
+          "points": [
+            "22개 지원 언어 모두 현지화",
+            "대화형 카드 및 메모리 미리보기 포함"
+          ]
+        },
+        "es": {
+          "name": "Conversaciones de ejemplo interactivas",
+          "summary": "Explora conversaciones de ejemplo traducidas a los 22 idiomas con paginación fluida antes de conectar tu clave API.",
+          "points": [
+            "Localizadas en los 22 idiomas incluidos",
+            "Incluyen tarjetas interactivas y vistas previas de memoria"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reasoning-setup-panel",
+      "category": "providers",
+      "name": "Model reasoning setup panel",
+      "summary": "Configure per-model reasoning levels in a dedicated setup panel localized across 21 languages.",
+      "points": [
+        "Dedicated setup flow per model",
+        "Localized across 21 languages"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "模型推理档位设置面板",
+          "summary": "通过独立的设置面板逐模型配置推理档位，并已完成 21 种语言本地化。",
+          "points": [
+            "按模型独立配置",
+            "支持 21 种语言本地化"
+          ]
+        },
+        "zh-Hant": {
+          "name": "模型推理檔位設定面板",
+          "summary": "透過獨立的設定面板逐模型設定推理檔位，並已完成 21 種語言在地化。",
+          "points": [
+            "依模型獨立設定",
+            "支援 21 種語言在地化"
+          ]
+        },
+        "ja": {
+          "name": "モデル推論設定パネル",
+          "summary": "専用パネルでモデルごとの推論レベルを設定でき、21 言語にローカライズされています。",
+          "points": [
+            "モデルごとの個別設定フロー",
+            "21 言語に対応"
+          ]
+        },
+        "ko": {
+          "name": "모델 추론 설정 패널",
+          "summary": "전용 설정 패널에서 모델별 추론 강도를 구성할 수 있으며 21개 언어로 현지화되었습니다.",
+          "points": [
+            "모델별 개별 설정 흐름",
+            "21개 언어 현지화"
+          ]
+        },
+        "es": {
+          "name": "Panel de configuración de razonamiento",
+          "summary": "Configura los niveles de razonamiento por modelo en un panel dedicado localizado en 21 idiomas.",
+          "points": [
+            "Flujo dedicado por modelo",
+            "Traducido a 21 idiomas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "blockquote-copy-button",
+      "category": "rendering",
+      "name": "Touch-revealed quote and table copy buttons",
+      "summary": "Blockquotes and tables keep their copy buttons hidden at rest, reveal them on touch with opaque checkmarks, and trigger unified soft haptic feedback.",
+      "points": [
+        "Copies plain quote text without Markdown markers",
+        "Unified soft haptic feedback across code, quotes, tables, and cards"
+      ],
+      "tier": "free",
+      "since": "2.1.0",
+      "status": "live",
+      "homeAnchor": null,
+      "readmeSection": null,
+      "translations": {
+        "zh": {
+          "name": "引用块与表格点按复制按钮",
+          "summary": "引用块与表格的复制按钮平时隐藏，点按时浮现并带有不透明确认对勾与统一的轻柔震动反馈。",
+          "points": [
+            "复制引用块时自动去掉 Markdown 引用符号",
+            "代码块、引用块、表格与卡片统一使用轻柔震动反馈"
+          ]
+        },
+        "zh-Hant": {
+          "name": "引用區塊與表格點按複製按鈕",
+          "summary": "引用區塊與表格的複製按鈕平時隱藏，點按時浮現並帶有不透明確認勾號與統一的輕柔震動回饋。",
+          "points": [
+            "複製引用區塊時自動移除 Markdown 引用符號",
+            "程式碼、引用、表格與卡片統一輕柔震動回饋"
+          ]
+        },
+        "ja": {
+          "name": "引用・テーブルのタッチ表示コピーボタン",
+          "summary": "引用ブロックやテーブルのコピーボタンは通常非表示で、触れると表示され、優しい触覚フィードバックとともにコピーします。",
+          "points": [
+            "引用記号を除いたプレーンテキストをコピー",
+            "コード・引用・テーブル・カードで共通のソフトな触覚フィードバック"
+          ]
+        },
+        "ko": {
+          "name": "인용구·표 터치형 복사 버튼",
+          "summary": "인용구와 표의 복사 버튼은 평소에 숨겨져 있다가 터치 시 나타나며, 선명한 체크 표시와 약한 햅틱 피드백을 제공합니다.",
+          "points": [
+            "Markdown 인용 기호 없이 본문만 복사",
+            "코드, 인용구, 표, 카드에 동일한 소프트 햅틱 적용"
+          ]
+        },
+        "es": {
+          "name": "Botones de copia táctiles en citas y tablas",
+          "summary": "Las citas y tablas ocultan sus botones de copia en reposo, los muestran al tocar con marca opaca y ofrecen háptica suave unificada.",
+          "points": [
+            "Copia el texto de la cita sin prefijos Markdown",
+            "Háptica suave unificada en código, citas, tablas y tarjetas"
           ]
         }
       }
